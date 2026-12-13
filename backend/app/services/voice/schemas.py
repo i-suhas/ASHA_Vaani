@@ -122,7 +122,7 @@ class RecordFamilySurvey(ActionBase):
 
 class ReadAction(ActionBase, PatientRef):
     intent: Literal["query_vaccinations", "due_tomorrow", "daily_tasks", "overdue_tasks", "pending_reviews", "find_beneficiary", "patient_history",
-                    "query_nearby", "coverage_statistics", "schemes", "search_knowledge", "navigate", "speak_tasks"]
+                    "query_nearby", "coverage_statistics", "schemes", "search_knowledge", "navigate", "speak_tasks", "plan_visits"]
     query: str | None = None
     radius_km: float | None = None
     center: dict | None = None

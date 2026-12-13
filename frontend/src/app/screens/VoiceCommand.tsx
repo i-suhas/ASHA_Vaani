@@ -1,7 +1,7 @@
-import { Check, CircleAlert, Mic, RotateCcw, Trash2, X } from 'lucide-react';
+import { Check, CircleAlert, Mic, RotateCcw, Route as RouteIcon, Trash2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ApiError, post } from '../api';
-import { errText, go, refreshAll, toast, useStore } from '../store';
+import { errText, go, refreshAll, setVoiceRoute, toast, useStore } from '../store';
 import { Card, Empty, Notice, Page, Spinner } from '../ui/kit';
 import { useVoiceSession, type Reply } from '../voice/session';
 import { VoicePanel } from '../voice/VoicePanel';
@@ -239,6 +239,14 @@ export function PlanConversation({ programme: pinned, shortcuts = false, preset,
                         <li key={n} className="py-1">{i.patient_id ? <button className="text-left underline decoration-rule" onClick={() => go('person', i.patient_id)}>{itemLine(i)}</button> : itemLine(i)}</li>
                       ))}</ul>
                     ))}
+                    {r.intent === 'plan_visits' && r.result?.route && (
+                      <div className="mt-2">
+                        <p className="text-cap text-ink-mute">{r.result.distance_km} km · about {r.result.duration_min} min · {r.result.order_basis ?? ''}</p>
+                        <button className="btn-primary mt-2" data-testid="open-plan-route" onClick={() => { setVoiceRoute(r.result.route); go('map'); }}>
+                          <RouteIcon size={18} /> Open route on map
+                        </button>
+                      </div>
+                    )}
                     {r.result?.guidance && <p className="text-cap">{r.result.guidance.answer ?? r.result.guidance.message}</p>}
                     {r.result?.navigate && <button className="btn-ghost" onClick={() => go(r.result.navigate)}>Open {r.result.navigate}</button>}
                   </div>

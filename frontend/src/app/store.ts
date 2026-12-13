@@ -40,6 +40,8 @@ interface State {
   locale: string | null;
   /** Last detected or chosen place: drives the automatic language and the map start. */
   place: Place | null;
+  /** Route planned by a voice command ("plan my visits"), waiting to be opened on the Map screen. */
+  voiceRoute: { origin: { lat: number; lng: number }; household_ids: string[]; at: number } | null;
 }
 
 const prefs = (() => {
@@ -77,6 +79,7 @@ export const useStore = create<State>(() => ({
   speakNotices: prefs.speakNotices ?? true,
   locale: prefs.locale ?? null,
   place: prefs.place ?? null,
+  voiceRoute: null,
 }));
 
 const set = useStore.setState;
@@ -160,6 +163,11 @@ export function setLocale(locale: string | null, persist = true) {
 export function setPlace(place: Place | null) {
   set({ place });
   savePrefs();
+}
+
+/** Hand a voice-planned route to the Map screen (consumed once, then cleared). */
+export function setVoiceRoute(r: { origin: { lat: number; lng: number }; household_ids: string[] } | null) {
+  set({ voiceRoute: r ? { ...r, at: Date.now() } : null });
 }
 
 export function setTheme(theme: 'light' | 'dark') {
@@ -246,7 +254,7 @@ export async function signOut(callServer = true) {
   if (callServer) await post('/api/auth/logout').catch(() => undefined);
   auth.set(null);
   await local.wipe();
-  set({ phase: 'signed_out', user: null, patients: [], households: [], appointments: [], referrals: [], notices: [], outbox: [], villages: [], route: 'today', param: null });
+  set({ phase: 'signed_out', user: null, patients: [], households: [], appointments: [], referrals: [], notices: [], outbox: [], villages: [], route: 'today', param: null, voiceRoute: null });
 }
 
 export function allowed(r: Route, u: User | null): boolean {

@@ -544,6 +544,10 @@ def run_read(db: Session, user: User, a: dict, gps: dict | None) -> dict:
         if lat is None:
             raise HTTPException(422, "No location for the search centre")
         return R.nearby(db, user, lat, lng, float(a.get("radius_km") or 1.0))
+    if it == "plan_visits":
+        from ...routers.geo import plan_day_route
+
+        return plan_day_route(db, user, gps)
     if it == "coverage_statistics":
         return R.coverage(db, user)
     if it == "schemes":

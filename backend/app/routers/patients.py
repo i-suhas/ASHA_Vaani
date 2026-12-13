@@ -199,7 +199,7 @@ def patient_schemes(pid: uuid.UUID, user: User = Depends(require("asha", "anm"))
     items = schemes.suggest(po.get("sex"), po.get("birth_year"), po.get("programmes") or [],
                             date.fromisoformat(po["lmp_date"]) if po.get("lmp_date") else None, v.state if v else None)
     return {"patient_id": str(p.id), "items": items, "reviewed": schemes.catalogue()["reviewed"],
-            "note": "First check from the record only. Confirm with documents; amounts and rules can change — see each source."}
+            "note": "First check from the record only. 'Confirmed' = eligibility follows from the record; 'Potential' = likely — verify with documents before promising anything. Amounts and rules can change — see each source."}
 
 
 @router.get("/patients/{pid}")

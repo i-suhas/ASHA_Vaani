@@ -7,7 +7,7 @@ import { API_BASE, ApiError, get, post, type Facility } from '../api';
 import { GAZETTEER, REGIONS } from '../languages';
 import { getPosition, lastKnownPosition, LocationError } from '../device';
 import { L as tr } from '../i18n';
-import { errText, refreshAll, setPlace, toast, useStore, type Position } from '../store';
+import { errText, refreshAll, setPlace, setVoiceRoute, toast, useStore, type Position } from '../store';
 import type { Place } from '../languages';
 import { ago, Card, Empty, Notice, Page } from '../ui/kit';
 import { placeFor } from '../ui/LocationLanguage';
@@ -15,10 +15,11 @@ import { placeFor } from '../ui/LocationLanguage';
 const KIND: Record<string, string> = { sub_centre: 'Sub-centre', phc: 'PHC', chc: 'CHC', district_hospital: 'District hospital', hospital: 'Hospital', clinic: 'Clinic', anganwadi: 'Anganwadi', other: 'Health facility' };
 
 export default function MapScreen() {
-  const { lang, households, villages, online, place } = useStore();
+  const { lang, households, villages, online, place, appointments, patients } = useStore();
+  const voiceRoute = useStore((s) => s.voiceRoute);
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
-  const layers = useRef<{ me?: L.LayerGroup; fac?: L.LayerGroup; hh?: L.LayerGroup; route?: L.GeoJSON }>({});
+  const layers = useRef<{ me?: L.LayerGroup; fac?: L.LayerGroup; hh?: L.LayerGroup; route?: L.LayerGroup }>({});
   const [origin, setOrigin] = useState<Position | null>(null);
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [facWarn, setFacWarn] = useState<string | null>(null);
@@ -27,7 +28,7 @@ export default function MapScreen() {
   const [picking, setPicking] = useState(false);
   const [pin, setPin] = useState<Place | null>(null);
   const [sel, setSel] = useState<Set<string>>(new Set());
-  const [route, setRoute] = useState<{ distance_km: number; duration_min: number; skipped: any[]; stops: any[]; engine: string; warning: string | null; legs: any[] } | null>(null);
+  const [route, setRoute] = useState<{ distance_km: number; duration_min: number; skipped: any[]; stops: any[]; engine: string; order_basis?: string; warning: string | null; legs: any[] } | null>(null);
   const [q, setQ] = useState('');
   const [hits, setHits] = useState<{ name: string; display: string; lat: number; lng: number; kind: string; verified?: boolean; facility?: boolean; state?: string | null; district?: string | null; village?: string | null; source?: string }[]>([]);
   const [searchWarn, setSearchWarn] = useState<string | null>(null);
@@ -35,6 +36,25 @@ export default function MapScreen() {
   const [saveFor, setSaveFor] = useState('');
   const unlocated = households.filter((h) => !h.location);
   const located = households.filter((h) => h.location);
+  // Houses with a visit due today or overdue (from the synced appointment list) — the "plan today's visits" shortcut.
+  const dueHouseholds = (() => {
+    const todayStr = new Date().toLocaleDateString('en-CA');
+    const hhByPatient = new Map(patients.map((p) => [p.id, p.household_id]));
+    const ids = new Set<string>();
+    appointments.filter((a) => a.status === 'scheduled' && a.due_date <= todayStr).forEach((a) => { const hid = hhByPatient.get(a.patient_id); if (hid) ids.add(hid); });
+    return located.filter((h) => ids.has(h.id)).map((h) => h.id);
+  })();
+
+  // A route planned by voice ("plan my visits for today"): start there, select its stops and draw it.
+  useEffect(() => {
+    if (!voiceRoute || !map.current) return;
+    const o: Position = { lat: voiceRoute.origin.lat, lng: voiceRoute.origin.lng, accuracy_m: null, at: new Date().toISOString(), source: 'gps' };
+    setOrigin(o);
+    setSel(new Set(voiceRoute.household_ids));
+    setVoiceRoute(null);
+    void planWith(voiceRoute.household_ids, o);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [voiceRoute]);
 
   useEffect(() => {
     if (!el.current || map.current) return;
@@ -151,20 +171,40 @@ export default function MapScreen() {
     }
   }
 
-  async function plan() {
-    if (!origin || !sel.size) return;
+  async function planWith(ids: string[], from?: Position | null) {
+    const o = from ?? origin;
+    if (!o || !ids.length) return;
     setBusy('route');
     try {
-      const r = await post<any>('/api/routes/plan', { origin: { lat: origin.lat, lng: origin.lng }, household_ids: [...sel], optimise: true });
+      const r = await post<any>('/api/routes/plan', { origin: { lat: o.lat, lng: o.lng }, household_ids: ids, optimise: true, prioritise: true });
       layers.current.route?.remove();
-      layers.current.route = L.geoJSON(r.geometry, { style: { color: '#095e59', weight: 5, opacity: 0.8 } }).addTo(map.current!);
-      map.current!.fitBounds(layers.current.route.getBounds().pad(0.2));
+      const drawn = L.geoJSON(r.geometry, { style: { color: '#095e59', weight: 5, opacity: 0.8 } });
+      // numbered visit stops: red = high priority (overdue / risk-flagged / late pregnancy), teal = routine
+      const nums = L.layerGroup();
+      r.stops.filter((s: any) => s.household_id).forEach((s: any) => {
+        L.marker([s.lat, s.lng], {
+          icon: L.divIcon({ className: '', html: `<div style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:${s.priority === 'high' ? '#c1121f' : '#095e59'};color:#fff;font:700 13px/1 system-ui;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)">${s.order}</div>`, iconSize: [26, 26], iconAnchor: [13, 13] }),
+          zIndexOffset: 800,
+        }).bindTooltip(`${s.order}. ${s.head_name}${s.reason ? ' · ' + s.reason : ''}`).addTo(nums);
+      });
+      layers.current.route = L.layerGroup([drawn, nums]).addTo(map.current!);
+      map.current!.fitBounds(drawn.getBounds().pad(0.2));
       setRoute(r);
     } catch (e) {
       toast(e instanceof ApiError ? e.message : String(e), 'error', 6000);
     } finally {
       setBusy(null);
     }
+  }
+
+  function plan() {
+    void planWith([...sel]);
+  }
+
+  async function planToday() {
+    if (!origin || !dueHouseholds.length) return;
+    setSel(new Set(dueHouseholds));
+    await planWith(dueHouseholds, origin);
   }
 
   async function searchPlaces(e?: React.FormEvent) {
@@ -319,14 +359,26 @@ export default function MapScreen() {
                     <li key={h.id}><label className="flex items-center gap-2"><input type="checkbox" className="h-5 w-5" checked={sel.has(h.id)} onChange={() => setSel((s) => toggle(s, h.id))} />{h.head_name}{h.house_no ? ` · ${h.house_no}` : ''}{!h.location && <span className="text-[0.8125rem] text-ink-mute"> (no location)</span>}</label></li>
                   ))}
                 </ul>
-                <button className="btn-primary mt-3 w-full" disabled={!origin || !sel.size || busy === 'route'} onClick={plan}><RouteIcon size={18} /> {busy === 'route' ? 'Planning…' : `Plan route (${sel.size})`}</button>
+                <button className="btn-primary mt-3 w-full" disabled={!origin || !sel.size || busy === 'route'} onClick={plan} data-testid="plan-route-button"><RouteIcon size={18} /> {busy === 'route' ? 'Planning…' : `Plan route (${sel.size})`}</button>
+                <button className="btn-ghost mt-2 w-full" disabled={!origin || !dueHouseholds.length || busy === 'route'} onClick={planToday} data-testid="plan-today-button">
+                  <RouteIcon size={18} /> {busy === 'route' ? 'Planning…' : `Plan today's visits (${dueHouseholds.length} due)`}
+                </button>
                 {route && (
                   <div className="mt-3 text-cap">
                     {route.warning && <Notice tone="warn" className="mb-2">{route.warning}</Notice>}
                     <p className="font-bold" data-testid="route-summary">{route.distance_km} km · about {route.duration_min} min · {route.stops.length} stop(s)</p>
-                    <p className="text-[0.8125rem] text-ink-mute">{route.engine === 'osrm' ? 'Road route by OSRM (driving profile)' : 'Straight-line estimate: the road router was unreachable'}</p>
-                    <ol className="mt-1 list-decimal pl-5">{route.stops.map((s: any, i: number) => <li key={i}>{s.head_name ?? 'Stop'}{route.legs?.[i] ? ` · ${route.legs[i].distance_km} km, ${route.legs[i].duration_min} min` : ''}</li>)}</ol>
-                    {route.skipped.length > 0 && <p className="text-amber">{route.skipped.length} house(s) skipped: {route.skipped.map((x: any) => households.find((h) => h.id === x.household_id)?.head_name ?? 'house').join(', ')} (no saved location).</p>}
+                    <p className="text-[0.8125rem] text-ink-mute" data-testid="route-basis">
+                      {route.engine === 'osrm' ? 'Road route by OSRM (driving profile)' : route.engine.includes('fallback') ? 'Road route where available, straight-line estimate where the router did not answer' : 'Straight-line estimate: the road router was unreachable'}
+                      {route.order_basis ? ` · order: ${route.order_basis}` : ''}
+                    </p>
+                    <ol className="mt-1 space-y-1">{route.stops.map((s: any, i: number) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span aria-hidden className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[0.6875rem] font-bold text-white ${s.priority === 'high' ? 'bg-[#c1121f]' : 'bg-[#095e59]'}`}>{s.order ?? i + 1}</span>
+                        <span className="min-w-0 flex-1">{s.head_name ?? 'Stop'}{s.reason ? <span className="block text-[0.8125rem] text-ink-mute">{s.reason}</span> : null}</span>
+                        {(s.leg ?? route.legs?.[i]) ? <span className="shrink-0 text-[0.8125rem] text-ink-mute">{(s.leg ?? route.legs[i]).distance_km} km · {(s.leg ?? route.legs[i]).duration_min} min</span> : null}
+                      </li>
+                    ))}</ol>
+                    {route.skipped.length > 0 && <p className="text-amber">{route.skipped.length} house(s) skipped: {route.skipped.map((x: any) => `${x.head_name ?? 'house'} (${x.reason ?? 'no saved location'})`).join(', ')}.</p>}
                   </div>
                 )}
               </>

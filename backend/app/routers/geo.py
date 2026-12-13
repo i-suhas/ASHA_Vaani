@@ -3,7 +3,7 @@ from __future__ import annotations
 import threading
 import time
 import uuid
-from datetime import timedelta
+from datetime import date, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field
@@ -11,7 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..db import get_db
-from ..models import Assignment, Facility, Household, User, Village, now
+from ..models import Appointment, Assignment, Facility, Household, Patient, User, Village, Visit, now
 from ..security import active_user, assert_village, audit, client_ip, rate_limited
 from ..services import languages
 from ..services.geo import (GeoError, haversine_km, nominatim_facilities, nominatim_reverse, nominatim_search, offline_reverse, offline_search, osrm_route,
@@ -75,6 +75,112 @@ class RouteIn(BaseModel):
     household_ids: list[uuid.UUID] = Field(default_factory=list, max_length=24)
     destinations: list[Point] = Field(default_factory=list, max_length=24)
     optimise: bool = True
+    prioritise: bool = True
+
+
+def _visit_priority(db: Session, h: Household) -> dict:
+    """Healthcare priority for the visit order: overdue appointments, risk-flagged visits and 3rd-trimester pregnancies go first."""
+    today = date.today()
+    patients = db.scalars(select(Patient).where(Patient.household_id == h.id, Patient.status == "active")).all()
+    pids = [p.id for p in patients]
+    last = db.scalar(select(Visit).where(Visit.patient_id.in_(pids)).order_by(Visit.visited_at.desc()).limit(1)) if pids else None
+    for p in patients:
+        progs = [e.programme for e in p.enrolments if e.active]
+        if "ANC" in progs and p.lmp_date:
+            days = (today - p.lmp_date).days
+            if 0 <= days <= 300 and days >= 196:  # week 28+
+                return {"priority": "high", "reason": f"3rd-trimester pregnancy ({p.name})"}
+    if last and last.risk_level in ("amber", "red"):
+        return {"priority": "high", "reason": f"risk-flagged visit ({last.risk_level})"}
+    overdue = len(db.scalars(select(Appointment).where(Appointment.patient_id.in_(pids), Appointment.status == "scheduled", Appointment.due_date < today)).all()) if pids else 0
+    if overdue:
+        return {"priority": "high", "reason": f"{overdue} overdue visit(s)"}
+    return {"priority": "normal", "reason": None}
+
+
+def _optimise_route_stops(origin: tuple[float, float], stops: list[dict], prioritise: bool) -> dict:
+    """Priority-aware route optimisation. 'high' priority stops are visited first (overdue, risk-flagged, 3rd-trimester),
+    proximity-optimised within each tier by OSRM; each tier starts where the last one ended. If the routing service is
+    unreachable, a clearly labelled straight-line estimate is used so the ASHA always gets an order of visits."""
+    tiers = [[s for s in stops if s.get("priority") == "high"], [s for s in stops if s.get("priority") != "high"]] if prioritise else [list(stops)]
+    tiers = [t for t in tiers if t]
+    ordered, geometry, legs, warnings = [], [], [], []
+    total_d, total_t, engines = 0.0, 0.0, set()
+    cur = origin
+    for tier in tiers:
+        pts = [cur] + [(s["lat"], s["lng"]) for s in tier]
+        try:
+            res = osrm_route(pts, True)
+            engines.add("osrm")
+        except GeoError as e:
+            res = straight_line_route(pts, True)
+            engines.add("straight-line estimate")
+            warnings.append(f"{e}. Showing a straight-line estimate, not a road route.")
+        pos = res.get("waypoint_order") or list(range(len(pts)))
+        order_idx = sorted(range(1, len(pts)), key=lambda i: pos[i])
+        t_ordered = [tier[i - 1] for i in order_idx]
+        ordered.extend(t_ordered)
+        coords = (res.get("geometry") or {}).get("coordinates") or []
+        if coords:
+            geometry.append(coords)
+        legs.extend(res["legs"])
+        total_d += res["distance_km"]
+        total_t += res["duration_min"]
+        if t_ordered:
+            cur = (t_ordered[-1]["lat"], t_ordered[-1]["lng"])
+    return {"distance_km": round(total_d, 2), "duration_min": round(total_t),
+            "geometry": {"type": "LineString", "coordinates": [c for seg in geometry for c in seg]}, "legs": legs,
+            "ordered": ordered,
+            "engine": "straight-line estimate" if engines == {"straight-line estimate"} else ("osrm + straight-line fallback" if len(engines) > 1 else ("osrm" if "osrm" in engines else "straight-line estimate")),
+            "order_basis": "priority first (overdue / high-priority / risk), then shortest road order (OSRM)" if prioritise else "shortest road order (OSRM)",
+            "warning": warnings[0] if warnings else None}
+
+
+def plan_day_route(db: Session, user: User, gps: dict | None) -> dict:
+    """Today's pending visits (due today + overdue, inside the assigned villages) as one priority-aware route,
+    starting from the worker's current GPS fix. Read-only: nothing is written or rescheduled."""
+    if not gps or gps.get("lat") is None or gps.get("lng") is None:
+        raise HTTPException(422, "Start from your current location: allow location (or tap the location button on the Map screen), then say 'plan my visits' again.")
+    from ..services.records import appointments_on
+
+    aps = appointments_on(db, user, "today") + appointments_on(db, user, "overdue")
+    stops, skipped = [], []
+    seen: set[str] = set()
+    for ap in aps:
+        p = db.get(Patient, uuid.UUID(ap["patient_id"])) if ap.get("patient_id") else None
+        if not p or not p.household_id:
+            continue
+        h = db.get(Household, p.household_id)
+        if str(h.id) in seen:
+            continue
+        seen.add(str(h.id))
+        if h.lat is None or h.lng is None:
+            skipped.append({"head_name": h.head_name, "reason": "no saved location — capture it on the Map"})
+            continue
+        pr = _visit_priority(db, h)
+        pr["reason"] = pr["reason"] or (f"{'overdue' if ap['overdue'] else 'due today'}: {ap['title']} ({p.name})")
+        stops.append({"household_id": str(h.id), "head_name": h.head_name, "lat": h.lat, "lng": h.lng,
+                      "patient": ap["patient"], "title": ap["title"], "due_date": ap["due_date"], "overdue": ap["overdue"], **pr})
+    if not stops:
+        if skipped:
+            return {"items": [], "distance_km": 0, "duration_min": 0, "engine": None, "order_basis": None,
+                    "warning": "No visit today or overdue has a saved house location yet.", "skipped": skipped,
+                    "items_note": f"{len(skipped)} home(s) need a location: open the Map and tap 'Save here' at the house."}
+        return {"items": [], "distance_km": 0, "duration_min": 0, "engine": None, "order_basis": None,
+                "warning": None, "skipped": [], "items_note": "Nothing is due today and nothing is overdue."}
+    res = _optimise_route_stops((gps["lat"], gps["lng"]), stops, True)
+    warning = res.pop("warning", None)
+    ordered = res.pop("ordered")
+    items = []
+    for n, s in enumerate(ordered, 1):
+        s["order"] = n
+        if n - 1 < len(res["legs"]):
+            s["leg"] = res["legs"][n - 1]
+        items.append({"order": n, "household_id": s["household_id"], "head_name": s["head_name"], "patient": s.get("patient"),
+                      "title": s.get("title"), "due_date": s.get("due_date"), "overdue": s.get("overdue"),
+                      "priority": s["priority"], "reason": s["reason"], "leg_km": s["leg"]["distance_km"], "leg_min": s["leg"]["duration_min"]})
+    return {**res, "items": items, "warning": warning, "skipped": skipped,
+            "route": {"origin": {"lat": gps["lat"], "lng": gps["lng"]}, "household_ids": [s["household_id"] for s in ordered]}}
 
 
 @router.post("/routes/plan")
@@ -84,27 +190,27 @@ def plan_route(body: RouteIn, user: User = Depends(active_user), db: Session = D
         h = db.get(Household, hid)
         if not h:
             continue
-        assert_village(db, user, h.village_id)
-        if h.lat is None:
-            skipped.append({"household_id": str(h.id), "reason": "no saved location"})
+        try:
+            assert_village(db, user, h.village_id)
+        except HTTPException:
+            # Keep the plan usable: out-of-scope houses are skipped with a clear reason, not a dead end.
+            skipped.append({"household_id": str(h.id), "head_name": h.head_name, "reason": "outside your assigned villages"})
             continue
-        stops.append({"household_id": str(h.id), "head_name": h.head_name, "lat": h.lat, "lng": h.lng})
+        if h.lat is None:
+            skipped.append({"household_id": str(h.id), "head_name": h.head_name, "reason": "no saved location"})
+            continue
+        stops.append({"household_id": str(h.id), "head_name": h.head_name, "lat": h.lat, "lng": h.lng, **_visit_priority(db, h)})
     stops += [{"lat": p.lat, "lng": p.lng} for p in body.destinations]
     if not stops:
         raise HTTPException(422, "None of the stops has a saved location yet")
-    pts = [(body.origin.lat, body.origin.lng)] + [(s["lat"], s["lng"]) for s in stops]
-    try:
-        res = osrm_route(pts, body.optimise)
-        res["warning"] = None
-    except GeoError as e:
-        # Never leave the ASHA without an order of visits: fall back to a clearly labelled straight-line estimate.
-        res = straight_line_route(pts, body.optimise)
-        res["warning"] = f"{e}. Showing a straight-line estimate, not a road route."
-    if res["waypoint_order"]:
-        # waypoint_order[i] = position of input point i in the trip; reorder the stops accordingly
-        pos = res["waypoint_order"][1:]
-        stops = [s for _, s in sorted(zip(pos, stops), key=lambda x: x[0])]
-    return {**res, "stops": stops, "skipped": skipped}
+    res = _optimise_route_stops((body.origin.lat, body.origin.lng), stops, body.prioritise)
+    warning = res.pop("warning", None)
+    ordered = res.pop("ordered")
+    for n, s in enumerate(ordered, 1):
+        s["order"] = n
+        if s.get("household_id") and n - 1 < len(res["legs"]):
+            s["leg"] = res["legs"][n - 1]
+    return {**res, "stops": ordered, "skipped": skipped, "warning": warning}
 
 
 @router.get("/geo/reverse")

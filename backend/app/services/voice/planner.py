@@ -128,7 +128,7 @@ def analyse(cl: Clause, ctx: PlanContext, prev_intent: str | None):
     if cl.date:
         cl.date = {**cl.date, "start": cl.date["start"] + cl.start, "end": cl.date["end"] + cl.start}
     skip = set(ex.claimed)
-    for key in ("create_followup", "query_vaccinations", "due_tomorrow", "pending_reviews", "register_location", "query_nearby", "record_family_survey",
+    for key in ("create_followup", "query_vaccinations", "due_tomorrow", "pending_reviews", "register_location", "query_nearby", "plan_visits", "record_family_survey",
                 "register_patient", "create_alert", "find_beneficiary", "patient_history", "update_visit", "record_vaccination", "daily_tasks",
                 "overdue_tasks", "coverage_statistics", "schemes", "create_referral", "navigate", "reschedule_followup", "complete_followup", "speak_tasks"):
         h = _has(tk, key)
@@ -144,6 +144,8 @@ def analyse(cl: Clause, ctx: PlanContext, prev_intent: str | None):
         ("register_patient", lambda: _has(tk, "register_patient")),
         ("record_family_survey", lambda: _has(tk, "record_family_survey")),
         ("register_location", lambda: _has(tk, "register_location") and not _has(tk, "query_nearby")),
+        # "Plan my nearby pending visits for today" → day route; must win over query_nearby ("nearby") and daily_tasks ("today")
+        ("plan_visits", lambda: _has(tk, "plan_visits")),
         ("query_nearby", lambda: _has(tk, "query_nearby")),
         # "…BP 150/100, review kavali" after a visit asks the ANM to review THIS person (alert), it is not the "who needs review" list
         ("pending_reviews", lambda: _has(tk, "pending_reviews") and (cl.question or prev_intent not in ("record_visit", "correct_visit", "create_followup"))),

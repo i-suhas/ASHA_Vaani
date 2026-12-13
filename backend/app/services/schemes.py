@@ -3,7 +3,7 @@ Each suggestion says why it applies, what the ASHA should do, which documents to
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import date, timedelta
 from functools import lru_cache
 
 from ..config import ROOT
@@ -59,14 +59,25 @@ def suggest(sex: str | None, birth_year: int | None, programmes: list[str], lmp:
             why = "Available to everyone, with consent."
         if not why:
             continue
-        item = {"id": s["id"], "name": s["name"], "why": why, "steps": s["steps"], "documents": s["documents"], "source": s["source"], "ask": s.get("ask")}
+        # "confirmed" = eligibility follows from the record alone. "potential" = likely, but a condition outside the
+        # record (income card, first child, SECC listing) still has to be verified with documents. Never fabricate.
+        item = {"id": s["id"], "name": s["name"], "why": why, "status": s.get("status", "potential"), "check": s.get("check"),
+                "steps": s["steps"], "documents": s["documents"], "source": s["source"], "ask": s.get("ask")}
         if s["id"] == "jsy":
             lps = (state or "") in c["jsy_lps_states"]
             item["benefit"] = s["benefit_lps"] if lps else s["benefit_hps"]
             item["why"] += f" {state or 'This state'} is a {'low' if lps else 'high'}-performing state under JSY."
+            # In low-performing states every pregnant woman is entitled; in high-performing states eligibility
+            # additionally depends on BPL/SC/ST status, which the record cannot show.
+            item["status"] = "confirmed" if lps else "potential"
         else:
             item["benefit"] = s["benefit"]
         if s["id"] == "pmsma":
             item["next_date"] = next_ninth(today).isoformat()
+        if s["id"] in ("jsy", "pmmvy") and f["pregnant"]:
+            edd = lmp + timedelta(days=280)  # expected delivery from LMP (Naegele's rule)
+            if edd >= today:
+                item["next_date"] = edd.isoformat()
+                item["next_date_label"] = "expected delivery"
         out.append(item)
     return out

@@ -1,0 +1,36 @@
+{
+  "summary": "Retest completed: public preview, demo OTP sign-in, Today screen, and backend geo/auth tests passed. Mobile Map flow was blocked because the rendered bottom navigation has no Map tab.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Mobile bottom navigation",
+        "issue": "Map screen cannot be opened through the requested bottom-nav Map tab; rendered mobile tabs are Today, Programmes, Speak, Referrals, and Ask Vaani.",
+        "testID": "",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "Today -> Map -> geolocation/search/facilities/route",
+        "issue": "Could not execute map integration because Map is not exposed in mobile navigation despite MapScreen and map route implementation existing.",
+        "affected_testIDs": ["map-locate", "map-place-card", "map-search", "route-summary"]
+      }
+    ],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/test_reports/pytest/retest_geo_auth.xml", "/app/test_reports/automation_output/retest3"],
+  "action_items": ["Expose the Map destination in the ASHA mobile bottom navigation (or provide a clearly discoverable equivalent) and retest all map flows."],
+  "critical_code_review_comments": ["MapScreen and geo services are implemented, but the mobile role navigation omits Map, making the requested mobile workflow unreachable."],
+  "updated_files": ["/app/test_reports/iteration_2.json"],
+  "success_rate": {"backend": "100% (40/40 targeted tests)", "frontend": "50% (sign-in and Today passed; Map workflow blocked by navigation)"},
+  "seed_data_creation": "None",
+  "retest_needed": true,
+  "should_call_test_agent_after_fix": true,
+  "context_for_next_testing_agent": "Preview root, /api/health, and /api/auth/config returned 200. Demo ASHA 9800000002 OTP auto-filled and authenticated successfully. Map tab was absent from rendered 390x844 mobile UI.",
+  "rca_of_issue": "Reproduction: sign in as 9800000002, inspect the 390x844 Today screen, and attempt to select bottom-nav Map. The rendered nav contains only Today, Programmes, Speak, Referrals, and Ask Vaani. Code review shows MapScreen is lazy-loaded and a map route exists, but the ASHA mobile navigation list does not include it."
+}

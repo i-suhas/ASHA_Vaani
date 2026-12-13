@@ -69,7 +69,9 @@ const NAV: Record<'asha' | 'anm' | 'admin', Nav[]> = {
   ],
 };
 const MOBILE: Record<'asha' | 'anm' | 'admin', Route[]> = {
-  asha: ['today', 'programme', 'command', 'referrals', 'vaani'],
+  // Map is a primary tool in the field (accurate location, facilities, routes) — it gets a bottom tab on phones.
+  // Programmes stay reachable through the four programme cards on Today.
+  asha: ['today', 'map', 'command', 'referrals', 'vaani'],
   anm: ['anm', 'alerts', 'review', 'programme', 'vaani'],
   admin: ['admin', 'anm', 'programme', 'referrals', 'reports'],
 };

@@ -8,6 +8,7 @@ import { displayLocale, go, languageAdvice, refreshNotices, setLocale, toast, us
 import { ago, Card, Empty, fmtDate, Modal, Notice } from '../ui/kit';
 import { TeamCredit } from '../../components/shell/Brand';
 import { detectPlace, LanguagePanel, LocationPanel, placeLabel } from '../ui/LocationLanguage';
+import { TodayRouteMap } from '../ui/MiniMap';
 
 function greeting() {
   const h = new Date().getHours();
@@ -82,7 +83,10 @@ export function Today() {
           {upcoming.length > 0 && <p className="mt-3 text-cap text-ink-mute">Next: {upcoming.map((a) => `${a.patient_name ?? ''} (${fmtDate(a.due_date)})`).join(', ')}</p>}
         </Card>
 
-        <Card title={L(lang, 'messages')} aside={<span className="pill bg-wash">{unread.length}</span>}>
+        <Card title="Today's route map" aside={<MapIcon size={18} className="text-brand" aria-hidden />}>
+        <TodayRouteMap />
+      </Card>
+      <Card title={L(lang, 'messages')} aside={<span className="pill bg-wash">{unread.length}</span>}>
           {unread.length === 0 ? <Empty>{L(lang, 'no_messages')}</Empty> : (
             <ul className="divide-y divide-rule">
               {unread.slice(0, 8).map((n) => (

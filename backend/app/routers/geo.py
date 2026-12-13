@@ -157,6 +157,10 @@ def plan_day_route(db: Session, user: User, gps: dict | None) -> dict:
         if h.lat is None or h.lng is None:
             skipped.append({"head_name": h.head_name, "reason": "no saved location — capture it on the Map"})
             continue
+        d0 = haversine_km(gps["lat"], gps["lng"], h.lat, h.lng)
+        if d0 > 20:
+            skipped.append({"head_name": h.head_name, "reason": f"saved location looks wrong ({d0:.0f} km away) — re-capture it on the map"})
+            continue
         pr = _visit_priority(db, h)
         pr["reason"] = pr["reason"] or (f"{'overdue' if ap['overdue'] else 'due today'}: {ap['title']} ({p.name})")
         stops.append({"household_id": str(h.id), "head_name": h.head_name, "lat": h.lat, "lng": h.lng,
@@ -199,9 +203,18 @@ def plan_route(body: RouteIn, user: User = Depends(active_user), db: Session = D
         if h.lat is None:
             skipped.append({"household_id": str(h.id), "head_name": h.head_name, "reason": "no saved location"})
             continue
+        # Implausible-location guard: a stop tens of kilometres from the start (a bad GPS capture) would ruin
+        # the plan for the whole day — skip it with a re-capture hint instead of building a 1000 km route.
+        d0 = haversine_km(body.origin.lat, body.origin.lng, h.lat, h.lng)
+        if d0 > 20:
+            skipped.append({"household_id": str(h.id), "head_name": h.head_name,
+                            "reason": f"saved location looks wrong ({d0:.0f} km away, ±{h.location_accuracy_m or '?'} m) — re-capture it on the map"})
+            continue
         stops.append({"household_id": str(h.id), "head_name": h.head_name, "lat": h.lat, "lng": h.lng, **_visit_priority(db, h)})
     stops += [{"lat": p.lat, "lng": p.lng} for p in body.destinations]
     if not stops:
+        if skipped:
+            raise HTTPException(422, "No plannable stop left: " + "; ".join(f"{s.get('head_name') or 'stop'} — {s['reason']}" for s in skipped))
         raise HTTPException(422, "None of the stops has a saved location yet")
     res = _optimise_route_stops((body.origin.lat, body.origin.lng), stops, body.prioritise)
     warning = res.pop("warning", None)

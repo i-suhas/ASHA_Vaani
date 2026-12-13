@@ -106,7 +106,7 @@ export type Role = 'asha' | 'anm' | 'admin';
 export interface Village { id: string; name: string; block: string | null; district: string; state: string; lat: number | null; lng: number | null }
 export interface User { id: string; name: string | null; role: Role | null; status: 'pending' | 'active' | 'disabled'; preferred_lang: string; preferred_locale?: string | null; phone_masked: string; villages: Village[]; supervisor_id: string | null }
 export interface Loc { lat: number; lng: number; accuracy_m: number | null; at: string | null; source: 'gps' | 'manual' | null }
-export interface Household { id: string; village_id: string; village: string | null; house_no: string | null; address: string | null; head_name: string; location: Loc | null; members?: Patient[] }
+export interface Household { id: string; village_id: string; village: string | null; house_no: string | null; address: string | null; head_name: string; location: Loc | null; members?: Patient[]; status?: 'red' | 'amber' | 'due' | 'ok' | 'gap' | 'none' }
 export interface Patient {
   id: string; household_id: string; village_id: string; name: string; aliases: string[]; sex: string | null; birth_year: number | null; relation: string | null;
   programmes: ('ANC' | 'PNC_IMM' | 'NCD')[]; lmp_date: string | null; edd_date: string | null; is_synthetic: boolean; version: number; phone_masked: string | null; phone?: string | null; rch_id?: string | null;

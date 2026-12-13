@@ -1,6 +1,6 @@
 """USP strengthening tests: priority visit planning, scheme eligibility statuses, demo sign-in, voice day-planning.
 Runs against real PostgreSQL through the API; routing is stubbed so tests never touch the network."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
@@ -86,6 +86,31 @@ def test_demo_login_flow(client, demo, monkeypatch):
         assert client.post("/api/auth/demo/login", json={"login_id": "ASHA-LKO-017", "pin": "1111"}).status_code == 403
     finally:
         s.env = old
+
+
+def test_plan_skips_implausibly_far_location(client, world):
+    """A bad GPS capture (hundreds of km away) must be skipped with a re-capture hint, not ruin the whole plan."""
+    h = H(world.asha)
+    hid = world.household["id"]
+    assert client.post(f"/api/households/{hid}/location", headers=h, json={"lat": 9.93, "lng": 76.26, "accuracy_m": 9}).status_code in (200, 201)
+    r = client.post("/api/routes/plan", headers=h, json={"origin": {"lat": 25.6, "lng": 85.1}, "household_ids": [hid]})
+    assert r.status_code == 422
+    assert "looks wrong" in r.json()["detail"] and "re-capture" in r.json()["detail"]
+
+
+def test_household_status_flags_after_red_visit(client, demo):
+    """The v4 area-map status: a red-flagged visit turns the whole household red on the map."""
+    import uuid as _uuid
+
+    h = demo["asha"]
+    ps = client.get("/api/patients", headers=h).json()
+    anc = next(p for p in ps if "ANC" in (p.get("programmes") or []))
+    r = client.post("/api/visits", headers=h, json={"client_uuid": str(_uuid.uuid4()), "patient_id": anc["id"], "programme": "ANC",
+                                                    "visited_at": datetime.now(timezone.utc).isoformat(),
+                                                    "fields": [{"field": "bp", "value": {"systolic": 165, "diastolic": 112}}], "confirmed": True})
+    assert r.status_code in (200, 201), r.text
+    hh = next(x for x in client.get("/api/households", headers=h).json() if x["id"] == anc["household_id"])
+    assert hh["status"] == "red"
 
 
 def test_plan_visits_voice_read(client, demo):

@@ -74,6 +74,45 @@ def post_household(body: HouseholdIn, request: Request, user: User = Depends(req
     return household_out(h, members=True)
 
 
+def _household_statuses(db: Session, hh_ids: list[uuid.UUID]) -> dict:
+    """Area-map statuses: red/amber = a risk-flagged visit in the last 7 days, due = a scheduled appointment today or
+    overdue, ok = visited in the last 30 days, gap = no visit in 30 days, none = no tracked members."""
+    from datetime import date, timedelta as td
+
+    if not hh_ids:
+        return {}
+    members: dict[uuid.UUID, list[uuid.UUID]] = {}
+    for hid, pid in db.execute(select(Patient.household_id, Patient.id).where(Patient.household_id.in_(hh_ids))).all():
+        members.setdefault(hid, []).append(pid)
+    if not members:
+        return {hid: "none" for hid in hh_ids}
+    all_pids = [p for ps in members.values() for p in ps]
+    recent: dict[uuid.UUID, tuple[str, datetime]] = {}
+    for pid, risk, at in db.execute(select(Visit.patient_id, Visit.risk_level, Visit.visited_at).where(Visit.patient_id.in_(all_pids), Visit.visited_at >= now() - td(days=30))).all():
+        if pid not in recent or at > recent[pid][1]:
+            recent[pid] = (risk, at)
+    due_hids = set(db.scalars(select(Patient.household_id).join(Appointment, Appointment.patient_id == Patient.id)
+                              .where(Patient.household_id.in_(hh_ids), Appointment.status == "scheduled", Appointment.due_date <= date.today())).all())
+    out = {}
+    for hid in hh_ids:
+        ps = members.get(hid) or []
+        if not ps:
+            out[hid] = "none"
+            continue
+        risks = [recent[p] for p in ps if p in recent]
+        if any(r == "red" and (now() - at).total_seconds() < 7 * 86400 for r, at in risks):
+            out[hid] = "red"
+        elif any(r == "amber" and (now() - at).total_seconds() < 7 * 86400 for r, at in risks):
+            out[hid] = "amber"
+        elif hid in due_hids:
+            out[hid] = "due"
+        elif risks:
+            out[hid] = "ok"
+        else:
+            out[hid] = "gap"
+    return out
+
+
 @router.get("/households")
 def list_households(village_id: uuid.UUID | None = None, q: str | None = Query(default=None, max_length=60), user: User = Depends(active_user), db: Session = Depends(get_db)):
     stmt = select(Household).options(selectinload(Household.members).selectinload(Patient.enrolments), selectinload(Household.village))
@@ -84,7 +123,9 @@ def list_households(village_id: uuid.UUID | None = None, q: str | None = Query(d
         stmt = stmt.where(Household.village_id == village_id)
     if q:
         stmt = stmt.where(or_(Household.head_name.ilike(f"%{q}%"), Household.house_no.ilike(f"%{q}%")))
-    return [household_out(h, members=True) for h in db.scalars(stmt.order_by(Household.head_name).limit(500))]
+    rows = db.scalars(stmt.order_by(Household.head_name).limit(500)).all()
+    statuses = _household_statuses(db, [h.id for h in rows])
+    return [{**household_out(h, members=True), "status": statuses.get(h.id, "none")} for h in rows]
 
 
 @router.get("/households/{hid}")
@@ -93,7 +134,7 @@ def get_household(hid: uuid.UUID, user: User = Depends(active_user), db: Session
     if not h:
         raise HTTPException(404, "Household not found")
     assert_village(db, user, h.village_id)
-    return household_out(h, members=True)
+    return {**household_out(h, members=True), "status": _household_statuses(db, [h.id]).get(h.id, "none")}
 
 
 @router.post("/households/{hid}/location")

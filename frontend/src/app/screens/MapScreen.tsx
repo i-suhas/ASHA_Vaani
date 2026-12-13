@@ -7,19 +7,31 @@ import { API_BASE, ApiError, get, post, type Facility } from '../api';
 import { GAZETTEER, REGIONS } from '../languages';
 import { getPosition, lastKnownPosition, LocationError } from '../device';
 import { L as tr } from '../i18n';
-import { errText, refreshAll, setPlace, setVoiceRoute, toast, useStore, type Position } from '../store';
+import { errText, go, refreshAll, setPlace, setVoiceRoute, toast, useStore, type Position } from '../store';
 import type { Place } from '../languages';
 import { ago, Card, Empty, Notice, Page } from '../ui/kit';
 import { placeFor } from '../ui/LocationLanguage';
 
 const KIND: Record<string, string> = { sub_centre: 'Sub-centre', phc: 'PHC', chc: 'CHC', district_hospital: 'District hospital', hospital: 'Hospital', clinic: 'Clinic', anganwadi: 'Anganwadi', other: 'Health facility' };
 
+/* Household status colours + labels (the v4 area-map model): a house is red/amber when a recent visit flagged risk,
+   "due" when a visit is scheduled today or overdue, "gap" when nobody visited in 30 days. */
+const STATUS_COLOR: Record<string, string> = { red: '#c1121f', amber: '#b45a00', due: '#14a89a', ok: '#0b7a3e', gap: '#6b7a7d', none: '#d3d9d9' };
+const STATUS_L: Record<string, Record<string, string>> = {
+  red: { en: 'Red flag', hi: 'लाल संकेत', kn: 'ಕೆಂಪು ಸೂಚನೆ', mr: 'लाल संकेत', te: 'ఎరుపు సూచన' },
+  amber: { en: 'Amber flag', hi: 'पीला संकेत', kn: 'ಹಳದಿ ಸೂಚನೆ', mr: 'पिवळा संकेत', te: 'పసుపు సూచన' },
+  due: { en: 'Visit planned', hi: 'भेंट तय है', kn: 'ಭೇಟಿ ಯೋಜಿತೆ', mr: 'भेट नियोजित', te: 'సందర్శన ప్రణాళిక' },
+  ok: { en: 'Visited recently', hi: 'हाल में भेंट हुई', kn: 'ಇತ್ತೀಚೆಗೆ ಭೇಟಿ', mr: 'अलीकडे भेट', te: 'ఇటీవల సందర్శించారు' },
+  gap: { en: 'No visit in 30 days', hi: '30 दिन से भेंट नहीं', kn: '30 ದಿನ ಭೇಟಿ ಇಲ್ಲ', mr: '30 दिवसांत भेट नाही', te: '30 రోజులుగా సందర్శన లేదు' },
+  none: { en: 'Other household', hi: 'अन्य घर', kn: 'ಇತರ ಮನೆ', mr: 'इतर घर', te: 'ఇతర ఇల్లు' },
+};
+
 export default function MapScreen() {
-  const { lang, households, villages, online, place, appointments, patients } = useStore();
+  const { lang, households, villages, online, place, appointments, patients, user } = useStore();
   const voiceRoute = useStore((s) => s.voiceRoute);
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
-  const layers = useRef<{ me?: L.LayerGroup; fac?: L.LayerGroup; hh?: L.LayerGroup; route?: L.LayerGroup }>({});
+  const layers = useRef<{ me?: L.LayerGroup; fac?: L.LayerGroup; hh?: L.LayerGroup; route?: L.GeoJSON }>({});
   const [origin, setOrigin] = useState<Position | null>(null);
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [facWarn, setFacWarn] = useState<string | null>(null);
@@ -58,7 +70,7 @@ export default function MapScreen() {
 
   useEffect(() => {
     if (!el.current || map.current) return;
-    const m = L.map(el.current, { zoomControl: true, attributionControl: true });
+    const m = L.map(el.current, { zoomControl: true, attributionControl: true, preferCanvas: true });
     // Same-origin tile proxy (backend caches tiles; the service worker keeps tiles you have viewed for offline use).
     const tiles = L.tileLayer(`${API_BASE}/api/tiles/{z}/{x}/{y}.png`, { maxZoom: 19, attribution: 'Map data © OpenStreetMap contributors · Wikimedia maps' })
       .on('tileerror', () => setTileErr((n) => n + 1))
@@ -109,20 +121,52 @@ export default function MapScreen() {
     m.setView([origin.lat, origin.lng], Math.max(m.getZoom(), 13));
   }, [origin]);
 
-  // households
+  // households: status-coloured dots, numbered when part of the planned route; admins see an aggregated,
+  // name-hidden view per village (the same privacy model as the v4 supervisor map)
   useEffect(() => {
     const m = map.current;
     if (!m) return;
     layers.current.hh?.remove();
     const g = L.layerGroup().addTo(m);
-    located.forEach((h) =>
-      L.circleMarker([h.location!.lat, h.location!.lng], { radius: 7, color: '#fff', weight: 2, fillColor: sel.has(h.id) ? '#c1121f' : '#3a565a', fillOpacity: 1 })
-        .bindTooltip(`${h.head_name}${h.house_no ? ' · ' + h.house_no : ''} (±${h.location!.accuracy_m ?? '?'} m)`)
-        .on('click', () => setSel((s) => toggle(s, h.id)))
-        .addTo(g),
-    );
+    if (user?.role === 'admin') {
+      const clusters = new Map<string, { lat: number; lng: number; n: number; flagged: number; gap: number; name: string }>();
+      located.forEach((h) => {
+        const key = h.village ?? '?';
+        const c = clusters.get(key) ?? { lat: 0, lng: 0, n: 0, flagged: 0, gap: 0, name: h.village ?? 'Village' };
+        if (h.location) { c.lat += h.location.lat; c.lng += h.location.lng; c.n++; if (h.status === 'red' || h.status === 'amber') c.flagged++; if (h.status === 'gap') c.gap++; }
+        clusters.set(key, c);
+      });
+      for (const c of clusters.values()) if (c.n) {
+        L.circle([c.lat / c.n, c.lng / c.n], { radius: 500 + c.n * 150, color: c.flagged ? STATUS_COLOR.amber : STATUS_COLOR.ok, fillOpacity: 0.25, weight: 2 })
+          .bindPopup(`<b>${escapeHtml(c.name)}</b><br>${c.n} tracked households · ${c.flagged} flagged · ${c.gap} coverage gap(s)<br><i>Aggregated view — names hidden for supervisors</i>`)
+          .addTo(g);
+      }
+    } else {
+      const orderOf = new Map<string, number>((route?.stops ?? []).filter((s: any) => s.household_id).map((s: any) => [s.household_id, s.order]));
+      located.forEach((h) => {
+        const st = h.status ?? 'none';
+        const order = orderOf.get(h.id);
+        const color = STATUS_COLOR[st] ?? STATUS_COLOR.none;
+        const icon = L.divIcon({
+          className: '',
+          html: order
+            ? `<div style="background:${color};color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font:700 12px/1 system-ui">${order}</div>`
+            : `<div style="background:${st === 'gap' ? 'transparent' : color};border:2.5px solid ${color};box-shadow:0 0 0 2px #fff;width:14px;height:14px;border-radius:50%"></div>`,
+          iconSize: order ? [28, 28] : [14, 14],
+          iconAnchor: order ? [14, 14] : [7, 7],
+        });
+        const rows = (h.members ?? []).map((p) => `<div style="margin:2px 0"><a href="#" data-pid="${p.id}" style="color:#095e59;font-weight:700;text-decoration:underline">${escapeHtml(p.name)}</a>${p.relation ? ` <span style="color:#6b7a7d">(${escapeHtml(p.relation)})</span>` : ''}</div>`).join('');
+        L.marker([h.location!.lat, h.location!.lng], { icon, zIndexOffset: order ? 500 : 0, title: h.head_name, keyboard: true })
+          .bindPopup(`<b>${escapeHtml(h.head_name)}${h.house_no ? ' · ' + escapeHtml(h.house_no) : ''}</b><br>${STATUS_L[st]?.[lang] ?? ''}${rows ? `<div style="margin-top:6px;border-top:1px solid #e4e4e4;padding-top:4px">${rows}</div>` : ''}`, { maxWidth: 240 })
+          .on('popupopen', (e) => {
+            e.popup.getElement()?.querySelectorAll('a[data-pid]').forEach((a) =>
+              a.addEventListener('click', (ev) => { ev.preventDefault(); go('person', (a as HTMLElement).dataset.pid!); }));
+          })
+          .addTo(g);
+      });
+    }
     layers.current.hh = g;
-  }, [households, sel]);
+  }, [households, route, patients, lang, user]);
 
   // facilities
   useEffect(() => {
@@ -178,17 +222,9 @@ export default function MapScreen() {
     try {
       const r = await post<any>('/api/routes/plan', { origin: { lat: o.lat, lng: o.lng }, household_ids: ids, optimise: true, prioritise: true });
       layers.current.route?.remove();
-      const drawn = L.geoJSON(r.geometry, { style: { color: '#095e59', weight: 5, opacity: 0.8 } });
-      // numbered visit stops: red = high priority (overdue / risk-flagged / late pregnancy), teal = routine
-      const nums = L.layerGroup();
-      r.stops.filter((s: any) => s.household_id).forEach((s: any) => {
-        L.marker([s.lat, s.lng], {
-          icon: L.divIcon({ className: '', html: `<div style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:${s.priority === 'high' ? '#c1121f' : '#095e59'};color:#fff;font:700 13px/1 system-ui;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)">${s.order}</div>`, iconSize: [26, 26], iconAnchor: [13, 13] }),
-          zIndexOffset: 800,
-        }).bindTooltip(`${s.order}. ${s.head_name}${s.reason ? ' · ' + s.reason : ''}`).addTo(nums);
-      });
-      layers.current.route = L.layerGroup([drawn, nums]).addTo(map.current!);
-      map.current!.fitBounds(drawn.getBounds().pad(0.2));
+      // the road line only; the numbered stops are drawn by the household layer itself (status-coloured, ordered)
+      layers.current.route = L.geoJSON(r.geometry, { style: { color: '#095e59', weight: 5, opacity: 0.8 } }).addTo(map.current!);
+      map.current!.fitBounds(layers.current.route.getBounds().pad(0.2));
       setRoute(r);
     } catch (e) {
       toast(e instanceof ApiError ? e.message : String(e), 'error', 6000);
@@ -305,11 +341,18 @@ export default function MapScreen() {
               </div>
             )}
           </div>
-          <p className="flex flex-wrap gap-3 px-3 py-2 text-[0.8125rem] text-ink-mute">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-[0.8125rem] text-ink-mute">
+            {(() => {
+              const counts = located.reduce<Record<string, number>>((m, h) => { const st = h.status ?? 'none'; m[st] = (m[st] ?? 0) + 1; return m; }, {});
+              return Object.entries(STATUS_L).filter(([k]) => located.some((h) => (h.status ?? 'none') === k)).map(([k, l]) => (
+                <span key={k} data-testid={`map-legend-${k}`}>
+                  <span className="mr-1 inline-block h-3 w-3 rounded-full align-middle" style={{ background: k === 'gap' ? 'transparent' : STATUS_COLOR[k], border: `2.5px solid ${STATUS_COLOR[k]}` }} />
+                  {l[lang] ?? l.en}{counts[k] ? ` (${counts[k]})` : ''}
+                </span>
+              ));
+            })()}
             <span><span className="mr-1 inline-block h-3 w-3 rounded-full border-[3px] border-[#0b7a3e] align-middle" />Verified facility</span>
             <span><span className="mr-1 inline-block h-3 w-3 rounded-full border-[3px] border-[#b45a00] align-middle" />OpenStreetMap, not verified</span>
-            <span><span className="mr-1 inline-block h-3 w-3 rounded-full bg-[#3a565a] align-middle" />Saved house</span>
-            <span><span className="mr-1 inline-block h-3 w-3 rounded-full bg-[#095e59] align-middle" />You / start</span>
           </p>
         </div>
         <div className="space-y-4">

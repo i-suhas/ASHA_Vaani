@@ -80,3 +80,14 @@ memory/test_credentials.md
 
 # Mobile development
 android-sdk/
+# Environment secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Emergent workspace state & build artifacts
+.emergent/
+test_reports/automation_output/
+backend/.tile_cache/
+frontend_old_*/
+backend_old_*/

@@ -5,7 +5,6 @@ The ASHA speaks the visit in her own language, the form fills itself, she confir
 rules, and the ANM is alerted live. It works offline and tells families which government schemes they qualify for.
 Built with purpose by **Team_VoiceCode**.
 
-> **For the finale:** demo logins, the 5-minute script, the 90-second pitch, architecture and the verification matrix are in
 > **[docs/FINALE.md](docs/FINALE.md)**. Browser test results: [docs/e2e-results.txt](docs/e2e-results.txt). Screenshots: [docs/screenshots](docs/screenshots).
 > All demo data is synthetic. This is not a certified medical device.
 >

@@ -1,203 +1,161 @@
-# expo
+# ASHA Vaani — finale edition (v3.0)
 
-A small starter for a mobile app with a backend: **FastAPI with MongoDB**
-behind an **Expo + expo-router** app in strict TypeScript. The app runs as a
-web preview in the browser, in Expo Go on a phone, and as a native build.
-Nothing app-specific is built yet; it is a skeleton to build on.
+Voice-first field-health app for **ASHA workers**, **ANM supervisors** and **administrators** anywhere in India.
+The ASHA speaks the visit in her own language, the form fills itself, she confirms it, the server applies MoHFW guideline
+rules, and the ANM is alerted live. It works offline and tells families which government schemes they qualify for.
+Built with purpose by **Team_VoiceCode**.
 
-Versions are not written down here. Every package is at whatever
-`package.json` pins; open that file only when a version actually matters.
+> **For the finale:** demo logins, the 5-minute script, the 90-second pitch, architecture and the verification matrix are in
+> **[docs/FINALE.md](docs/FINALE.md)**. Browser test results: [docs/e2e-results.txt](docs/e2e-results.txt). Screenshots: [docs/screenshots](docs/screenshots).
+> All demo data is synthetic. This is not a certified medical device.
+>
+> **New in 3.0:** four programme cards (ANC · PNC/Immunisation · NCD · Family survey) with live counts; *Speak a task* — one
+> code-mixed sentence becomes several checked actions (visit + follow-up + "who is due tomorrow?") that are saved only after a
+> spoken or tapped "yes", with receipts; server-side records search; visit corrections with immutable history; ANM alert inbox;
+> vaccinations; family surveys; PostGIS nearby; Sarvam saaras:v4 code-mix + bulbul:v4-flash; optional Gemini Flash-Lite / local
+> Qwen 3 intent labels; local Whisper + failover; Supabase sign-in adapter + deny-all RLS; threshold versions with approval.
+> Audit: [docs/BASELINE_AUDIT.md](docs/BASELINE_AUDIT.md) · results: [docs/TEST_REPORT.md](docs/TEST_REPORT.md) · one-pager: [docs/JURY_BRIEF.md](docs/JURY_BRIEF.md).
 
-## Layout
+## Quick start (pick one)
 
-```
-expo/
-  backend/   FastAPI + motor (async MongoDB) + Pydantic v2 — python, /root/.venv
-  frontend/  Expo + expo-router (file-based routes under app/)
-  memory/    test_credentials.md — logins the testing subagent reads
-  tests/     backend pytest package
-```
+### A. Docker — one command (Windows, macOS, Linux)
 
-## Running
-
-Supervisor runs everything in the pod (see "Pod conventions"). By hand, from
-two terminals:
-
-```bash
-cd backend && uvicorn server:app --host 0.0.0.0 --port 8001 --reload   # http://localhost:8001
-cd frontend && yarn expo start --port 3000                             # web preview + Expo Go QR
-```
-
-## How the app reaches the backend
-
-Every backend route lives under `/api`, because the backend mounts one
-`APIRouter(prefix="/api")`. The public preview URL sits in front of both
-servers: `/api/*` is forwarded to the backend on `8001`, everything else to
-Metro on `3000`.
-
-The app reads that URL from `EXPO_PUBLIC_BACKEND_URL` in its `.env` (filled in
-by the platform) and calls `EXPO_PUBLIC_BACKEND_URL + "/api/..."`. The URL has
-to be absolute because the same bundle runs on a phone in Expo Go, where a
-relative `/api` has nothing to reach. So: never `localhost`, never a port,
-never a relative path. Only `EXPO_PUBLIC_*` names are visible to the app, and
-Metro bakes their values in at bundle time, so a `.env` change takes effect
-only after you restart the Metro program (`expo`).
-
-## Backend
-
-FastAPI, async throughout. The venv is `/root/.venv` (`python` on PATH);
-dependencies come from `backend/requirements.txt`.
-
-- **Entry point.** `backend/server.py` creates `app`, creates
-  `api_router = APIRouter(prefix="/api")`, registers routes **on the router**,
-  then calls `app.include_router(api_router)`. CORS is open. Never attach a
-  route to `app` directly; it lands outside `/api` and the phone cannot reach
-  it.
-- **The route pattern.** Copy the `status` route: a Pydantic model for the
-  body and one for the response (`StatusCheckCreate`, `StatusCheck`), an
-  `async def` handler decorated with
-  `@api_router.post("/status", response_model=StatusCheck)`, and an awaited
-  motor call inside. FastAPI validates the body before your handler runs; a bad
-  body gets an automatic `422` with `{"detail": [...]}`.
-- **Growing.** When `server.py` gets crowded, move models to `backend/models/`
-  and routes to `backend/routers/`, one module per resource, each exporting an
-  `APIRouter` that `server.py` mounts with `api_router.include_router(...)`.
-- **MongoDB.** `server.py` creates `client = AsyncIOMotorClient(MONGO_URL)` and
-  `db = client[DB_NAME]`; routers import `db` from there (or from
-  `backend/lib/db.py` once you split files). Collections are attributes:
-  `await db.status_checks.find({}, {"_id": 0}).sort("timestamp", -1).limit(limit).to_list(limit)`.
-  Every query's index goes in `INDEXES` next to `db`. Motor connects
-  lazily, so importing `server` never waits on Mongo.
-- **Ids.** Documents use a string `id` from `uuid4`, not `ObjectId`, which
-  cannot be turned into JSON. Keep the `uuid4` default-factory pattern and
-  leave `_id` out of every response.
-- **Config.** `backend/.env` holds `MONGO_URL` and `DB_NAME`, loaded with
-  `python-dotenv`. Mongo runs in the pod, so `MONGO_URL` is `localhost`. Add
-  new secrets here and read them with `os.environ`.
-- **Dates.** Store aware UTC (`datetime.now(timezone.utc)`, never `utcnow()`);
-  motor returns datetimes without a timezone, so attach one before comparing.
-- **Quick check.** `cd /app/backend && python -c 'import server'` catches
-  syntax and import errors without waiting for the supervisor log.
-
-## Frontend
-
-- The app is built with Expo, React Native and React, written in strict
-  TypeScript. The version is as per mentioned in `package.json`. Check there
-  if it matters. Metro, the dev server, listens on port `3000` and
-  does two jobs at once: it serves the web preview you see in the browser, and
-  it serves the manifest that Expo Go downloads when a phone scans the QR
-  code. The import alias `@/*` points at the root of the app folder, so
-  `@/src/theme` means `frontend/src/theme.ts`.
-- **Routing** is expo-router, file-based: every file under `app/` is a screen
-  (`app/profile/settings.tsx` is `/profile/settings`), `_layout.tsx` files
-  define navigators, typed routes are on. Non-screen code (components, hooks,
-  the API module, utilities) goes under `src/`. `app/index.tsx` is a
-  placeholder; replace it.
-- **Root layout.** `app/_layout.tsx` wraps the app in `ErrorBoundary` →
-  `QueryClientProvider` → `KeyboardProvider` → `<Stack>`. Keep those when you
-  rewrite it; add your route groups and login gating inside the `Stack`.
-- **Theme.** `src/theme.ts` holds the color tokens (keys match the `color`
-  block of `/app/design_guidelines.json`), `useTheme()` and `makeStyles()`.
-  Every color in a `.tsx` file comes from it; see `TEMPLATE.md` §5.
-- **Storage.** `import { storage } from "@/src/utils/storage"`: `getItem`,
-  `setItem`, `removeItem` for ordinary data; `secureGet`, `secureSet`,
-  `secureRemove` for tokens. Never import AsyncStorage, SecureStore, MMKV or
-  `expo-sqlite/kv-store` directly.
-- **Uploads.** `import { uploadForm } from "@/src/utils/upload"` for every
-  file upload: `uploadForm(url, { fields, files: { image: { uri, name, mimeType } } })`.
-  Never append `{ uri, name, type }` to a `FormData` yourself and never set
-  `Content-Type`; that passes in the web preview and throws
-  `Unsupported FormDataPart implementation` on a phone (see `TEMPLATE.md` §9).
-- **Data.** TanStack Query is wired (`src/query-client.ts`, provider in the
-  root layout). Use `useQuery` and `useMutation` against one typed API module
-  (`src/api.ts`, see `TEMPLATE.md` §4), not fetch inside `useEffect`. Nothing
-  generates types across the Python boundary: write a TypeScript interface
-  mirroring each Pydantic model and change both in the same edit.
-- **Error boundary.** `src/components/error-boundary.tsx` is mounted once at
-  the root; a render crash shows a reload screen instead of a blank app. Do not
-  add more.
-- **testIDs.** `constants/testIds/` is the registry (`auth.js` ships); one file
-  per feature, re-exported from `index.js`. React Native uses `testID`, with
-  kebab-case values by role.
-- **`app.json`** is yours: name, slug, scheme, icon/splash, plugins,
-  permissions. `ios.bundleIdentifier` and `android.package` are set by the
-  platform; leave them unless the user asks.
-- **Packages.** `yarn expo install <package>` for SDK-matched versions. Never
-  npm; avoid plain `yarn add` for Expo/RN packages. The `preinstall` guard
-  refuses `expo-av`, `expo-barcode-scanner`, `expo-background-fetch` and
-  `expo-file-system/legacy`.
-
-## TypeScript
-
-`tsconfig.json` extends `expo/tsconfig.base` with `strict: true`. In the pod:
+Install [Docker Desktop](https://www.docker.com/products/docker-desktop/), then in this folder:
 
 ```bash
-cd /app/frontend && yarn tsc --noEmit
+docker compose up --build
 ```
 
-Metro only transpiles, so this is the only place type errors show up. Lint
-with `yarn lint` from the same directory (`expo lint`).
+Open **http://localhost:8000**. The synthetic finale demo is loaded automatically.
 
-## When the build is complete (tier 1)
+| Role | Phone | Code |
+|---|---|---|
+| ASHA | `9800000002` | shown on screen ("development") |
+| ANM | `9800000003` | shown on screen |
+| Administrator | `9800000001` | shown on screen |
+| Pending sign-up | `9800000004` | approve it as administrator |
 
-Run three checks once, in the same turn: a curl smoke over the key `/api`
-endpoints through `EXPO_PUBLIC_BACKEND_URL` (status plus one field, and one
-request that should fail); `yarn tsc --noEmit` from the app dir; and one
-happy-path walk through the core journey on the web preview at a phone
-viewport. All clean → restart Metro and finish. Any failure is a real bug: fix
-it, re-run that check, then hand over to the testing subagent. No typecheck,
-lint or smoke passes while still building; tier 1 runs exactly once.
+Reset to a clean demo: `docker compose down -v && docker compose up --build`.
 
-## Testing
+### B. Without Docker
 
-**Backend (pytest).** Specs in `backend/tests/` as `test_*.py`; its
-`conftest.py` ships `base_url`, `api_base` and `client` fixtures and an
-`api_url()` helper (the URL comes from `EXPO_PUBLIC_BACKEND_URL`). Run from
-`backend/` so `pytest.ini` and the root `conftest.py` are picked up:
+Requirements: Python 3.11+, Node 18.18+, PostgreSQL 16 with pgvector
+(Linux `apt install postgresql-16-pgvector`; macOS `brew install postgresql@16 pgvector`; Windows: the EDB installer + pgvector, or use option A).
 
 ```bash
-cd /app/backend && pytest tests
+# 1. database (once)
+createuser -P asha            # password: asha  (or set DATABASE_URL to your own)
+createdb -O asha asha_vaani
+psql -d asha_vaani -c "CREATE EXTENSION vector"
+
+# 2. everything else: installs, writes backend/.env, migrates, seeds, builds the PWA, starts on :8000
+./scripts/run-local.sh                 # Linux / macOS
+powershell -ExecutionPolicy Bypass -File scripts\run-local.ps1     # Windows
 ```
 
-`backend/pytest.ini` sets `addopts = -n 2 --dist loadscope`, so tests already
-run in parallel; do not pass your own `-n`. Serial is `-n 0`, not
-`-p no:xdist` (the root `backend/conftest.py` turns that into a serial run
-instead of an error, but `-n 0` is the supported way). Tests hit the live
-uvicorn process, the same app the preview shows.
+Manual steps, if you prefer:
 
-**Frontend (web preview).** The testing subagent drives `http://localhost:3000`
-with Playwright at a phone viewport and writes
-`/app/test_reports/iteration_N.json`. It cannot open Expo Go, so native-only
-chrome (native tabs, SF Symbols, permission prompts) is checked by following
-`TEMPLATE.md` §6 to §8, not by screenshot. Give it every login through
-`memory/test_credentials.md`.
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+cp .env.example .env        # then set SECRET_KEY, FIELD_ENCRYPTION_KEY, AUTH_PROVIDER=dev, EMBEDDINGS_PROVIDER=none, DATABASE_URL
+alembic upgrade head
+python -m app.cli seed-finale        # synthetic Karnataka villages + judge-mode cases + demo numbers
+# python -m app.cli reset-demo --yes # before going on stage: deletes ONLY synthetic records and reseeds
+python -m app.cli ingest             # guideline summaries (+ any PDFs in knowledge/pdfs)
+uvicorn app.main:app --port 8000
 
-## Pod conventions
+# second terminal, repo root
+npm ci
+VITE_API_BASE=same-origin npm run build     # FastAPI then serves the PWA on :8000
+# or live-reload dev UI:  VITE_API_BASE=http://localhost:8000 npm run dev   → http://localhost:5173
+```
 
-In the Emergent pod this template runs under supervisord; these override the
-local-run notes above.
+**On a phone:** microphone and GPS need HTTPS. Use the free Render deploy below, or a tunnel
+(`cloudflared tunnel --url http://localhost:8000`) and open the HTTPS address.
 
-- Programs: `expo` (Metro, `/app/frontend`), `backend` (uvicorn,
-  `/app/backend`), `mongodb`. After changing
-  `.env` or `app.json`, or installing a dependency, restart and wait:
+## Deploy free (Render) — about 10 minutes
 
-  ```bash
-  sudo supervisorctl restart expo backend
-  for i in $(seq 60); do curl -sf http://localhost:8001/api/ >/dev/null && break; sleep 1; done
-  for i in $(seq 90); do curl -s -m 2 http://localhost:3000/status | grep -q 'packager-status:running' && break; sleep 2; done
-  ```
+1. Create a GitHub repository and push this folder to it (`git init && git add . && git commit -m "ASHA Vaani" && git push`).
+2. Sign in at [render.com](https://render.com) with GitHub (free, no card needed for the free plan).
+3. **New → Blueprint** → pick your repository → Render reads [`render.yaml`](render.yaml) → **Apply**.
+4. Wait for the build (~5–8 minutes). It creates a free PostgreSQL database and a free web service, runs migrations and
+   loads the synthetic demo.
+5. Open the `https://asha-vaani-….onrender.com` link and sign in with the demo numbers above.
 
-- Status only after a restart you triggered: `sudo supervisorctl status expo
-  backend`. Logs: `/var/log/supervisor/expo.err.log`,
-  `expo.out.log`, `backend.err.log`, `backend.out.log`.
-- In a browser, open the preview URL. On a phone,
-  scan the Expo Go QR code. The backend answers on `8001` directly, or through
-  the preview URL under `/api`.
-- Mongo runs in the pod (`mongod --bind_ip_all`); `MONGO_URL` is `localhost`.
-- Both servers reload on code edits (Fast Refresh, uvicorn `--reload`), so
-  normal iteration needs no restart. You still restart after `.env`,
-  `app.json` or package changes, and always restart Metro before handing the
-  preview back to the user.
-- Protected, never edit (relative to the app dir): `metro.config.js`,
-  `scripts/**`, `tsconfig.json`, `eslint.config.js`, the platform keys in
-  `.env`, and `backend/pytest.ini`. Never create `eas.json`.
+Free-plan limits: the service sleeps after ~15 minutes without traffic (the next visit takes ~1 minute to wake — open it a
+few minutes before you present) and the free database expires after 30 days. The free blueprint uses on-screen
+development OTP with synthetic data; for real users use [`render.production.yaml`](render.production.yaml) and
+[docs/CREDENTIALS.md](docs/CREDENTIALS.md).
+
+Other hosts: any Docker host works (Railway, Fly.io, Google Cloud Run, a VM). Provide `DATABASE_URL` for a Postgres with
+pgvector (Neon and Supabase free tiers support it), and set `ENV=demo AUTH_PROVIDER=dev SEED_DEMO=true` for a demo.
+
+## What's in it
+
+| ASHA (phone) | ANM (phone or desktop) | Administrator |
+|---|---|---|
+| Sign in with phone + OTP; new users wait for approval | Live queue of flagged visits (no reload) | Approve sign-ups; assign roles and villages (no one chooses their own) |
+| **Location → language**: GPS (or place search) finds state, district, village and recommends that region's languages with the reason; 23 languages, all 36 states/UTs, district overrides, custom BCP-47 locales | Review notes, replies, worker activity, village coverage, overdue referrals | Create villages anywhere in India |
+| **Voice**: browser dictation in the chosen locale (kn-IN, hi-IN …), server speech-to-text, Wispr Flow API, or Wispr Flow app / keyboard dictation, with a warning when the text comes out in the wrong script | Referral inbox: acknowledge → under review → assign follow-up → resolve, with a message thread | Verify facilities (OpenStreetMap ones stay "not verified" until then) |
+| Form fills itself from speech; read-back; explicit confirmation; server re-validation | Dashboard: visits by risk, referrals by status, vaccinations due | Upload official guideline PDFs (page-cited answers) |
+| Deterministic risk alerts: observed values, rule, why it matters, guideline source, what to do next, referral vs ANM review | | De-identified reports and CSV (no names, no phone numbers) |
+| Map of India: place/facility search, verified vs unverified facilities, radius, save house location, visit route with skipped houses; tiles via a same-origin cached proxy | | Audit log |
+| **Government schemes** per person (PMSMA, JSY, JSSK, PMMVY, U-WIN, HBNC, PM-JAY 70+, NCD 30+, ABHA): why, documents, steps, official source, read aloud | | |
+| Vaani assistant: today's visits, find a person, vaccinations, nearest centre, ANM messages, health questions, schemes, prepare a visit or referral (always confirmed on the normal screen) | | |
+| Offline: cached records, queued actions, exactly-once sync, conflict states, Sync now | | |
+
+## Tests
+
+```bash
+cd backend && pytest -q                 # 124 tests on real PostgreSQL (TEST_DATABASE_URL, default asha_vaani_test)
+cd backend && alembic upgrade head && alembic check
+cd backend && PYTHONPATH=. python ../tools/benchmark.py dev       # voice planner benchmark (125 synthetic cases)
+cd backend && PYTHONPATH=. python ../tools/benchmark.py heldout   # 40 held-out cases (report only, never tuned on)
+npm test                                # 38 tests (extraction, rules, language engine, script detection)
+npm run typecheck && npm run build
+# browser E2E (31 steps, two live sessions): fresh DB + seed-finale + ingest, server started with
+#   ENV=development AUTH_PROVIDER=dev OTP_RESEND_SECONDS=0 OTP_MAX_REQUESTS_PER_HOUR=1000
+node tools/e2e.mjs http://localhost:8000 [screenshotDir]
+```
+
+Windows (PowerShell): replace `PYTHONPATH=. python` with `$env:PYTHONPATH='.'; python`, and `source .venv/bin/activate`
+with `.venv\Scripts\activate`. Results of the last run are in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+
+## Configuration
+
+`backend/.env.example` lists every variable. Key ones:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `ENV` | `development` | `development` / `test` / `demo` (public demo with synthetic data) / `production` |
+| `AUTH_PROVIDER` | `firebase` | `dev` shows the OTP on screen (refused in production); `firebase` or `twilio` for real SMS |
+| `SEED_DEMO` | — | `true` loads the synthetic finale demo at container start (idempotent) |
+| `DATA_PROCESSING_APPROVED` | `false` | must be `true` before any cloud speech or LLM call is made |
+| `SARVAM_API_KEY`, `WISPR_API_KEY`, `LLM_API_KEY` | empty | optional providers; the app says clearly when one is not configured |
+| `TILE_URL`, `NOMINATIM_URL`, `OVERPASS_URL`, `OSRM_URL` | public OSM | point these at your own servers for production |
+
+## Data and safety rules built in
+
+- Synthetic records only for demonstrations (`is_synthetic`, shown on screen).
+- Nothing is saved, changed, shared or sent without an explicit confirmation by the user.
+- AI never sets thresholds, diagnoses or prescribes. Alerts come from the rule file; the assistant only chooses among allow-listed tools.
+- Patient records are never sent to an LLM; names are removed from questions before any LLM call.
+- Phone numbers are always encrypted at rest and masked in lists; no API keys in the browser; raw audio is not stored.
+- Location is read only when the user taps a location button.
+
+## Repository map
+
+```
+backend/app/            FastAPI: config, models, security, routers/, services/ (languages, schemes, geo, rag, speech, clinical), cli.py
+backend/migrations/     Alembic (0001 schema, 0002 user locale)
+backend/tests/          pytest (PostgreSQL)
+backend/knowledge/demo/ synthetic guideline PDF for the upload demo
+src/app/                PWA: api client, offline store, live events, languages.ts, screens/, ui/
+src/config/             deployment.json (rules, lexicon), india_languages.json, schemes.json, knowledge.json
+tools/                  e2e.mjs (browser test), overflow-debug.mjs, make_synthetic_guideline_pdf.py
+scripts/                run-local.sh / run-local.ps1
+docs/                   FINALE.md, CREDENTIALS.md, INTEROPERABILITY.md, e2e-results.txt, screenshots/
+render.yaml             free demo blueprint · render.production.yaml for real deployments
+```

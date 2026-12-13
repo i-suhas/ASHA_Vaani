@@ -1,0 +1,3104 @@
+{
+  "schema_version": 1,
+  "config_version": "2026.11-r1",
+  "deployment": {
+    "name": "ASHA Vaani field pilot",
+    "programme": "NHM — RCH & NCD screening",
+    "note": "Demo configuration. Clinical thresholds follow the hackathon brief and must be validated by the district clinical lead before field use."
+  },
+  "districts": [
+    {
+      "id": "lucknow",
+      "district": "Lucknow",
+      "state": "Uttar Pradesh",
+      "state_code": "UP",
+      "label": "Lucknow, UP",
+      "language": "hi",
+      "lat": 26.8467,
+      "lng": 80.9462,
+      "sub_centre": "SC Ramnagar",
+      "phc": "PHC Chinhat",
+      "asha_id": "ASHA-UP-0427",
+      "anm": {
+        "name": "Meena Srivastava",
+        "phone_masked": "+91 98••••4410"
+      }
+    },
+    {
+      "id": "mysuru",
+      "district": "Mysuru",
+      "state": "Karnataka",
+      "state_code": "KA",
+      "label": "Mysuru, KA",
+      "language": "kn",
+      "lat": 12.2958,
+      "lng": 76.6394,
+      "sub_centre": "SC Hootagalli",
+      "phc": "PHC Bogadi",
+      "asha_id": "ASHA-KA-1182",
+      "anm": {
+        "name": "Shashikala R",
+        "phone_masked": "+91 94••••2087"
+      }
+    },
+    {
+      "id": "nagpur",
+      "district": "Nagpur",
+      "state": "Maharashtra",
+      "state_code": "MH",
+      "label": "Nagpur, MH",
+      "language": "mr",
+      "lat": 21.1458,
+      "lng": 79.0882,
+      "sub_centre": "SC Hingna",
+      "phc": "PHC Kamptee",
+      "asha_id": "ASHA-MH-0761",
+      "anm": {
+        "name": "Vaishali Deshmukh",
+        "phone_masked": "+91 97••••6631"
+      }
+    },
+    {
+      "id": "hyderabad",
+      "district": "Hyderabad",
+      "state": "Telangana",
+      "state_code": "TS",
+      "label": "Hyderabad, TS",
+      "language": "te",
+      "lat": 17.385,
+      "lng": 78.4867,
+      "sub_centre": "SC Shamshabad",
+      "phc": "PHC Medchal",
+      "asha_id": "ASHA-TS-0315",
+      "anm": {
+        "name": "Padmavathi K",
+        "phone_masked": "+91 99••••1954"
+      }
+    }
+  ],
+  "languages": {
+    "hi": {
+      "label": "हिंदी",
+      "short": "हि",
+      "bcp47": "hi-IN"
+    },
+    "en": {
+      "label": "English",
+      "short": "EN",
+      "bcp47": "en-IN"
+    },
+    "kn": {
+      "label": "ಕನ್ನಡ",
+      "short": "ಕ",
+      "bcp47": "kn-IN"
+    },
+    "mr": {
+      "label": "मराठी",
+      "short": "म",
+      "bcp47": "mr-IN"
+    },
+    "te": {
+      "label": "తెలుగు",
+      "short": "తె",
+      "bcp47": "te-IN"
+    }
+  },
+  "extraction": {
+    "auto_accept": 0.9,
+    "clarify_min": 0.6,
+    "danger_confirm_min": 0.5,
+    "danger_confirm_max": 0.85,
+    "min_words": 3,
+    "silence_ms": 2000,
+    "bp": {
+      "systolic_min": 60,
+      "systolic_max": 250,
+      "diastolic_min": 30,
+      "diastolic_max": 150
+    },
+    "gestational_month": {
+      "min": 1,
+      "max": 9
+    },
+    "weight_kg": {
+      "min": 0.5,
+      "max": 150
+    },
+    "hb": {
+      "min": 3,
+      "max": 18
+    }
+  },
+  "programs": {
+    "ANC": {
+      "mandatory_fields": [
+        "name",
+        "gestational_month",
+        "bp"
+      ]
+    },
+    "PNC_IMM": {
+      "mandatory_fields": [
+        "name"
+      ]
+    },
+    "NCD": {
+      "mandatory_fields": [
+        "name",
+        "bp"
+      ]
+    }
+  },
+  "thresholds": {
+    "anc_amber_bp": {
+      "systolic": 140,
+      "diastolic": 90
+    },
+    "anc_red_bp": {
+      "systolic": 160,
+      "diastolic": 110
+    },
+    "ncd_amber_bp": {
+      "systolic": 140,
+      "diastolic": 90
+    },
+    "ncd_red_bp": {
+      "systolic": 180,
+      "diastolic": 110
+    }
+  },
+  "risk_rules": {
+    "ANC": {
+      "red": [
+        {
+          "id": "ANC-R1",
+          "when": {
+            "bp_at_least": "anc_red_bp"
+          },
+          "reason": "Severe hypertension in pregnancy (BP at or above red threshold)",
+          "source": {
+            "title": "Guidelines for Antenatal Care and Skilled Attendance at Birth by ANMs/LHVs/SNs",
+            "publisher": "MoHFW",
+            "section": "Hypertensive disorders of pregnancy / danger signs"
+          },
+          "why": "Very high blood pressure in pregnancy can mean severe pre-eclampsia, which can quickly harm both mother and baby (fits, stroke, placental problems).",
+          "next_step": "Arrange same-day transfer to the nearest PHC/FRU with a doctor (call 108 if she has any danger sign). Inform the ANM now. Do not give any medicine yourself.",
+          "recommend": "referral"
+        },
+        {
+          "id": "ANC-R2",
+          "when": {
+            "all": [
+              {
+                "bp_at_least": "anc_amber_bp"
+              },
+              {
+                "symptom_any": [
+                  "severe_headache",
+                  "blurred_vision",
+                  "upper_abdominal_pain",
+                  "fits",
+                  "confusion",
+                  "breathlessness"
+                ]
+              }
+            ]
+          },
+          "reason": "Raised BP with a pre-eclampsia danger sign",
+          "source": {
+            "title": "Guidelines for Antenatal Care and Skilled Attendance at Birth by ANMs/LHVs/SNs",
+            "publisher": "MoHFW",
+            "section": "Hypertensive disorders of pregnancy / danger signs"
+          },
+          "why": "Raised blood pressure together with headache, blurred vision, upper-abdominal pain, fits, confusion or breathlessness are warning signs of severe pre-eclampsia/eclampsia.",
+          "next_step": "Treat as an emergency: call 108 and refer to the nearest FRU/CHC now. Inform the ANM. Stay with the woman until transport arrives.",
+          "recommend": "referral"
+        }
+      ],
+      "amber": [
+        {
+          "id": "ANC-A1",
+          "when": {
+            "bp_at_least": "anc_amber_bp"
+          },
+          "reason": "Raised BP in pregnancy (at or above amber threshold)",
+          "source": {
+            "title": "Guidelines for Antenatal Care and Skilled Attendance at Birth by ANMs/LHVs/SNs",
+            "publisher": "MoHFW",
+            "section": "Hypertensive disorders of pregnancy / danger signs"
+          },
+          "why": "BP of 140/90 or more in pregnancy needs confirmation and monitoring; it can progress to pre-eclampsia.",
+          "next_step": "Ask the ANM to re-check BP within 24 hours and test urine for protein. Explain danger signs (headache, blurred vision, swelling of face/hands) and when to call 108.",
+          "recommend": "anm_review"
+        },
+        {
+          "id": "ANC-A2",
+          "when": {
+            "symptom_any": [
+              "bleeding",
+              "swelling_face_hands",
+              "reduced_fetal_movement"
+            ]
+          },
+          "reason": "Pregnancy danger sign reported",
+          "source": {
+            "title": "Guidelines for Antenatal Care and Skilled Attendance at Birth by ANMs/LHVs/SNs",
+            "publisher": "MoHFW",
+            "section": "Hypertensive disorders of pregnancy / danger signs"
+          },
+          "why": "Bleeding, swelling of face/hands or reduced baby movements in pregnancy can signal a serious problem that needs a trained check.",
+          "next_step": "Inform the ANM today and arrange a check at the PHC. If bleeding is heavy or movements stop, call 108 now.",
+          "recommend": "anm_review"
+        }
+      ],
+      "actions": {
+        "green": "risk_green",
+        "amber": "risk_amber",
+        "red": "risk_red"
+      }
+    },
+    "NCD": {
+      "red": [
+        {
+          "id": "NCD-R1",
+          "when": {
+            "all": [
+              {
+                "bp_at_least": "ncd_red_bp"
+              },
+              {
+                "symptom_any": [
+                  "chest_pain",
+                  "breathlessness",
+                  "severe_headache",
+                  "blurred_vision",
+                  "speech_trouble",
+                  "one_sided_weakness",
+                  "confusion",
+                  "fits"
+                ]
+              }
+            ]
+          },
+          "reason": "Hypertensive emergency: very high BP with a warning symptom",
+          "source": {
+            "title": "Operational Guidelines: Prevention, Screening and Control of Common NCDs",
+            "publisher": "MoHFW",
+            "section": "Hypertension screening and referral"
+          },
+          "why": "Very high blood pressure with chest pain, breathlessness, weakness, speech trouble or severe headache can mean a heart attack or stroke.",
+          "next_step": "Call 108 and refer to the nearest hospital immediately. Inform the ANM. Note the time symptoms started.",
+          "recommend": "referral"
+        }
+      ],
+      "amber": [
+        {
+          "id": "NCD-A1",
+          "when": {
+            "bp_at_least": "ncd_amber_bp"
+          },
+          "reason": "Raised BP on screening (at or above amber threshold)",
+          "source": {
+            "title": "Operational Guidelines: Prevention, Screening and Control of Common NCDs",
+            "publisher": "MoHFW",
+            "section": "Hypertension screening and referral"
+          },
+          "why": "A raised BP on screening needs confirmation by the ANM/CHO and, if confirmed, assessment by the Medical Officer.",
+          "next_step": "Schedule a repeat BP check with the ANM/CHO and refer for confirmation at the Health and Wellness Centre. Give lifestyle advice from the NCD guideline.",
+          "recommend": "anm_review"
+        }
+      ],
+      "actions": {
+        "green": "risk_green",
+        "amber": "ncd_amber",
+        "red": "ncd_red"
+      }
+    },
+    "PNC_IMM": {
+      "red": [
+        {
+          "id": "PNC-R1",
+          "when": {
+            "symptom_any": [
+              "fits",
+              "breathlessness",
+              "bleeding"
+            ]
+          },
+          "reason": "Postnatal or newborn danger sign",
+          "source": {
+            "title": "Home Based Newborn Care (HBNC) Operational Guidelines",
+            "publisher": "MoHFW",
+            "section": "Danger signs in mother and newborn"
+          },
+          "why": "Fits, fast or difficult breathing, or heavy bleeding after delivery are danger signs for mother or newborn.",
+          "next_step": "Call 108 and refer to the nearest facility with newborn/obstetric care now. Keep the baby warm and breastfeeding if possible. Inform the ANM.",
+          "recommend": "referral"
+        }
+      ],
+      "amber": [
+        {
+          "id": "PNC-A1",
+          "when": {
+            "symptom_any": [
+              "fever",
+              "not_feeding",
+              "vomiting"
+            ]
+          },
+          "reason": "Newborn needs ANM check (fever, feeding or vomiting)",
+          "source": {
+            "title": "Home Based Newborn Care (HBNC) Operational Guidelines",
+            "publisher": "MoHFW",
+            "section": "Danger signs in mother and newborn"
+          },
+          "why": "Fever, poor feeding or vomiting in a newborn can be early signs of infection.",
+          "next_step": "Ask the ANM to see the baby within 24 hours. Continue breastfeeding and keep the baby warm. If the baby becomes limp, has fits or fast breathing, call 108.",
+          "recommend": "anm_review"
+        }
+      ],
+      "actions": {
+        "green": "risk_green",
+        "amber": "risk_amber",
+        "red": "risk_red"
+      }
+    }
+  },
+  "escalation": {
+    "red_hours": 2,
+    "amber_hours": 24
+  },
+  "schedule_types": {
+    "anc_checkup": {
+      "en": "ANC check-up",
+      "hi": "प्रसव पूर्व जांच",
+      "kn": "ಪ್ರಸವ ಪೂರ್ವ ತಪಾಸಣೆ",
+      "mr": "प्रसूतीपूर्व तपासणी",
+      "te": "ప్రసవ పూర్వ పరీక్ష"
+    },
+    "td_2": {
+      "en": "Td-2 injection",
+      "hi": "टीडी-2 का टीका",
+      "kn": "ಟಿಡಿ-2 ಲಸಿಕೆ",
+      "mr": "टीडी-2 लस",
+      "te": "టీడీ-2 టీకా"
+    },
+    "imm_6wk": {
+      "en": "baby's 6-week vaccines: Pentavalent-1, OPV-1, Rota-1",
+      "hi": "बच्चे के 6 हफ्ते के टीके: पेंटा-1, पोलियो-1, रोटा-1",
+      "kn": "ಮಗುವಿನ 6 ವಾರದ ಲಸಿಕೆಗಳು: ಪೆಂಟಾ-1, ಪೋಲಿಯೊ-1, ರೋಟಾ-1",
+      "mr": "बाळाच्या 6 आठवड्यांच्या लसी: पेंटा-1, पोलिओ-1, रोटा-1",
+      "te": "బిడ్డ 6 వారాల టీకాలు: పెంటా-1, పోలియో-1, రోటా-1"
+    },
+    "ncd_followup": {
+      "en": "repeat BP check",
+      "hi": "दोबारा बीपी जांच",
+      "kn": "ಮತ್ತೆ ಬಿಪಿ ತಪಾಸಣೆ",
+      "mr": "पुन्हा बीपी तपासणी",
+      "te": "మళ్ళీ బీపీ పరీక్ష"
+    },
+    "pnc_visit": {
+      "en": "postnatal home visit",
+      "hi": "प्रसव के बाद गृह भेंट",
+      "kn": "ಹೆರಿಗೆ ನಂತರದ ಮನೆ ಭೇಟಿ",
+      "mr": "प्रसूतीनंतर गृहभेट",
+      "te": "ప్రసవానంతర గృహ సందర్శన"
+    },
+    "anm_visit": {
+      "en": "ANM visit (from review)",
+      "hi": "ANM विज़िट (समीक्षा से)",
+      "kn": "ANM ಭೇಟಿ (ಪರಿಶೀಲನೆಯಿಂದ)",
+      "mr": "ANM भेट (तपासणीतून)",
+      "te": "ANM సందర్శన (సమీక్ష నుండి)"
+    }
+  },
+  "lexicon": [
+    {
+      "id": "swelling_feet",
+      "category": "symptom",
+      "danger": false,
+      "label": {
+        "en": "foot swelling",
+        "hi": "पैरों में सूजन",
+        "kn": "ಕಾಲು ಊತ",
+        "mr": "पायांना सूज",
+        "te": "కాళ్ల వాపు"
+      },
+      "terms": {
+        "en": [
+          "foot swelling",
+          "swelling in feet",
+          "swollen feet",
+          "leg swelling",
+          "swelling in legs"
+        ],
+        "hi": [
+          "pair mein sujan",
+          "pairon mein sujan",
+          "pair me sujan",
+          "pairo me sujan",
+          "pair sujan",
+          "pair mein soojan",
+          "paon mein sujan",
+          "पैर में सूजन",
+          "पैरों में सूजन",
+          "पांव में सूजन"
+        ],
+        "kn": [
+          "kaalu ootha",
+          "kaalu bavu",
+          "kaal ootha",
+          "ಕಾಲು ಊತ",
+          "ಕಾಲು ಬಾವು"
+        ],
+        "mr": [
+          "payala sooj",
+          "payanna suj",
+          "payala suj",
+          "पायाला सूज",
+          "पायांना सूज"
+        ],
+        "te": [
+          "kaallu vaapu",
+          "kalla vapu",
+          "kaallu vapu",
+          "కాళ్ళ వాపు",
+          "కాళ్ల వాపు"
+        ]
+      }
+    },
+    {
+      "id": "swelling_face_hands",
+      "category": "symptom",
+      "danger": true,
+      "label": {
+        "en": "face or hand swelling",
+        "hi": "चेहरे या हाथों में सूजन",
+        "kn": "ಮುಖ ಅಥವಾ ಕೈ ಊತ",
+        "mr": "चेहऱ्यावर किंवा हाताला सूज",
+        "te": "ముఖం లేదా చేతుల వాపు"
+      },
+      "terms": {
+        "en": [
+          "face swelling",
+          "swelling on face",
+          "puffy face",
+          "hand swelling",
+          "swollen hands",
+          "swelling in hands"
+        ],
+        "hi": [
+          "chehre pe sujan",
+          "chehre par sujan",
+          "chehre mein sujan",
+          "munh pe sujan",
+          "haath mein sujan",
+          "hathon mein sujan",
+          "haathon mein sujan",
+          "चेहरे पर सूजन",
+          "हाथों में सूजन",
+          "मुंह पर सूजन"
+        ],
+        "kn": [
+          "mukha ootha",
+          "kai ootha",
+          "ಮುಖ ಊತ",
+          "ಕೈ ಊತ"
+        ],
+        "mr": [
+          "chehryavar suj",
+          "hatala suj",
+          "चेहऱ्यावर सूज",
+          "हाताला सूज"
+        ],
+        "te": [
+          "mukham vaapu",
+          "chethulu vaapu",
+          "ముఖం వాపు",
+          "చేతుల వాపు"
+        ]
+      }
+    },
+    {
+      "id": "swelling",
+      "category": "symptom",
+      "danger": false,
+      "label": {
+        "en": "swelling",
+        "hi": "सूजन",
+        "kn": "ಊತ",
+        "mr": "सूज",
+        "te": "వాపు"
+      },
+      "terms": {
+        "en": [
+          "swelling",
+          "oedema",
+          "edema"
+        ],
+        "hi": [
+          "sujan",
+          "soojan",
+          "सूजन"
+        ],
+        "kn": [
+          "ootha",
+          "ಊತ"
+        ],
+        "mr": [
+          "sooj",
+          "सूज"
+        ],
+        "te": [
+          "vaapu",
+          "వాపు"
+        ]
+      }
+    },
+    {
+      "id": "bleeding",
+      "category": "symptom",
+      "danger": true,
+      "label": {
+        "en": "bleeding",
+        "hi": "खून आना",
+        "kn": "ರಕ್ತಸ್ರಾವ",
+        "mr": "रक्तस्त्राव",
+        "te": "రక్తస్రావం"
+      },
+      "terms": {
+        "en": [
+          "bleeding",
+          "blood loss",
+          "spotting"
+        ],
+        "hi": [
+          "khoon aana",
+          "khoon aaya",
+          "khoon gir raha",
+          "khoon",
+          "khun",
+          "rakt srav",
+          "raktsrav",
+          "खून आना",
+          "खून आया",
+          "खून",
+          "रक्तस्राव"
+        ],
+        "kn": [
+          "rakta srava",
+          "raktasrava",
+          "ರಕ್ತಸ್ರಾವ"
+        ],
+        "mr": [
+          "raktasrav",
+          "raktstrav",
+          "रक्तस्त्राव",
+          "रक्तस्राव"
+        ],
+        "te": [
+          "raktasravam",
+          "రక్తస్రావం"
+        ]
+      }
+    },
+    {
+      "id": "anemia",
+      "category": "symptom",
+      "danger": false,
+      "label": {
+        "en": "anaemia",
+        "hi": "खून की कमी",
+        "kn": "ರಕ್ತಹೀನತೆ",
+        "mr": "रक्ताची कमतरता",
+        "te": "రక్తహీనత"
+      },
+      "terms": {
+        "en": [
+          "anemia",
+          "anaemia",
+          "low hemoglobin",
+          "low haemoglobin",
+          "low hb"
+        ],
+        "hi": [
+          "khoon ki kami",
+          "khun ki kami",
+          "khoon kam",
+          "खून की कमी"
+        ],
+        "kn": [
+          "rakta heenate",
+          "raktaheenate",
+          "ರಕ್ತಹೀನತೆ"
+        ],
+        "mr": [
+          "raktachi kamtarta",
+          "रक्ताची कमतरता"
+        ],
+        "te": [
+          "raktha heenatha",
+          "rakthaheenatha",
+          "రక్తహీనత"
+        ]
+      }
+    },
+    {
+      "id": "dizziness",
+      "category": "symptom",
+      "danger": false,
+      "label": {
+        "en": "dizziness",
+        "hi": "चक्कर",
+        "kn": "ತಲೆ ಸುತ್ತು",
+        "mr": "चक्कर",
+        "te": "తల తిరగడం"
+      },
+      "terms": {
+        "en": [
+          "dizziness",
+          "dizzy",
+          "giddiness",
+          "giddy"
+        ],
+        "hi": [
+          "chakkar",
+          "chakkar aana",
+          "chakkar aa rahe",
+          "chakar",
+          "चक्कर"
+        ],
+        "kn": [
+          "thale suttu",
+          "tale suttu",
+          "ತಲೆ ಸುತ್ತು"
+        ],
+        "mr": [
+          "chakkar yene",
+          "चक्कर येणे"
+        ],
+        "te": [
+          "tala tiragadam",
+          "కళ్ళు తిరగడం",
+          "తల తిరగడం"
+        ]
+      }
+    },
+    {
+      "id": "severe_headache",
+      "category": "symptom",
+      "danger": true,
+      "label": {
+        "en": "severe headache",
+        "hi": "तेज़ सिर दर्द",
+        "kn": "ತೀವ್ರ ತಲೆನೋವು",
+        "mr": "खूप डोकेदुखी",
+        "te": "తీవ్రమైన తల నొప్పి"
+      },
+      "terms": {
+        "en": [
+          "severe headache",
+          "bad headache",
+          "terrible headache",
+          "strong headache"
+        ],
+        "hi": [
+          "tez sar dard",
+          "tez sir dard",
+          "tej sar dard",
+          "tej sir dard",
+          "bahut sar dard",
+          "bahut sir dard",
+          "sar mein tez dard",
+          "तेज सिर दर्द",
+          "तेज़ सिर दर्द",
+          "बहुत सिर दर्द"
+        ],
+        "kn": [
+          "tumba thale novu",
+          "teevra thale novu",
+          "ತುಂಬಾ ತಲೆ ನೋವು",
+          "ತೀವ್ರ ತಲೆನೋವು"
+        ],
+        "mr": [
+          "khup dokedukhi",
+          "khup doke dukhate",
+          "खूप डोकेदुखी"
+        ],
+        "te": [
+          "chala tala noppi",
+          "teevramaina tala noppi",
+          "చాలా తల నొప్పి",
+          "తీవ్రమైన తల నొప్పి"
+        ]
+      }
+    },
+    {
+      "id": "headache",
+      "category": "symptom",
+      "danger": false,
+      "label": {
+        "en": "headache",
+        "hi": "सिर दर्द",
+        "kn": "ತಲೆ ನೋವು",
+        "mr": "डोकेदुखी",
+        "te": "తల నొప్పి"
+      },
+      "terms": {
+        "en": [
+          "headache"
+        ],
+        "hi": [
+          "sar dard",
+          "sir dard",
+          "सिर दर्द"
+        ],
+        "kn": [
+          "thale novu",
+          "tale novu",
+          "ತಲೆ ನೋವು"
+        ],
+        "mr": [
+          "dokedukhi",
+          "डोकेदुखी"
+        ],
+        "te": [
+          "tala noppi",
+          "తల నొప్పి"
+        ]
+      }
+    },
+    {
+      "id": "blurred_vision",
+      "category": "symptom",
+      "danger": true,
+      "label": {
+        "en": "blurred vision",
+        "hi": "धुंधला दिखना",
+        "kn": "ಕಣ್ಣು ಮಂಜು",
+        "mr": "धूसर दिसणे",
+        "te": "కళ్ళు మసకబారడం"
+      },
+      "terms": {
+        "en": [
+          "blurred vision",
+          "blurry vision",
+          "vision blurred"
+        ],
+        "hi": [
+          "dhundhla dikhna",
+          "dhundhla dikh raha",
+          "dhundla dikhta",
+          "dhundhla dikhta",
+          "aankhon ke aage andhera",
+          "aankhon ke aage dhundhla",
+          "धुंधला दिखना",
+          "आंखों के आगे अंधेरा"
+        ],
+        "kn": [
+          "kannu manju",
+          "ಕಣ್ಣು ಮಂಜು"
+        ],
+        "mr": [
+          "dhusar disne",
+          "धूसर दिसणे"
+        ],
+        "te": [
+          "kallu masakabaradam",
+          "కళ్ళు మసకబారడం"
+        ]
+      }
+    },
+    {
+      "id": "upper_abdominal_pain",
+      "category": "symptom",
+      "danger": true,
+      "label": {
+        "en": "upper abdominal pain",
+        "hi": "पेट के ऊपर दर्द",
+        "kn": "ಹೊಟ್ಟೆಯ ಮೇಲ್ಭಾಗ ನೋವು",
+        "mr": "पोटाच्या वरच्या भागात दुखणे",
+        "te": "పొట్ట పై భాగంలో నొప్పి"
+      },
+      "terms": {
+        "en": [
+          "upper abdominal pain",
+          "upper stomach pain",
+          "pain in upper abdomen"
+        ],
+        "hi": [
+          "pet ke upar dard",
+          "pet ke upari hisse mein dard",
+          "पेट के ऊपर दर्द"
+        ],
+        "kn": [
+          "hotte mele novu",
+          "ಹೊಟ್ಟೆ ಮೇಲೆ ನೋವು"
+        ],
+        "mr": [
+          "potachya varchya bhagat dukhne",
+          "पोटाच्या वरच्या भागात दुखणे"
+        ],
+        "te": [
+          "potta paina noppi",
+          "పొట్ట పైన నొప్పి"
+        ]
+      }
+    },
+    {
+      "id": "fits",
+      "category": "symptom",
+      "danger": true,
+      "label": {
+        "en": "fits",
+        "hi": "दौरा / झटके",
+        "kn": "ಸೆಳೆತ",
+        "mr": "झटके",
+        "te": "మూర్ఛ"
+      },
+      "terms": {
+        "en": [
+          "fits",
+          "seizure",
+          "seizures",
+          "convulsion",
+          "convulsions"
+        ],
+        "hi": [
+          "daura",
+          "daure",
+          "jhatke",
+          "mirgi",
+          "दौरा",
+          "झटके",
+          "मिर्गी"
+        ],
+        "kn": [
+          "selitha",
+          "ಫಿಟ್ಸ್",
+          "ಸೆಳೆತ"
+        ],
+        "mr": [
+          "phit yene",
+          "फिट येणे"
+        ],
+        "te": [
+          "moorchha",
+          "ఫిట్స్",
+          "మూర్ఛ"
+        ]
+      }
+    },
+    {
+      "id": "confusion",
+      "category": "symptom",
+      "danger": true,
+      "label": {
+        "en": "confusion",
+        "hi": "होश में गड़बड़ी",
+        "kn": "ಗೊಂದಲ",
+        "mr": "गोंधळ",
+        "te": "అయోమయం"
+      },
+      "terms": {
+        "en": [
+          "confusion",
+          "confused",
+          "disoriented"
+        ],
+        "hi": [
+          "ulti seedhi baatein",
+          "hosh nahi",
+          "behki baatein",
+          "होश नहीं"
+        ],
+        "kn": [
+          "gondala",
+          "ಗೊಂದಲ"
+        ],
+        "mr": [
+          "gondhal",
+          "गोंधळ"
+        ],
+        "te": [
+          "ayomayam",
+          "అయోమయం"
+        ]
+      }
+    },
+    {
+      "id": "breathlessness",
+      "category": "symptom",
+      "danger": true,
+      "label": {
+        "en": "breathlessness",
+        "hi": "सांस फूलना",
+        "kn": "ಉಸಿರಾಟದ ತೊಂದರೆ",
+        "mr": "धाप लागणे",
+        "te": "ఆయాసం"
+      },
+      "terms": {
+        "en": [
+          "breathlessness",
+          "shortness of breath",
+          "difficulty breathing",
+          "breathless"
+        ],
+        "hi": [
+          "saans phoolna",
+          "saans phool rahi",
+          "saans phool raha",
+          "saans lene mein takleef",
+          "saans ki takleef",
+          "सांस फूलना",
+          "सांस लेने में तकलीफ"
+        ],
+        "kn": [
+          "usirata thonde",
+          "ಉಸಿರಾಟದ ತೊಂದರೆ"
+        ],
+        "mr": [
+          "dhap lagne",
+          "धाप लागणे"
+        ],
+        "te": [
+          "aayasam",
+          "ఆయాసం"
+        ]
+      }
+    },
+    {
+      "id": "reduced_fetal_movement",
+      "category": "symptom",
+      "danger": true,
+      "label": {
+        "en": "reduced fetal movement",
+        "hi": "बच्चे की हलचल कम",
+        "kn": "ಮಗುವಿನ ಚಲನೆ ಕಡಿಮೆ",
+        "mr": "बाळाची हालचाल कमी",
+        "te": "బిడ్డ కదలిక తక్కువ"
+      },
+      "terms": {
+        "en": [
+          "reduced fetal movement",
+          "less fetal movement",
+          "baby moving less"
+        ],
+        "hi": [
+          "bachcha kam hil raha",
+          "bacha kam hil raha",
+          "bachche ki halchal kam",
+          "bachcha kam hilta",
+          "बच्चा कम हिल रहा",
+          "बच्चे की हलचल कम"
+        ],
+        "kn": [
+          "maguvina chalane kadime",
+          "ಮಗುವಿನ ಚಲನೆ ಕಡಿಮೆ"
+        ],
+        "mr": [
+          "balachi halchal kami",
+          "बाळाची हालचाल कमी"
+        ],
+        "te": [
+          "bidda kadalika takkuva",
+          "బిడ్డ కదలిక తక్కువ"
+        ]
+      }
+    },
+    {
+      "id": "chest_pain",
+      "category": "symptom",
+      "danger": true,
+      "label": {
+        "en": "chest pain",
+        "hi": "सीने में दर्द",
+        "kn": "ಎದೆ ನೋವು",
+        "mr": "छातीत दुखणे",
+        "te": "ఛాతీ నొప్పి"
+      },
+      "terms": {
+        "en": [
+          "chest pain",
+          "pain in chest"
+        ],
+        "hi": [
+          "seene mein dard",
+          "sine mein dard",
+          "chhati mein dard",
+          "सीने में दर्द",
+          "छाती में दर्द"
+        ],
+        "kn": [
+          "ede novu",
+          "edhe novu",
+          "ಎದೆ ನೋವು"
+        ],
+        "mr": [
+          "chhatit dukhne",
+          "छातीत दुखणे"
+        ],
+        "te": [
+          "chaathi noppi",
+          "ఛాతీ నొప్పి"
+        ]
+      }
+    },
+    {
+      "id": "one_sided_weakness",
+      "category": "symptom",
+      "danger": true,
+      "label": {
+        "en": "one-sided weakness",
+        "hi": "एक तरफ कमज़ोरी",
+        "kn": "ಒಂದು ಬದಿ ದೌರ್ಬಲ್ಯ",
+        "mr": "एका बाजूला अशक्तपणा",
+        "te": "ఒక వైపు బలహీనత"
+      },
+      "terms": {
+        "en": [
+          "one sided weakness",
+          "weakness on one side",
+          "paralysis"
+        ],
+        "hi": [
+          "ek taraf kamzori",
+          "ek taraf kamjori",
+          "lakwa",
+          "लकवा",
+          "एक तरफ कमजोरी"
+        ],
+        "kn": [
+          "ondu badi dourbalya",
+          "ಪಾರ್ಶ್ವವಾಯು"
+        ],
+        "mr": [
+          "ekya bajula ashaktapana",
+          "अर्धांगवायू"
+        ],
+        "te": [
+          "oka vaipu balaheenatha",
+          "పక్షవాతం"
+        ]
+      }
+    },
+    {
+      "id": "speech_trouble",
+      "category": "symptom",
+      "danger": true,
+      "label": {
+        "en": "trouble speaking",
+        "hi": "बोलने में दिक्कत",
+        "kn": "ಮಾತನಾಡಲು ಕಷ್ಟ",
+        "mr": "बोलण्यास त्रास",
+        "te": "మాట్లాడటం కష్టం"
+      },
+      "terms": {
+        "en": [
+          "trouble speaking",
+          "slurred speech",
+          "difficulty speaking"
+        ],
+        "hi": [
+          "bolne mein dikkat",
+          "bolne mein takleef",
+          "जुबान लड़खड़ाना",
+          "बोलने में दिक्कत"
+        ],
+        "kn": [
+          "maatanaadalu kashta",
+          "ಮಾತನಾಡಲು ಕಷ್ಟ"
+        ],
+        "mr": [
+          "bolanyas tras",
+          "बोलण्यास त्रास"
+        ],
+        "te": [
+          "maatladatam kashtam",
+          "మాట్లాడటం కష్టం"
+        ]
+      }
+    },
+    {
+      "id": "fever",
+      "category": "symptom",
+      "danger": false,
+      "label": {
+        "en": "fever",
+        "hi": "बुखार",
+        "kn": "ಜ್ವರ",
+        "mr": "ताप",
+        "te": "జ్వరం"
+      },
+      "terms": {
+        "en": [
+          "fever"
+        ],
+        "hi": [
+          "bukhar",
+          "bukhaar",
+          "बुखार"
+        ],
+        "kn": [
+          "jwara",
+          "ಜ್ವರ"
+        ],
+        "mr": [
+          "taap",
+          "ताप"
+        ],
+        "te": [
+          "jvaram",
+          "jwaram",
+          "జ్వరం"
+        ]
+      }
+    },
+    {
+      "id": "vomiting",
+      "category": "symptom",
+      "danger": false,
+      "label": {
+        "en": "vomiting",
+        "hi": "उल्टी",
+        "kn": "ವಾಂತಿ",
+        "mr": "उलटी",
+        "te": "వాంతి"
+      },
+      "terms": {
+        "en": [
+          "vomiting",
+          "vomit"
+        ],
+        "hi": [
+          "ulti",
+          "ultee",
+          "उल्टी"
+        ],
+        "kn": [
+          "vaanthi",
+          "ವಾಂತಿ"
+        ],
+        "mr": [
+          "ulati",
+          "उलटी"
+        ],
+        "te": [
+          "vaanthi",
+          "వాంతి"
+        ]
+      }
+    },
+    {
+      "id": "not_feeding",
+      "category": "symptom",
+      "danger": false,
+      "label": {
+        "en": "baby not feeding",
+        "hi": "बच्चा दूध नहीं पी रहा",
+        "kn": "ಮಗು ಹಾಲು ಕುಡಿಯುತ್ತಿಲ್ಲ",
+        "mr": "बाळ दूध पीत नाही",
+        "te": "బిడ్డ పాలు తాగట్లేదు"
+      },
+      "terms": {
+        "en": [
+          "not feeding",
+          "not breastfeeding",
+          "not drinking milk"
+        ],
+        "hi": [
+          "doodh nahi pee raha",
+          "doodh nahi peeta",
+          "दूध नहीं पी रहा"
+        ],
+        "kn": [
+          "haalu kudiyuttilla",
+          "ಹಾಲು ಕುಡಿಯುತ್ತಿಲ್ಲ"
+        ],
+        "mr": [
+          "dudh pit nahi",
+          "दूध पीत नाही"
+        ],
+        "te": [
+          "paalu taagatledu",
+          "పాలు తాగట్లేదు"
+        ]
+      }
+    },
+    {
+      "id": "no_complaints",
+      "category": "status",
+      "danger": false,
+      "label": {
+        "en": "no complaints",
+        "hi": "कोई तकलीफ नहीं",
+        "kn": "ಯಾವುದೇ ತೊಂದರೆ ಇಲ್ಲ",
+        "mr": "काही त्रास नाही",
+        "te": "ఏ ఇబ్బంది లేదు"
+      },
+      "terms": {
+        "en": [
+          "no complaints",
+          "no problem",
+          "all fine",
+          "everything fine",
+          "everything is fine"
+        ],
+        "hi": [
+          "sab theek",
+          "sab thik",
+          "sab theek hai",
+          "koi takleef nahi",
+          "koi dikkat nahi",
+          "सब ठीक"
+        ],
+        "kn": [
+          "ella sari",
+          "ಎಲ್ಲಾ ಸರಿ"
+        ],
+        "mr": [
+          "sarva theek",
+          "सर्व ठीक"
+        ],
+        "te": [
+          "anta baagundi",
+          "అంతా బాగుంది"
+        ]
+      }
+    },
+    {
+      "id": "pregnant",
+      "category": "status",
+      "danger": false,
+      "label": {
+        "en": "pregnant",
+        "hi": "गर्भवती",
+        "kn": "ಗರ್ಭಿಣಿ",
+        "mr": "गर्भवती",
+        "te": "గర్భిణి"
+      },
+      "terms": {
+        "en": [
+          "pregnant",
+          "pregnancy",
+          "pregnent"
+        ],
+        "hi": [
+          "garbhvati",
+          "garbhavati",
+          "pet se",
+          "गर्भवती"
+        ],
+        "kn": [
+          "garbhini",
+          "ಗರ್ಭಿಣಿ"
+        ],
+        "mr": [
+          "garbhavati",
+          "गर्भवती"
+        ],
+        "te": [
+          "garbhini",
+          "గర్భిణి",
+          "గర్భిణీ"
+        ]
+      }
+    },
+    {
+      "id": "baby",
+      "category": "status",
+      "danger": false,
+      "label": {
+        "en": "baby",
+        "hi": "बच्चा",
+        "kn": "ಮಗು",
+        "mr": "बाळ",
+        "te": "బిడ్డ"
+      },
+      "terms": {
+        "en": [
+          "baby",
+          "newborn",
+          "infant",
+          "child"
+        ],
+        "hi": [
+          "bachcha",
+          "bachche",
+          "bacche",
+          "baccha",
+          "shishu",
+          "navjaat",
+          "बच्चा",
+          "बच्चे",
+          "शिशु"
+        ],
+        "kn": [
+          "magu",
+          "maguvige",
+          "ಮಗು",
+          "ಮಗುವಿಗೆ"
+        ],
+        "mr": [
+          "baal",
+          "balala",
+          "बाळ",
+          "बाळाला"
+        ],
+        "te": [
+          "bidda",
+          "biddaku",
+          "బిడ్డ",
+          "బిడ్డకు"
+        ]
+      }
+    },
+    {
+      "id": "iron_folic_acid",
+      "category": "medicine",
+      "danger": false,
+      "label": {
+        "en": "iron tablet",
+        "hi": "आयरन की गोली",
+        "kn": "ಕಬ್ಬಿಣದ ಮಾತ್ರೆ",
+        "mr": "लोहाची गोळी",
+        "te": "ఐరన్ మాత్ర"
+      },
+      "terms": {
+        "en": [
+          "iron tablet",
+          "iron tablets",
+          "ifa",
+          "iron folic acid",
+          "iron pill",
+          "iron pills"
+        ],
+        "hi": [
+          "iron ki goli",
+          "iron ki goliyan",
+          "aayran ki goli",
+          "laal goli",
+          "goli",
+          "आयरन की गोली",
+          "गोली"
+        ],
+        "kn": [
+          "iron maatre",
+          "kabbinada maatre",
+          "ಕಬ್ಬಿಣದ ಮಾತ್ರೆ",
+          "ಮಾತ್ರೆ"
+        ],
+        "mr": [
+          "lohachi goli",
+          "iron chi goli",
+          "लोहाची गोळी",
+          "गोळी"
+        ],
+        "te": [
+          "iron maatra",
+          "iron billa",
+          "ఐరన్ మాత్ర",
+          "మాత్ర"
+        ]
+      }
+    },
+    {
+      "id": "calcium",
+      "category": "medicine",
+      "danger": false,
+      "label": {
+        "en": "calcium tablet",
+        "hi": "कैल्शियम की गोली",
+        "kn": "ಕ್ಯಾಲ್ಸಿಯಂ ಮಾತ್ರೆ",
+        "mr": "कॅल्शियमची गोळी",
+        "te": "కాల్షియం మాత్ర"
+      },
+      "terms": {
+        "en": [
+          "calcium tablet",
+          "calcium tablets",
+          "calcium"
+        ],
+        "hi": [
+          "calcium ki goli",
+          "कैल्शियम की गोली"
+        ],
+        "kn": [
+          "calcium maatre",
+          "ಕ್ಯಾಲ್ಸಿಯಂ ಮಾತ್ರೆ"
+        ],
+        "mr": [
+          "calcium chi goli",
+          "कॅल्शियमची गोळी"
+        ],
+        "te": [
+          "calcium maatra",
+          "కాల్షియం మాత్ర"
+        ]
+      }
+    },
+    {
+      "id": "td_vaccine",
+      "category": "vaccine",
+      "danger": false,
+      "label": {
+        "en": "Td injection",
+        "hi": "टीडी का टीका",
+        "kn": "ಟಿಡಿ ಲಸಿಕೆ",
+        "mr": "टीडी लस",
+        "te": "టీడీ టీకా"
+      },
+      "terms": {
+        "en": [
+          "td injection",
+          "tt injection",
+          "tetanus injection",
+          "td vaccine"
+        ],
+        "hi": [
+          "tt ka teeka",
+          "td ka teeka",
+          "tetanus ka teeka",
+          "टीटी का टीका"
+        ],
+        "kn": [
+          "tt lasike",
+          "td lasike"
+        ],
+        "mr": [
+          "tt chi lass",
+          "td chi lass"
+        ],
+        "te": [
+          "tt teeka",
+          "td teeka"
+        ]
+      }
+    },
+    {
+      "id": "pentavalent",
+      "category": "vaccine",
+      "danger": false,
+      "label": {
+        "en": "Pentavalent vaccine",
+        "hi": "पेंटावैलेंट टीका",
+        "kn": "ಪೆಂಟಾವೇಲೆಂಟ್ ಲಸಿಕೆ",
+        "mr": "पेंटाव्हॅलेंट लस",
+        "te": "పెంటావాలెంట్ టీకా"
+      },
+      "terms": {
+        "en": [
+          "pentavalent",
+          "penta vaccine",
+          "penta"
+        ],
+        "hi": [
+          "pentavalent ka teeka",
+          "penta ka teeka",
+          "पेंटा का टीका"
+        ],
+        "kn": [
+          "penta lasike"
+        ],
+        "mr": [
+          "penta lass"
+        ],
+        "te": [
+          "penta teeka"
+        ]
+      }
+    },
+    {
+      "id": "opv",
+      "category": "vaccine",
+      "danger": false,
+      "label": {
+        "en": "polio drops (OPV)",
+        "hi": "पोलियो की दवा",
+        "kn": "ಪೋಲಿಯೊ ಹನಿ",
+        "mr": "पोलिओ डोस",
+        "te": "పోలియో చుక్కలు"
+      },
+      "terms": {
+        "en": [
+          "opv",
+          "polio drops",
+          "polio"
+        ],
+        "hi": [
+          "polio ki dawa",
+          "polio ki boond",
+          "पोलियो"
+        ],
+        "kn": [
+          "polio hani",
+          "ಪೋಲಿಯೊ"
+        ],
+        "mr": [
+          "polio dose",
+          "पोलिओ"
+        ],
+        "te": [
+          "polio chukkalu",
+          "పోలియో"
+        ]
+      }
+    },
+    {
+      "id": "mr_vaccine",
+      "category": "vaccine",
+      "danger": false,
+      "label": {
+        "en": "measles-rubella vaccine",
+        "hi": "खसरा-रूबेला टीका",
+        "kn": "ದಡಾರ ಲಸಿಕೆ",
+        "mr": "गोवर लस",
+        "te": "తట్టు టీకా"
+      },
+      "terms": {
+        "en": [
+          "measles",
+          "mr vaccine",
+          "measles rubella"
+        ],
+        "hi": [
+          "khasra ka teeka",
+          "खसरा"
+        ],
+        "kn": [
+          "dadaara lasike",
+          "ದಡಾರ"
+        ],
+        "mr": [
+          "govar lass",
+          "गोवर"
+        ],
+        "te": [
+          "tattu teeka",
+          "తట్టు"
+        ]
+      }
+    },
+    {
+      "id": "vaccine_generic",
+      "category": "vaccine",
+      "danger": false,
+      "label": {
+        "en": "vaccine given",
+        "hi": "टीका लगा",
+        "kn": "ಲಸಿಕೆ ನೀಡಲಾಗಿದೆ",
+        "mr": "लस दिली",
+        "te": "టీకా వేశారు"
+      },
+      "terms": {
+        "en": [
+          "vaccine",
+          "vaccination",
+          "injection"
+        ],
+        "hi": [
+          "teeka",
+          "tika",
+          "टीका"
+        ],
+        "kn": [
+          "lasike",
+          "ಲಸಿಕೆ"
+        ],
+        "mr": [
+          "lass",
+          "लस"
+        ],
+        "te": [
+          "teeka",
+          "టీకా"
+        ]
+      }
+    }
+  ],
+  "number_words": {
+    "en": {
+      "zero": 0,
+      "one": 1,
+      "two": 2,
+      "three": 3,
+      "four": 4,
+      "five": 5,
+      "six": 6,
+      "seven": 7,
+      "eight": 8,
+      "nine": 9,
+      "ten": 10,
+      "eleven": 11,
+      "twelve": 12,
+      "thirteen": 13,
+      "fourteen": 14,
+      "fifteen": 15,
+      "sixteen": 16,
+      "seventeen": 17,
+      "eighteen": 18,
+      "nineteen": 19,
+      "twenty": 20,
+      "thirty": 30,
+      "forty": 40,
+      "fourty": 40,
+      "fifty": 50,
+      "sixty": 60,
+      "seventy": 70,
+      "eighty": 80,
+      "ninety": 90,
+      "hundred": 100
+    },
+    "hi": {
+      "shunya": 0,
+      "ek": 1,
+      "do": 2,
+      "teen": 3,
+      "tin": 3,
+      "char": 4,
+      "chaar": 4,
+      "paanch": 5,
+      "panch": 5,
+      "paach": 5,
+      "chhe": 6,
+      "chhah": 6,
+      "che": 6,
+      "chah": 6,
+      "saat": 7,
+      "sat": 7,
+      "aath": 8,
+      "aat": 8,
+      "nau": 9,
+      "das": 10,
+      "dus": 10,
+      "gyarah": 11,
+      "barah": 12,
+      "terah": 13,
+      "chaudah": 14,
+      "pandrah": 15,
+      "solah": 16,
+      "satrah": 17,
+      "atharah": 18,
+      "unnis": 19,
+      "bees": 20,
+      "bis": 20,
+      "pachchis": 25,
+      "pachis": 25,
+      "tees": 30,
+      "tis": 30,
+      "paintis": 35,
+      "chalis": 40,
+      "chaalis": 40,
+      "paintalis": 45,
+      "pachaas": 50,
+      "pachas": 50,
+      "pachpan": 55,
+      "saath": 60,
+      "sath": 60,
+      "painsath": 65,
+      "sattar": 70,
+      "pachattar": 75,
+      "assi": 80,
+      "asi": 80,
+      "pachasi": 85,
+      "nabbe": 90,
+      "nabe": 90,
+      "pachanve": 95,
+      "sau": 100,
+      "so": 100,
+      "dedh": 1.5,
+      "dhai": 2.5,
+      "एक": 1,
+      "दो": 2,
+      "तीन": 3,
+      "चार": 4,
+      "पांच": 5,
+      "पाँच": 5,
+      "छह": 6,
+      "छः": 6,
+      "सात": 7,
+      "आठ": 8,
+      "नौ": 9,
+      "दस": 10,
+      "ग्यारह": 11,
+      "बारह": 12,
+      "बीस": 20,
+      "पच्चीस": 25,
+      "तीस": 30,
+      "चालीस": 40,
+      "पचास": 50,
+      "साठ": 60,
+      "सत्तर": 70,
+      "अस्सी": 80,
+      "नब्बे": 90,
+      "सौ": 100,
+      "डेढ़": 1.5,
+      "ढाई": 2.5
+    },
+    "kn": {
+      "ondu": 1,
+      "eradu": 2,
+      "mooru": 3,
+      "naalku": 4,
+      "aidu": 5,
+      "aaru": 6,
+      "elu": 7,
+      "yelu": 7,
+      "entu": 8,
+      "ombattu": 9,
+      "hattu": 10,
+      "ippattu": 20,
+      "muvattu": 30,
+      "nalavattu": 40,
+      "aivattu": 50,
+      "aravattu": 60,
+      "eppattu": 70,
+      "embattu": 80,
+      "tombattu": 90,
+      "nooru": 100,
+      "noora": 100,
+      "ಒಂದು": 1,
+      "ಎರಡು": 2,
+      "ಮೂರು": 3,
+      "ನಾಲ್ಕು": 4,
+      "ಐದು": 5,
+      "ಆರು": 6,
+      "ಏಳು": 7,
+      "ಎಂಟು": 8,
+      "ಒಂಬತ್ತು": 9,
+      "ಹತ್ತು": 10,
+      "ಇಪ್ಪತ್ತು": 20,
+      "ಮೂವತ್ತು": 30,
+      "ನಲವತ್ತು": 40,
+      "ಐವತ್ತು": 50,
+      "ಅರವತ್ತು": 60,
+      "ಎಪ್ಪತ್ತು": 70,
+      "ಎಂಬತ್ತು": 80,
+      "ತೊಂಬತ್ತು": 90,
+      "ನೂರು": 100,
+      "ನೂರ": 100
+    },
+    "mr": {
+      "ek": 1,
+      "don": 2,
+      "teen": 3,
+      "char": 4,
+      "pach": 5,
+      "saha": 6,
+      "saat": 7,
+      "aath": 8,
+      "nau": 9,
+      "daha": 10,
+      "vees": 20,
+      "tees": 30,
+      "chalis": 40,
+      "pannas": 50,
+      "saath": 60,
+      "sattar": 70,
+      "aishi": 80,
+      "aini": 80,
+      "navvad": 90,
+      "shambhar": 100,
+      "ekshe": 100,
+      "दोन": 2,
+      "पाच": 5,
+      "सहा": 6,
+      "नऊ": 9,
+      "दहा": 10,
+      "वीस": 20,
+      "चाळीस": 40,
+      "पन्नास": 50,
+      "ऐंशी": 80,
+      "नव्वद": 90,
+      "शंभर": 100,
+      "एकशे": 100
+    },
+    "te": {
+      "okati": 1,
+      "rendu": 2,
+      "moodu": 3,
+      "naalugu": 4,
+      "aidu": 5,
+      "aaru": 6,
+      "edu": 7,
+      "enimidi": 8,
+      "tommidi": 9,
+      "padi": 10,
+      "iravai": 20,
+      "muppai": 30,
+      "nalabhai": 40,
+      "yabhai": 50,
+      "ebhai": 50,
+      "aravai": 60,
+      "debbai": 70,
+      "enabhai": 80,
+      "tombhai": 90,
+      "vanda": 100,
+      "nuta": 100,
+      "noota": 100,
+      "ఒకటి": 1,
+      "రెండు": 2,
+      "మూడు": 3,
+      "నాలుగు": 4,
+      "ఐదు": 5,
+      "ఆరు": 6,
+      "ఏడు": 7,
+      "ఎనిమిది": 8,
+      "తొమ్మిది": 9,
+      "పది": 10,
+      "ఇరవై": 20,
+      "ముప్పై": 30,
+      "నలభై": 40,
+      "యాభై": 50,
+      "అరవై": 60,
+      "డెబ్బై": 70,
+      "ఎనభై": 80,
+      "తొంభై": 90,
+      "వంద": 100,
+      "నూట": 100
+    }
+  },
+  "ambiguous_number_words": [
+    "do",
+    "ek",
+    "teen",
+    "tin",
+    "saath",
+    "sath",
+    "so",
+    "sat",
+    "che",
+    "nau",
+    "aat",
+    "don",
+    "edu",
+    "aaru",
+    "elu",
+    "char",
+    "das",
+    "bis",
+    "tis",
+    "asi"
+  ],
+  "units": {
+    "month": [
+      "month",
+      "months",
+      "mahine",
+      "mahina",
+      "maheene",
+      "mahinay",
+      "mahino",
+      "mahin",
+      "maah",
+      "महीने",
+      "महीना",
+      "महीनों",
+      "tingalu",
+      "tingala",
+      "tingal",
+      "ತಿಂಗಳು",
+      "ತಿಂಗಳ",
+      "mahinyanchi",
+      "महिने",
+      "महिना",
+      "महिन्यांची",
+      "nelalu",
+      "nela",
+      "nelala",
+      "నెలలు",
+      "నెల",
+      "నెలల"
+    ],
+    "week": [
+      "week",
+      "weeks",
+      "hafte",
+      "hafta",
+      "saptah",
+      "हफ्ते",
+      "हफ्ता",
+      "vaara",
+      "ವಾರ",
+      "aathavde",
+      "आठवडे",
+      "vaaralu",
+      "వారాలు"
+    ],
+    "kg": [
+      "kg",
+      "kilo",
+      "kilos",
+      "kilogram",
+      "kilograms",
+      "किलो",
+      "ಕಿಲೋ",
+      "కిలో",
+      "కిలోలు"
+    ],
+    "bp": [
+      "bp",
+      "b.p",
+      "b.p.",
+      "blood pressure",
+      "pressure",
+      "बीपी",
+      "बी.पी.",
+      "raktchap",
+      "रक्तचाप",
+      "ಬಿಪಿ",
+      "raktadottada",
+      "ರಕ್ತದೊತ್ತಡ",
+      "रक्तदाब",
+      "raktadab",
+      "బీపీ",
+      "raktapotu",
+      "రక్తపోటు"
+    ],
+    "hb": [
+      "hb",
+      "hemoglobin",
+      "haemoglobin",
+      "hemoglobin level",
+      "हीमोग्लोबिन"
+    ],
+    "bp_separators": [
+      "by",
+      "bye",
+      "over",
+      "upon",
+      "/",
+      "bai",
+      "baai",
+      "upar",
+      "बाय",
+      "बाई",
+      "ಬೈ",
+      "బై"
+    ],
+    "decimal": [
+      "point",
+      "dashamlav",
+      "पॉइंट",
+      "दशमलव"
+    ]
+  },
+  "negators": {
+    "after": [
+      "nahi",
+      "nahin",
+      "nai",
+      "nahi hai",
+      "nahi tha",
+      "nahi hua",
+      "nahi aaya",
+      "illa",
+      "ledu",
+      "nahi",
+      "नहीं",
+      "नही",
+      "नाही",
+      "ಇಲ್ಲ",
+      "లేదు"
+    ],
+    "before": [
+      "no",
+      "not",
+      "koi",
+      "bina",
+      "without",
+      "never"
+    ]
+  },
+  "stopwords": [
+    "ki",
+    "ka",
+    "ke",
+    "ko",
+    "kii",
+    "hai",
+    "hain",
+    "he",
+    "tha",
+    "thi",
+    "mein",
+    "me",
+    "main",
+    "aur",
+    "or",
+    "and",
+    "li",
+    "le",
+    "di",
+    "liya",
+    "diya",
+    "laga",
+    "lagi",
+    "lage",
+    "gaya",
+    "gayi",
+    "the",
+    "a",
+    "an",
+    "is",
+    "was",
+    "has",
+    "have",
+    "took",
+    "taken",
+    "given",
+    "of",
+    "in",
+    "on",
+    "at",
+    "with",
+    "se",
+    "par",
+    "pe",
+    "bhi",
+    "thoda",
+    "thodi",
+    "kal",
+    "aaj",
+    "raat",
+    "subah",
+    "abhi",
+    "wali",
+    "vali",
+    "ji",
+    "ne",
+    "please",
+    "ok",
+    "okay",
+    "sir",
+    "madam",
+    "find",
+    "dhundo",
+    "search",
+    "record",
+    "visit",
+    "for",
+    "her",
+    "she",
+    "patient",
+    "baby",
+    "aa",
+    "rahe",
+    "raha",
+    "rahi",
+    "hua",
+    "hui",
+    "bataya",
+    "batati",
+    "kehti",
+    "wajan",
+    "vajan",
+    "weight",
+    "pregnant",
+    "months",
+    "month",
+    "garbhvati",
+    "aaj",
+    "today",
+    "togondiddare",
+    "ghetli",
+    "vesukundi",
+    "ani",
+    "mattu",
+    "mariyu"
+  ],
+  "grammar": {
+    "yes": [
+      "haan",
+      "haa",
+      "ha",
+      "han",
+      "haanji",
+      "haan ji",
+      "ji haan",
+      "yes",
+      "yeah",
+      "yep",
+      "yup",
+      "correct",
+      "right",
+      "sahi",
+      "sahi hai",
+      "theek hai",
+      "thik hai",
+      "bilkul",
+      "avunu",
+      "avnu",
+      "aunu",
+      "haudu",
+      "houdu",
+      "howdu",
+      "hoy",
+      "ho",
+      "barobar",
+      "sari",
+      "sare",
+      "हाँ",
+      "हां",
+      "हा",
+      "जी हाँ",
+      "सही",
+      "सही है",
+      "ठीक है",
+      "होय",
+      "बरोबर",
+      "ಹೌದು",
+      "ಸರಿ",
+      "అవును",
+      "సరే",
+      "హా"
+    ],
+    "no": [
+      "nahi",
+      "nahin",
+      "nai",
+      "na",
+      "naa",
+      "no",
+      "nope",
+      "galat",
+      "wrong",
+      "illa",
+      "alla",
+      "ledu",
+      "kaadu",
+      "kadu",
+      "naahi",
+      "chuk",
+      "नहीं",
+      "नही",
+      "ना",
+      "गलत",
+      "नाही",
+      "चूक",
+      "ಇಲ್ಲ",
+      "ಅಲ್ಲ",
+      "లేదు",
+      "కాదు"
+    ],
+    "first": [
+      "first",
+      "one",
+      "1",
+      "pehla",
+      "pehli",
+      "pehle",
+      "pahla",
+      "pahli",
+      "modalu",
+      "modalane",
+      "ondu",
+      "pahila",
+      "pahili",
+      "modati",
+      "okati",
+      "पहला",
+      "पहली",
+      "पहिला",
+      "पहिली",
+      "ಮೊದಲ",
+      "ಮೊದಲನೆಯ",
+      "ಒಂದು",
+      "మొదటి",
+      "ఒకటి"
+    ],
+    "second": [
+      "second",
+      "two",
+      "2",
+      "doosra",
+      "dusra",
+      "doosri",
+      "dusri",
+      "eradu",
+      "eradane",
+      "dusara",
+      "rendu",
+      "rendava",
+      "दूसरा",
+      "दूसरी",
+      "दुसरा",
+      "दुसरी",
+      "ಎರಡನೇ",
+      "ಎರಡು",
+      "రెండవ",
+      "రెండు"
+    ],
+    "third": [
+      "third",
+      "three",
+      "3",
+      "teesra",
+      "teesri",
+      "tisra",
+      "moorane",
+      "tisara",
+      "moodava",
+      "तीसरा",
+      "तीसरी",
+      "तिसरा",
+      "ಮೂರನೇ",
+      "మూడవ"
+    ],
+    "none": [
+      "none",
+      "neither",
+      "koi nahi",
+      "dono nahi",
+      "inme se koi nahi",
+      "yavudu illa",
+      "kahi nahi",
+      "edi kaadu"
+    ]
+  },
+  "intents": {
+    "find": [
+      "find",
+      "search",
+      "search for",
+      "show",
+      "open",
+      "dhundo",
+      "dhoondo",
+      "dhundho",
+      "khojo",
+      "dikhao",
+      "record dikhao",
+      "hudukis",
+      "hudukisi",
+      "shodha",
+      "vetuku",
+      "vethuku",
+      "ढूंढो",
+      "ढूंढें",
+      "खोजो",
+      "दिखाओ",
+      "ಹುಡುಕಿ",
+      "शोधा",
+      "వెతకండి",
+      "వెతుకు"
+    ],
+    "review": [
+      "who needs review",
+      "needs review",
+      "need review",
+      "review needed",
+      "kisko review",
+      "kise review",
+      "kaun review",
+      "review kiska",
+      "review chahiye",
+      "kis ko review",
+      "samiksha",
+      "pariseelane",
+      "tapasani",
+      "sameeksha",
+      "समीक्षा",
+      "ಪರಿಶೀಲನೆ",
+      "तपासणी",
+      "సమీక్ష"
+    ],
+    "due": [
+      "due tomorrow",
+      "what is due",
+      "whats due",
+      "tomorrow",
+      "kal kya",
+      "kal kiska",
+      "kal ka kaam",
+      "kal kya due",
+      "kal kya baaki",
+      "naale enu",
+      "naale",
+      "udya kay",
+      "udya",
+      "repu emi",
+      "repu",
+      "कल क्या",
+      "ನಾಳೆ",
+      "उद्या",
+      "రేపు"
+    ],
+    "new_visit": [
+      "record new visit",
+      "new visit",
+      "record visit",
+      "naya visit",
+      "nayi visit",
+      "nayi entry",
+      "naya record",
+      "hosa bheti",
+      "navin bhet",
+      "kotha sandarshana",
+      "नई विज़िट",
+      "ಹೊಸ ಭೇಟಿ",
+      "नवीन भेट",
+      "కొత్త సందర్శన"
+    ]
+  },
+  "beneficiaries": [
+    {
+      "ben_id": "BEN-UP-0001",
+      "district_id": "lucknow",
+      "name": "Lakshmi Devi",
+      "aliases": [
+        "Lakshmi",
+        "Laxmi",
+        "Lakshmee",
+        "लक्ष्मी",
+        "लक्ष्मी देवी"
+      ],
+      "age": 26,
+      "program": "ANC",
+      "village": "Ramnagar",
+      "rch_id": "120034564821",
+      "gestational_month_at_seed": 6,
+      "history": [
+        {
+          "days_ago": 62,
+          "hour": 10,
+          "gestational_month": 4,
+          "bp": "118/76",
+          "symptoms": [],
+          "medicines": [
+            "iron_folic_acid"
+          ],
+          "note": "Registered. MCP card issued."
+        },
+        {
+          "days_ago": 31,
+          "hour": 11,
+          "gestational_month": 5,
+          "bp": "126/82",
+          "symptoms": [
+            "swelling_feet"
+          ],
+          "medicines": [
+            "iron_folic_acid",
+            "calcium"
+          ]
+        },
+        {
+          "days_ago": 6,
+          "hour": 9,
+          "gestational_month": 6,
+          "bp": "134/86",
+          "symptoms": [
+            "dizziness"
+          ],
+          "medicines": [
+            "iron_folic_acid"
+          ]
+        }
+      ],
+      "next_due": [
+        {
+          "type": "anc_checkup",
+          "due_in_days": 3
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-UP-0002",
+      "district_id": "lucknow",
+      "name": "Lakshmi Bai",
+      "aliases": [
+        "Lakshmi",
+        "Laxmi",
+        "लक्ष्मी",
+        "लक्ष्मी बाई"
+      ],
+      "age": 24,
+      "program": "PNC_IMM",
+      "village": "Devanhalli",
+      "rch_id": "120077819104",
+      "child": {
+        "label": "Baby of Lakshmi Bai",
+        "age_days": 41
+      },
+      "history": [
+        {
+          "days_ago": 40,
+          "hour": 15,
+          "program": "PNC_IMM",
+          "weight_kg": 2.9,
+          "symptoms": [],
+          "medicines": [],
+          "vaccines": [
+            "opv",
+            "vaccine_generic"
+          ],
+          "note": "Institutional delivery at PHC Chinhat. BCG, OPV-0, Hep-B birth dose given."
+        },
+        {
+          "days_ago": 0,
+          "hour": 9,
+          "program": "PNC_IMM",
+          "weight_kg": 4.2,
+          "symptoms": [],
+          "medicines": [],
+          "vaccines": [],
+          "note": "Breastfeeding well."
+        }
+      ],
+      "next_due": [
+        {
+          "type": "imm_6wk",
+          "due_in_days": 1
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-UP-0003",
+      "district_id": "lucknow",
+      "name": "Sunita Verma",
+      "aliases": [
+        "Sunita",
+        "Suneeta",
+        "सुनीता",
+        "सुनीता वर्मा"
+      ],
+      "age": 29,
+      "program": "ANC",
+      "village": "Ramnagar",
+      "rch_id": "120045122290",
+      "gestational_month_at_seed": 7,
+      "history": [
+        {
+          "days_ago": 45,
+          "hour": 10,
+          "gestational_month": 6,
+          "bp": "130/84",
+          "symptoms": [],
+          "medicines": [
+            "iron_folic_acid"
+          ]
+        },
+        {
+          "days_ago": 15,
+          "hour": 12,
+          "gestational_month": 7,
+          "bp": "136/88",
+          "symptoms": [
+            "headache"
+          ],
+          "medicines": [
+            "iron_folic_acid",
+            "calcium"
+          ]
+        }
+      ],
+      "next_due": [
+        {
+          "type": "anc_checkup",
+          "due_in_days": 4
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-UP-0004",
+      "district_id": "lucknow",
+      "name": "Kamla Devi",
+      "aliases": [
+        "Kamla",
+        "Kamala",
+        "कमला",
+        "कमला देवी"
+      ],
+      "age": 58,
+      "program": "NCD",
+      "village": "Chinhat Khurd",
+      "rch_id": "NCD099213376",
+      "history": [
+        {
+          "days_ago": 92,
+          "hour": 16,
+          "program": "NCD",
+          "bp": "146/92",
+          "symptoms": [],
+          "medicines": [],
+          "anm": {
+            "action": "refer_phc",
+            "hours_after": 5,
+            "note": "Referred to PHC NCD clinic for confirmation."
+          }
+        },
+        {
+          "days_ago": 0,
+          "hour": 8,
+          "program": "NCD",
+          "bp": "152/96",
+          "symptoms": [
+            "headache"
+          ],
+          "medicines": []
+        }
+      ],
+      "next_due": [
+        {
+          "type": "ncd_followup",
+          "due_in_days": 7
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-UP-0005",
+      "district_id": "lucknow",
+      "name": "Pooja Yadav",
+      "aliases": [
+        "Pooja",
+        "Puja",
+        "पूजा",
+        "पूजा यादव"
+      ],
+      "age": 22,
+      "program": "ANC",
+      "village": "Devanhalli",
+      "rch_id": "120061025517",
+      "gestational_month_at_seed": 4,
+      "history": [
+        {
+          "days_ago": 33,
+          "hour": 11,
+          "gestational_month": 3,
+          "bp": "112/72",
+          "symptoms": [
+            "vomiting"
+          ],
+          "medicines": [
+            "iron_folic_acid"
+          ],
+          "vaccines": [
+            "td_vaccine"
+          ],
+          "note": "First pregnancy. Td-1 given."
+        },
+        {
+          "days_ago": 0,
+          "hour": 10,
+          "gestational_month": 4,
+          "bp": "110/70",
+          "symptoms": [
+            "no_complaints"
+          ],
+          "medicines": [
+            "iron_folic_acid"
+          ]
+        }
+      ],
+      "next_due": [
+        {
+          "type": "td_2",
+          "due_in_days": 1
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-KA-0001",
+      "district_id": "mysuru",
+      "name": "Lakshmi Gowda",
+      "aliases": [
+        "Lakshmi",
+        "Laxmi",
+        "ಲಕ್ಷ್ಮಿ",
+        "ಲಕ್ಷ್ಮೀ"
+      ],
+      "age": 25,
+      "program": "ANC",
+      "village": "Hootagalli",
+      "rch_id": "290031546203",
+      "gestational_month_at_seed": 6,
+      "history": [
+        {
+          "days_ago": 28,
+          "hour": 10,
+          "gestational_month": 6,
+          "bp": "128/82",
+          "symptoms": [],
+          "medicines": [
+            "iron_folic_acid"
+          ]
+        }
+      ],
+      "next_due": [
+        {
+          "type": "anc_checkup",
+          "due_in_days": 2
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-KA-0002",
+      "district_id": "mysuru",
+      "name": "Lakshmi Naik",
+      "aliases": [
+        "Lakshmi",
+        "Laxmi",
+        "ಲಕ್ಷ್ಮಿ"
+      ],
+      "age": 23,
+      "program": "PNC_IMM",
+      "village": "Bogadi",
+      "rch_id": "290078027719",
+      "child": {
+        "label": "Baby of Lakshmi Naik",
+        "age_days": 41
+      },
+      "history": [
+        {
+          "days_ago": 0,
+          "hour": 9,
+          "program": "PNC_IMM",
+          "weight_kg": 4.0,
+          "symptoms": [],
+          "medicines": [],
+          "vaccines": []
+        }
+      ],
+      "next_due": [
+        {
+          "type": "imm_6wk",
+          "due_in_days": 1
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-KA-0003",
+      "district_id": "mysuru",
+      "name": "Kavya Shetty",
+      "aliases": [
+        "Kavya",
+        "Kavyashree",
+        "ಕಾವ್ಯ",
+        "ಕಾವ್ಯಾ"
+      ],
+      "age": 27,
+      "program": "ANC",
+      "village": "Hootagalli",
+      "rch_id": "290044121184",
+      "gestational_month_at_seed": 8,
+      "history": [
+        {
+          "days_ago": 20,
+          "hour": 11,
+          "gestational_month": 7,
+          "bp": "134/86",
+          "symptoms": [],
+          "medicines": [
+            "iron_folic_acid",
+            "calcium"
+          ]
+        }
+      ],
+      "next_due": [
+        {
+          "type": "anc_checkup",
+          "due_in_days": 5
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-KA-0004",
+      "district_id": "mysuru",
+      "name": "Siddamma",
+      "aliases": [
+        "Siddamma",
+        "Sidamma",
+        "ಸಿದ್ದಮ್ಮ"
+      ],
+      "age": 61,
+      "program": "NCD",
+      "village": "Bogadi",
+      "rch_id": "NCD291404402",
+      "history": [
+        {
+          "days_ago": 0,
+          "hour": 8,
+          "program": "NCD",
+          "bp": "148/94",
+          "symptoms": [],
+          "medicines": []
+        }
+      ],
+      "next_due": [
+        {
+          "type": "ncd_followup",
+          "due_in_days": 7
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-KA-0005",
+      "district_id": "mysuru",
+      "name": "Roopa",
+      "aliases": [
+        "Roopa",
+        "Rupa",
+        "ರೂಪಾ"
+      ],
+      "age": 21,
+      "program": "ANC",
+      "village": "Srirampura",
+      "rch_id": "290065093087",
+      "gestational_month_at_seed": 3,
+      "history": [
+        {
+          "days_ago": 0,
+          "hour": 10,
+          "gestational_month": 3,
+          "bp": "108/70",
+          "symptoms": [
+            "no_complaints"
+          ],
+          "medicines": [
+            "iron_folic_acid"
+          ]
+        }
+      ],
+      "next_due": [
+        {
+          "type": "td_2",
+          "due_in_days": 1
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-MH-0001",
+      "district_id": "nagpur",
+      "name": "Lakshmi Patil",
+      "aliases": [
+        "Lakshmi",
+        "Laxmi",
+        "लक्ष्मी"
+      ],
+      "age": 26,
+      "program": "ANC",
+      "village": "Hingna",
+      "rch_id": "270031575530",
+      "gestational_month_at_seed": 6,
+      "history": [
+        {
+          "days_ago": 30,
+          "hour": 10,
+          "gestational_month": 6,
+          "bp": "124/80",
+          "symptoms": [],
+          "medicines": [
+            "iron_folic_acid"
+          ]
+        }
+      ],
+      "next_due": [
+        {
+          "type": "anc_checkup",
+          "due_in_days": 2
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-MH-0002",
+      "district_id": "nagpur",
+      "name": "Lakshmi Wankhede",
+      "aliases": [
+        "Lakshmi",
+        "Laxmi",
+        "लक्ष्मी"
+      ],
+      "age": 24,
+      "program": "PNC_IMM",
+      "village": "Kamptee",
+      "rch_id": "270079128842",
+      "child": {
+        "label": "Baby of Lakshmi Wankhede",
+        "age_days": 41
+      },
+      "history": [
+        {
+          "days_ago": 0,
+          "hour": 9,
+          "program": "PNC_IMM",
+          "weight_kg": 4.1,
+          "symptoms": [],
+          "medicines": [],
+          "vaccines": []
+        }
+      ],
+      "next_due": [
+        {
+          "type": "imm_6wk",
+          "due_in_days": 1
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-MH-0003",
+      "district_id": "nagpur",
+      "name": "Sunanda Jadhav",
+      "aliases": [
+        "Sunanda",
+        "सुनंदा"
+      ],
+      "age": 30,
+      "program": "ANC",
+      "village": "Hingna",
+      "rch_id": "270046012201",
+      "gestational_month_at_seed": 8,
+      "history": [
+        {
+          "days_ago": 18,
+          "hour": 11,
+          "gestational_month": 7,
+          "bp": "138/88",
+          "symptoms": [],
+          "medicines": [
+            "iron_folic_acid"
+          ]
+        }
+      ],
+      "next_due": [
+        {
+          "type": "anc_checkup",
+          "due_in_days": 4
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-MH-0004",
+      "district_id": "nagpur",
+      "name": "Shobha More",
+      "aliases": [
+        "Shobha",
+        "Sobha",
+        "शोभा"
+      ],
+      "age": 55,
+      "program": "NCD",
+      "village": "Kamptee",
+      "rch_id": "NCD271606612",
+      "history": [
+        {
+          "days_ago": 0,
+          "hour": 8,
+          "program": "NCD",
+          "bp": "150/92",
+          "symptoms": [],
+          "medicines": []
+        }
+      ],
+      "next_due": [
+        {
+          "type": "ncd_followup",
+          "due_in_days": 7
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-MH-0005",
+      "district_id": "nagpur",
+      "name": "Priya Kale",
+      "aliases": [
+        "Priya",
+        "प्रिया"
+      ],
+      "age": 22,
+      "program": "ANC",
+      "village": "Butibori",
+      "rch_id": "270062099035",
+      "gestational_month_at_seed": 4,
+      "history": [
+        {
+          "days_ago": 0,
+          "hour": 10,
+          "gestational_month": 4,
+          "bp": "112/74",
+          "symptoms": [
+            "no_complaints"
+          ],
+          "medicines": [
+            "iron_folic_acid"
+          ]
+        }
+      ],
+      "next_due": [
+        {
+          "type": "td_2",
+          "due_in_days": 1
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-TS-0001",
+      "district_id": "hyderabad",
+      "name": "Lakshmi Reddy",
+      "aliases": [
+        "Lakshmi",
+        "Laxmi",
+        "లక్ష్మి",
+        "లక్ష్మీ"
+      ],
+      "age": 25,
+      "program": "ANC",
+      "village": "Shamshabad",
+      "rch_id": "360031583318",
+      "gestational_month_at_seed": 6,
+      "history": [
+        {
+          "days_ago": 29,
+          "hour": 10,
+          "gestational_month": 6,
+          "bp": "126/80",
+          "symptoms": [],
+          "medicines": [
+            "iron_folic_acid"
+          ]
+        }
+      ],
+      "next_due": [
+        {
+          "type": "anc_checkup",
+          "due_in_days": 2
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-TS-0002",
+      "district_id": "hyderabad",
+      "name": "Lakshmi Goud",
+      "aliases": [
+        "Lakshmi",
+        "Laxmi",
+        "లక్ష్మి"
+      ],
+      "age": 23,
+      "program": "PNC_IMM",
+      "village": "Medchal",
+      "rch_id": "360078037046",
+      "child": {
+        "label": "Baby of Lakshmi Goud",
+        "age_days": 41
+      },
+      "history": [
+        {
+          "days_ago": 0,
+          "hour": 9,
+          "program": "PNC_IMM",
+          "weight_kg": 4.3,
+          "symptoms": [],
+          "medicines": [],
+          "vaccines": []
+        }
+      ],
+      "next_due": [
+        {
+          "type": "imm_6wk",
+          "due_in_days": 1
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-TS-0003",
+      "district_id": "hyderabad",
+      "name": "Swapna Rao",
+      "aliases": [
+        "Swapna",
+        "Sapna",
+        "స్వప్న"
+      ],
+      "age": 28,
+      "program": "ANC",
+      "village": "Shamshabad",
+      "rch_id": "360045104459",
+      "gestational_month_at_seed": 8,
+      "history": [
+        {
+          "days_ago": 21,
+          "hour": 11,
+          "gestational_month": 7,
+          "bp": "136/86",
+          "symptoms": [],
+          "medicines": [
+            "iron_folic_acid",
+            "calcium"
+          ]
+        }
+      ],
+      "next_due": [
+        {
+          "type": "anc_checkup",
+          "due_in_days": 4
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-TS-0004",
+      "district_id": "hyderabad",
+      "name": "Anjamma",
+      "aliases": [
+        "Anjamma",
+        "Anjama",
+        "అంజమ్మ"
+      ],
+      "age": 63,
+      "program": "NCD",
+      "village": "Medchal",
+      "rch_id": "NCD361502875",
+      "history": [
+        {
+          "days_ago": 0,
+          "hour": 8,
+          "program": "NCD",
+          "bp": "154/96",
+          "symptoms": [],
+          "medicines": []
+        }
+      ],
+      "next_due": [
+        {
+          "type": "ncd_followup",
+          "due_in_days": 7
+        }
+      ]
+    },
+    {
+      "ben_id": "BEN-TS-0005",
+      "district_id": "hyderabad",
+      "name": "Bhavani",
+      "aliases": [
+        "Bhavani",
+        "Bavani",
+        "భవాని"
+      ],
+      "age": 21,
+      "program": "ANC",
+      "village": "Ghatkesar",
+      "rch_id": "360064086190",
+      "gestational_month_at_seed": 3,
+      "history": [
+        {
+          "days_ago": 0,
+          "hour": 10,
+          "gestational_month": 3,
+          "bp": "110/72",
+          "symptoms": [
+            "no_complaints"
+          ],
+          "medicines": [
+            "iron_folic_acid"
+          ]
+        }
+      ],
+      "next_due": [
+        {
+          "type": "td_2",
+          "due_in_days": 1
+        }
+      ]
+    }
+  ],
+  "rules_note": "Thresholds follow the cited MoHFW guidance as interpreted by the project team. They require review by a qualified clinician before real-world use."
+}

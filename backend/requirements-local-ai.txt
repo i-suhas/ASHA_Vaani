@@ -1,0 +1,3 @@
+# Optional: on-server speech-to-text with no cloud calls (STT_PROVIDER=local_whisper or STT_FAILOVER=local_whisper).
+# CPU works (int8); first run downloads the model (~500 MB for "small").
+faster-whisper>=1.1,<2

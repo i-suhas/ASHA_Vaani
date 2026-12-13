@@ -1,0 +1,18 @@
+# Credentials the project owner must supply
+
+Nothing below is included in this repository. Put the values in `backend/.env` (local) or in your host's secret settings (production). `backend/.env.example` lists every variable name.
+
+| # | What | Variable(s) | Needed for | How to get it |
+|---|------|-------------|-----------|---------------|
+| 1 | App secrets | `SECRET_KEY`, `FIELD_ENCRYPTION_KEY` | Everything (sessions; encryption of phone numbers and RCH IDs at rest) | Generate locally — commands are at the top of `.env.example`. Keep `FIELD_ENCRYPTION_KEY` safe: losing it makes stored phone numbers unreadable. |
+| 2 | PostgreSQL 16 with the `pgvector` extension | `DATABASE_URL` | Everything | Docker Compose (included), Render/Neon/Supabase/AWS RDS Postgres. Run `CREATE EXTENSION vector;` once if the host does not do it for you (the first migration also tries). |
+| 3 | Phone sign-in — **Firebase** (recommended) | `AUTH_PROVIDER=firebase`, `FIREBASE_PROJECT_ID`, `FIREBASE_WEB_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_APP_ID` | Real SMS OTP | Firebase console → create project → Authentication → enable **Phone** provider → add your HTTPS domain under *Authorized domains* → Project settings → *Your apps* → Web app config. Phone auth requires the Blaze (pay-as-you-go) plan for production SMS volumes. The server verifies ID tokens with `firebase-admin`; on hosts without Google credentials set `GOOGLE_APPLICATION_CREDENTIALS` to a service-account JSON. |
+| 3b | …or **Twilio Verify** | `AUTH_PROVIDER=twilio`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID` | Real SMS OTP | Twilio console → Verify → create a service. Indian SMS may need DLT registration through Twilio. |
+| 4 | First administrator | `BOOTSTRAP_ADMIN_PHONES` (or `python -m app.cli create-admin --phone +91…`) | Approving everyone else | Your own number(s). |
+| 5 | Data-processing approval | `DATA_PROCESSING_APPROVED=true` | Turning on cloud speech and the LLM | A decision by the deploying health organisation after a data-processing agreement with the vendors. Leave `false` until then. |
+| 6 | Speech-to-text and voice — **Sarvam AI** | `SARVAM_API_KEY` (`STT_PROVIDER=sarvam`, `TTS_PROVIDER=sarvam`) | Microphone input; server voice | dashboard.sarvam.ai → API keys. Alternatives: `WHISPER_API_KEY` (OpenAI-compatible), `GOOGLE_API_KEY` (Cloud Speech-to-Text / Text-to-Speech), `WISPR_API_KEY` (optional Wispr Flow API). |
+| 7 | LLM (optional) | `LLM_API_BASE`, `LLM_API_KEY`, `LLM_MODEL` | Fluent cited guidance answers; routing unclear Vaani requests | Any OpenAI-compatible endpoint. Without it, guidance answers are extractive quotes (still cited). |
+| 8 | Embeddings (optional) | `EMBEDDINGS_PROVIDER=local` + `pip install -r requirements-embeddings.txt`, or `openai` + `EMBEDDINGS_API_KEY` | Vector search over guidelines | `local` downloads `intfloat/multilingual-e5-small` from Hugging Face on first use (~470 MB). Without embeddings, retrieval uses BM25 + keyword search only. |
+| 9 | Official guideline PDFs | files in `backend/knowledge/pdfs/` + optional `<name>.meta.json` | Page-cited answers from source documents | Download from MoHFW / NHM sites. Upload through **Administration → Documents** or run `python -m app.cli ingest`. |
+| 10 | Maps contact | `OSM_USER_AGENT` (and optionally your own `OVERPASS_URL`, `OSRM_URL`, `NOMINATIM_URL`) | Facility search, routing, place names | The public OpenStreetMap services require an identifying user agent and fair use; for production host your own Overpass/OSRM or use a commercial provider. |
+| 11 | HTTPS hosting | — | Microphone and GPS only work on HTTPS | Render (blueprint included), Railway, Fly.io, Cloud Run, or a VM with Caddy. |

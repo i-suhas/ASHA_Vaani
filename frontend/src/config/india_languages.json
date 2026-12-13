@@ -1,0 +1,1969 @@
+{
+ "_about": "Priority-ordered regional languages for every Indian state and union territory. Orders are a practical default for health-worker apps (official + widely spoken languages; source: Census 2011 language tables and state official-language acts) and should be reviewed with local health staff. Gazetteer coordinates are approximate town centres used only when online place search is unavailable.",
+ "languages": [
+  {
+   "code": "hi",
+   "name": "Hindi",
+   "native": "हिन्दी",
+   "locale": "hi-IN",
+   "script": "Deva",
+   "ui": "hi"
+  },
+  {
+   "code": "kn",
+   "name": "Kannada",
+   "native": "ಕನ್ನಡ",
+   "locale": "kn-IN",
+   "script": "Knda",
+   "ui": "kn"
+  },
+  {
+   "code": "te",
+   "name": "Telugu",
+   "native": "తెలుగు",
+   "locale": "te-IN",
+   "script": "Telu",
+   "ui": "te"
+  },
+  {
+   "code": "ta",
+   "name": "Tamil",
+   "native": "தமிழ்",
+   "locale": "ta-IN",
+   "script": "Taml",
+   "ui": null
+  },
+  {
+   "code": "ml",
+   "name": "Malayalam",
+   "native": "മലയാളം",
+   "locale": "ml-IN",
+   "script": "Mlym",
+   "ui": null
+  },
+  {
+   "code": "mr",
+   "name": "Marathi",
+   "native": "मराठी",
+   "locale": "mr-IN",
+   "script": "Deva",
+   "ui": "mr"
+  },
+  {
+   "code": "bn",
+   "name": "Bengali",
+   "native": "বাংলা",
+   "locale": "bn-IN",
+   "script": "Beng",
+   "ui": null
+  },
+  {
+   "code": "gu",
+   "name": "Gujarati",
+   "native": "ગુજરાતી",
+   "locale": "gu-IN",
+   "script": "Gujr",
+   "ui": null
+  },
+  {
+   "code": "pa",
+   "name": "Punjabi",
+   "native": "ਪੰਜਾਬੀ",
+   "locale": "pa-IN",
+   "script": "Guru",
+   "ui": null
+  },
+  {
+   "code": "or",
+   "name": "Odia",
+   "native": "ଓଡ଼ିଆ",
+   "locale": "or-IN",
+   "script": "Orya",
+   "ui": null
+  },
+  {
+   "code": "as",
+   "name": "Assamese",
+   "native": "অসমীয়া",
+   "locale": "as-IN",
+   "script": "Beng",
+   "ui": null
+  },
+  {
+   "code": "ur",
+   "name": "Urdu",
+   "native": "اردو",
+   "locale": "ur-IN",
+   "script": "Arab",
+   "ui": null
+  },
+  {
+   "code": "kok",
+   "name": "Konkani",
+   "native": "कोंकणी",
+   "locale": "kok-IN",
+   "script": "Deva",
+   "ui": null
+  },
+  {
+   "code": "ne",
+   "name": "Nepali",
+   "native": "नेपाली",
+   "locale": "ne-IN",
+   "script": "Deva",
+   "ui": null
+  },
+  {
+   "code": "ks",
+   "name": "Kashmiri",
+   "native": "کٲشُر",
+   "locale": "ks-IN",
+   "script": "Arab",
+   "ui": null
+  },
+  {
+   "code": "sd",
+   "name": "Sindhi",
+   "native": "سنڌي",
+   "locale": "sd-IN",
+   "script": "Arab",
+   "ui": null
+  },
+  {
+   "code": "sa",
+   "name": "Sanskrit",
+   "native": "संस्कृतम्",
+   "locale": "sa-IN",
+   "script": "Deva",
+   "ui": null
+  },
+  {
+   "code": "mai",
+   "name": "Maithili",
+   "native": "मैथिली",
+   "locale": "mai-IN",
+   "script": "Deva",
+   "ui": null
+  },
+  {
+   "code": "mni",
+   "name": "Manipuri",
+   "native": "ꯃꯤꯇꯩꯂꯣꯟ",
+   "locale": "mni-IN",
+   "script": "Mtei",
+   "ui": null
+  },
+  {
+   "code": "brx",
+   "name": "Bodo",
+   "native": "बड़ो",
+   "locale": "brx-IN",
+   "script": "Deva",
+   "ui": null
+  },
+  {
+   "code": "sat",
+   "name": "Santali",
+   "native": "ᱥᱟᱱᱛᱟᱲᱤ",
+   "locale": "sat-IN",
+   "script": "Olck",
+   "ui": null
+  },
+  {
+   "code": "doi",
+   "name": "Dogri",
+   "native": "डोगरी",
+   "locale": "doi-IN",
+   "script": "Deva",
+   "ui": null
+  },
+  {
+   "code": "en",
+   "name": "English",
+   "native": "English",
+   "locale": "en-IN",
+   "script": "Latn",
+   "ui": "en"
+  }
+ ],
+ "popular": [
+  "hi",
+  "bn",
+  "te",
+  "mr",
+  "ta",
+  "ur",
+  "gu",
+  "kn",
+  "ml",
+  "or",
+  "pa",
+  "en"
+ ],
+ "regions": [
+  {
+   "name": "Andhra Pradesh",
+   "type": "state",
+   "iso": [
+    "IN-AP"
+   ],
+   "capital": "Amaravati",
+   "lat": 16.51,
+   "lng": 80.52,
+   "languages": [
+    "te",
+    "ur",
+    "hi",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Arunachal Pradesh",
+   "type": "state",
+   "iso": [
+    "IN-AR"
+   ],
+   "capital": "Itanagar",
+   "lat": 27.08,
+   "lng": 93.61,
+   "languages": [
+    "en",
+    "hi",
+    "as"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Assam",
+   "type": "state",
+   "iso": [
+    "IN-AS"
+   ],
+   "capital": "Dispur",
+   "lat": 26.14,
+   "lng": 91.79,
+   "languages": [
+    "as",
+    "bn",
+    "brx",
+    "hi",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {
+    "Kokrajhar": [
+     "brx",
+     "as",
+     "bn",
+     "en"
+    ],
+    "Baksa": [
+     "brx",
+     "as",
+     "en"
+    ],
+    "Chirang": [
+     "brx",
+     "as",
+     "bn",
+     "en"
+    ],
+    "Udalguri": [
+     "brx",
+     "as",
+     "en"
+    ],
+    "Cachar": [
+     "bn",
+     "as",
+     "hi",
+     "en"
+    ],
+    "Karimganj": [
+     "bn",
+     "as",
+     "en"
+    ],
+    "Sribhumi": [
+     "bn",
+     "as",
+     "en"
+    ],
+    "Hailakandi": [
+     "bn",
+     "as",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Bihar",
+   "type": "state",
+   "iso": [
+    "IN-BR"
+   ],
+   "capital": "Patna",
+   "lat": 25.59,
+   "lng": 85.14,
+   "languages": [
+    "hi",
+    "mai",
+    "ur",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {
+    "Darbhanga": [
+     "mai",
+     "hi",
+     "ur",
+     "en"
+    ],
+    "Madhubani": [
+     "mai",
+     "hi",
+     "en"
+    ],
+    "Sitamarhi": [
+     "mai",
+     "hi",
+     "en"
+    ],
+    "Saharsa": [
+     "mai",
+     "hi",
+     "en"
+    ],
+    "Supaul": [
+     "mai",
+     "hi",
+     "en"
+    ],
+    "Samastipur": [
+     "mai",
+     "hi",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Chhattisgarh",
+   "type": "state",
+   "iso": [
+    "IN-CT",
+    "IN-CG"
+   ],
+   "capital": "Raipur",
+   "lat": 21.25,
+   "lng": 81.63,
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Goa",
+   "type": "state",
+   "iso": [
+    "IN-GA"
+   ],
+   "capital": "Panaji",
+   "lat": 15.49,
+   "lng": 73.83,
+   "languages": [
+    "kok",
+    "mr",
+    "en",
+    "hi"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Gujarat",
+   "type": "state",
+   "iso": [
+    "IN-GJ"
+   ],
+   "capital": "Gandhinagar",
+   "lat": 23.22,
+   "lng": 72.65,
+   "languages": [
+    "gu",
+    "hi",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {
+    "Kachchh": [
+     "gu",
+     "sd",
+     "hi",
+     "en"
+    ],
+    "Kutch": [
+     "gu",
+     "sd",
+     "hi",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Haryana",
+   "type": "state",
+   "iso": [
+    "IN-HR"
+   ],
+   "capital": "Chandigarh",
+   "lat": 30.73,
+   "lng": 76.78,
+   "languages": [
+    "hi",
+    "pa",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Himachal Pradesh",
+   "type": "state",
+   "iso": [
+    "IN-HP"
+   ],
+   "capital": "Shimla",
+   "lat": 31.1,
+   "lng": 77.17,
+   "languages": [
+    "hi",
+    "pa",
+    "sa",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Jharkhand",
+   "type": "state",
+   "iso": [
+    "IN-JH"
+   ],
+   "capital": "Ranchi",
+   "lat": 23.34,
+   "lng": 85.31,
+   "languages": [
+    "hi",
+    "sat",
+    "ur",
+    "bn",
+    "or",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {
+    "Dumka": [
+     "sat",
+     "hi",
+     "bn",
+     "en"
+    ],
+    "Pakur": [
+     "sat",
+     "hi",
+     "bn",
+     "en"
+    ],
+    "Sahibganj": [
+     "hi",
+     "sat",
+     "bn",
+     "en"
+    ],
+    "East Singhbhum": [
+     "hi",
+     "sat",
+     "bn",
+     "or",
+     "en"
+    ],
+    "Jamtara": [
+     "sat",
+     "hi",
+     "bn",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Karnataka",
+   "type": "state",
+   "iso": [
+    "IN-KA"
+   ],
+   "capital": "Bengaluru",
+   "lat": 12.97,
+   "lng": 77.59,
+   "languages": [
+    "kn",
+    "en",
+    "hi",
+    "ur",
+    "te",
+    "ta",
+    "mr",
+    "ml",
+    "kok"
+   ],
+   "aliases": [],
+   "districts": {
+    "Belagavi": [
+     "kn",
+     "mr",
+     "hi",
+     "en"
+    ],
+    "Belgaum": [
+     "kn",
+     "mr",
+     "hi",
+     "en"
+    ],
+    "Bidar": [
+     "kn",
+     "ur",
+     "hi",
+     "mr",
+     "te",
+     "en"
+    ],
+    "Kalaburagi": [
+     "kn",
+     "ur",
+     "hi",
+     "mr",
+     "en"
+    ],
+    "Gulbarga": [
+     "kn",
+     "ur",
+     "hi",
+     "mr",
+     "en"
+    ],
+    "Raichur": [
+     "kn",
+     "ur",
+     "te",
+     "hi",
+     "en"
+    ],
+    "Vijayapura": [
+     "kn",
+     "ur",
+     "mr",
+     "hi",
+     "en"
+    ],
+    "Uttara Kannada": [
+     "kn",
+     "kok",
+     "mr",
+     "en"
+    ],
+    "Udupi": [
+     "kn",
+     "kok",
+     "ml",
+     "en"
+    ],
+    "Dakshina Kannada": [
+     "kn",
+     "kok",
+     "ml",
+     "en"
+    ],
+    "Kodagu": [
+     "kn",
+     "ml",
+     "en"
+    ],
+    "Bengaluru Urban": [
+     "kn",
+     "en",
+     "hi",
+     "ta",
+     "te",
+     "ur",
+     "ml"
+    ],
+    "Bangalore Urban": [
+     "kn",
+     "en",
+     "hi",
+     "ta",
+     "te",
+     "ur",
+     "ml"
+    ],
+    "Kolar": [
+     "kn",
+     "te",
+     "ur",
+     "en"
+    ],
+    "Chikkaballapura": [
+     "kn",
+     "te",
+     "en"
+    ],
+    "Mysuru": [
+     "kn",
+     "en",
+     "hi",
+     "ur",
+     "ta"
+    ],
+    "Mysore": [
+     "kn",
+     "en",
+     "hi",
+     "ur",
+     "ta"
+    ],
+    "Chamarajanagara": [
+     "kn",
+     "ta",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Kerala",
+   "type": "state",
+   "iso": [
+    "IN-KL"
+   ],
+   "capital": "Thiruvananthapuram",
+   "lat": 8.52,
+   "lng": 76.94,
+   "languages": [
+    "ml",
+    "en",
+    "ta",
+    "hi"
+   ],
+   "aliases": [],
+   "districts": {
+    "Kasaragod": [
+     "ml",
+     "kn",
+     "en"
+    ],
+    "Palakkad": [
+     "ml",
+     "ta",
+     "en"
+    ],
+    "Idukki": [
+     "ml",
+     "ta",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Madhya Pradesh",
+   "type": "state",
+   "iso": [
+    "IN-MP"
+   ],
+   "capital": "Bhopal",
+   "lat": 23.26,
+   "lng": 77.41,
+   "languages": [
+    "hi",
+    "ur",
+    "mr",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {
+    "Burhanpur": [
+     "hi",
+     "mr",
+     "ur",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Maharashtra",
+   "type": "state",
+   "iso": [
+    "IN-MH"
+   ],
+   "capital": "Mumbai",
+   "lat": 19.08,
+   "lng": 72.88,
+   "languages": [
+    "mr",
+    "hi",
+    "ur",
+    "en",
+    "gu",
+    "kok"
+   ],
+   "aliases": [],
+   "districts": {
+    "Sindhudurg": [
+     "mr",
+     "kok",
+     "en"
+    ],
+    "Mumbai": [
+     "mr",
+     "hi",
+     "en",
+     "gu",
+     "ur"
+    ],
+    "Mumbai Suburban": [
+     "mr",
+     "hi",
+     "en",
+     "gu",
+     "ur"
+    ],
+    "Kolhapur": [
+     "mr",
+     "kn",
+     "hi",
+     "en"
+    ],
+    "Solapur": [
+     "mr",
+     "kn",
+     "te",
+     "hi",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Manipur",
+   "type": "state",
+   "iso": [
+    "IN-MN"
+   ],
+   "capital": "Imphal",
+   "lat": 24.82,
+   "lng": 93.94,
+   "languages": [
+    "mni",
+    "en",
+    "hi"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Meghalaya",
+   "type": "state",
+   "iso": [
+    "IN-ML"
+   ],
+   "capital": "Shillong",
+   "lat": 25.58,
+   "lng": 91.89,
+   "languages": [
+    "en",
+    "hi",
+    "bn"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Mizoram",
+   "type": "state",
+   "iso": [
+    "IN-MZ"
+   ],
+   "capital": "Aizawl",
+   "lat": 23.73,
+   "lng": 92.72,
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Nagaland",
+   "type": "state",
+   "iso": [
+    "IN-NL"
+   ],
+   "capital": "Kohima",
+   "lat": 25.67,
+   "lng": 94.11,
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Odisha",
+   "type": "state",
+   "iso": [
+    "IN-OR",
+    "IN-OD"
+   ],
+   "capital": "Bhubaneswar",
+   "lat": 20.3,
+   "lng": 85.82,
+   "languages": [
+    "or",
+    "hi",
+    "sat",
+    "bn",
+    "te",
+    "en"
+   ],
+   "aliases": [
+    "Orissa"
+   ],
+   "districts": {
+    "Mayurbhanj": [
+     "or",
+     "sat",
+     "hi",
+     "en"
+    ],
+    "Ganjam": [
+     "or",
+     "te",
+     "en"
+    ],
+    "Koraput": [
+     "or",
+     "te",
+     "hi",
+     "en"
+    ],
+    "Balasore": [
+     "or",
+     "bn",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Punjab",
+   "type": "state",
+   "iso": [
+    "IN-PB"
+   ],
+   "capital": "Chandigarh",
+   "lat": 30.73,
+   "lng": 76.78,
+   "languages": [
+    "pa",
+    "hi",
+    "ur",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Rajasthan",
+   "type": "state",
+   "iso": [
+    "IN-RJ"
+   ],
+   "capital": "Jaipur",
+   "lat": 26.91,
+   "lng": 75.79,
+   "languages": [
+    "hi",
+    "ur",
+    "sd",
+    "pa",
+    "gu",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {
+    "Sri Ganganagar": [
+     "hi",
+     "pa",
+     "en"
+    ],
+    "Hanumangarh": [
+     "hi",
+     "pa",
+     "en"
+    ],
+    "Barmer": [
+     "hi",
+     "sd",
+     "en"
+    ],
+    "Jaisalmer": [
+     "hi",
+     "sd",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Sikkim",
+   "type": "state",
+   "iso": [
+    "IN-SK"
+   ],
+   "capital": "Gangtok",
+   "lat": 27.33,
+   "lng": 88.61,
+   "languages": [
+    "ne",
+    "en",
+    "hi",
+    "bn"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Tamil Nadu",
+   "type": "state",
+   "iso": [
+    "IN-TN"
+   ],
+   "capital": "Chennai",
+   "lat": 13.08,
+   "lng": 80.27,
+   "languages": [
+    "ta",
+    "en",
+    "te",
+    "kn",
+    "ml",
+    "ur",
+    "hi"
+   ],
+   "aliases": [],
+   "districts": {
+    "The Nilgiris": [
+     "ta",
+     "kn",
+     "ml",
+     "en"
+    ],
+    "Nilgiris": [
+     "ta",
+     "kn",
+     "ml",
+     "en"
+    ],
+    "Krishnagiri": [
+     "ta",
+     "te",
+     "kn",
+     "en"
+    ],
+    "Kanniyakumari": [
+     "ta",
+     "ml",
+     "en"
+    ],
+    "Kanyakumari": [
+     "ta",
+     "ml",
+     "en"
+    ],
+    "Tiruvallur": [
+     "ta",
+     "te",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Telangana",
+   "type": "state",
+   "iso": [
+    "IN-TG",
+    "IN-TS"
+   ],
+   "capital": "Hyderabad",
+   "lat": 17.39,
+   "lng": 78.49,
+   "languages": [
+    "te",
+    "ur",
+    "hi",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {
+    "Hyderabad": [
+     "te",
+     "ur",
+     "hi",
+     "en"
+    ],
+    "Adilabad": [
+     "te",
+     "mr",
+     "hi",
+     "ur",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Tripura",
+   "type": "state",
+   "iso": [
+    "IN-TR"
+   ],
+   "capital": "Agartala",
+   "lat": 23.83,
+   "lng": 91.28,
+   "languages": [
+    "bn",
+    "en",
+    "hi"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Uttar Pradesh",
+   "type": "state",
+   "iso": [
+    "IN-UP"
+   ],
+   "capital": "Lucknow",
+   "lat": 26.85,
+   "lng": 80.95,
+   "languages": [
+    "hi",
+    "ur",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Uttarakhand",
+   "type": "state",
+   "iso": [
+    "IN-UT",
+    "IN-UK"
+   ],
+   "capital": "Dehradun",
+   "lat": 30.32,
+   "lng": 78.03,
+   "languages": [
+    "hi",
+    "sa",
+    "pa",
+    "en"
+   ],
+   "aliases": [
+    "Uttaranchal"
+   ],
+   "districts": {}
+  },
+  {
+   "name": "West Bengal",
+   "type": "state",
+   "iso": [
+    "IN-WB"
+   ],
+   "capital": "Kolkata",
+   "lat": 22.57,
+   "lng": 88.36,
+   "languages": [
+    "bn",
+    "hi",
+    "ne",
+    "ur",
+    "sat",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {
+    "Darjeeling": [
+     "ne",
+     "bn",
+     "hi",
+     "en"
+    ],
+    "Kalimpong": [
+     "ne",
+     "bn",
+     "hi",
+     "en"
+    ],
+    "Jhargram": [
+     "bn",
+     "sat",
+     "en"
+    ],
+    "Purulia": [
+     "bn",
+     "sat",
+     "hi",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Andaman and Nicobar Islands",
+   "type": "ut",
+   "iso": [
+    "IN-AN"
+   ],
+   "capital": "Sri Vijaya Puram",
+   "lat": 11.62,
+   "lng": 92.73,
+   "languages": [
+    "hi",
+    "bn",
+    "ta",
+    "te",
+    "ml",
+    "en"
+   ],
+   "aliases": [
+    "Andaman & Nicobar Islands"
+   ],
+   "districts": {}
+  },
+  {
+   "name": "Chandigarh",
+   "type": "ut",
+   "iso": [
+    "IN-CH"
+   ],
+   "capital": "Chandigarh",
+   "lat": 30.73,
+   "lng": 76.78,
+   "languages": [
+    "hi",
+    "pa",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Dadra and Nagar Haveli and Daman and Diu",
+   "type": "ut",
+   "iso": [
+    "IN-DH",
+    "IN-DN",
+    "IN-DD"
+   ],
+   "capital": "Daman",
+   "lat": 20.4,
+   "lng": 72.83,
+   "languages": [
+    "gu",
+    "hi",
+    "mr",
+    "kok",
+    "en"
+   ],
+   "aliases": [
+    "Dadra and Nagar Haveli",
+    "Daman and Diu"
+   ],
+   "districts": {}
+  },
+  {
+   "name": "Delhi",
+   "type": "ut",
+   "iso": [
+    "IN-DL"
+   ],
+   "capital": "New Delhi",
+   "lat": 28.61,
+   "lng": 77.21,
+   "languages": [
+    "hi",
+    "pa",
+    "ur",
+    "en"
+   ],
+   "aliases": [
+    "National Capital Territory of Delhi",
+    "NCT of Delhi",
+    "New Delhi"
+   ],
+   "districts": {}
+  },
+  {
+   "name": "Jammu and Kashmir",
+   "type": "ut",
+   "iso": [
+    "IN-JK"
+   ],
+   "capital": "Srinagar",
+   "lat": 34.08,
+   "lng": 74.8,
+   "languages": [
+    "ur",
+    "ks",
+    "doi",
+    "hi",
+    "pa",
+    "en"
+   ],
+   "aliases": [
+    "Jammu & Kashmir"
+   ],
+   "districts": {
+    "Jammu": [
+     "doi",
+     "hi",
+     "ur",
+     "pa",
+     "en"
+    ],
+    "Kathua": [
+     "doi",
+     "hi",
+     "ur",
+     "en"
+    ],
+    "Samba": [
+     "doi",
+     "hi",
+     "pa",
+     "en"
+    ],
+    "Udhampur": [
+     "doi",
+     "hi",
+     "ur",
+     "en"
+    ],
+    "Srinagar": [
+     "ks",
+     "ur",
+     "en"
+    ],
+    "Anantnag": [
+     "ks",
+     "ur",
+     "en"
+    ],
+    "Baramulla": [
+     "ks",
+     "ur",
+     "en"
+    ],
+    "Kupwara": [
+     "ks",
+     "ur",
+     "en"
+    ],
+    "Pulwama": [
+     "ks",
+     "ur",
+     "en"
+    ]
+   }
+  },
+  {
+   "name": "Ladakh",
+   "type": "ut",
+   "iso": [
+    "IN-LA"
+   ],
+   "capital": "Leh",
+   "lat": 34.15,
+   "lng": 77.58,
+   "languages": [
+    "hi",
+    "ur",
+    "en"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Lakshadweep",
+   "type": "ut",
+   "iso": [
+    "IN-LD"
+   ],
+   "capital": "Kavaratti",
+   "lat": 10.57,
+   "lng": 72.64,
+   "languages": [
+    "ml",
+    "en",
+    "hi"
+   ],
+   "aliases": [],
+   "districts": {}
+  },
+  {
+   "name": "Puducherry",
+   "type": "ut",
+   "iso": [
+    "IN-PY"
+   ],
+   "capital": "Puducherry",
+   "lat": 11.94,
+   "lng": 79.81,
+   "languages": [
+    "ta",
+    "ml",
+    "te",
+    "en"
+   ],
+   "aliases": [
+    "Pondicherry"
+   ],
+   "districts": {
+    "Mahe": [
+     "ml",
+     "en"
+    ],
+    "Yanam": [
+     "te",
+     "en"
+    ],
+    "Karaikal": [
+     "ta",
+     "en"
+    ],
+    "Puducherry": [
+     "ta",
+     "en",
+     "te",
+     "ml"
+    ]
+   }
+  }
+ ],
+ "gazetteer": [
+  {
+   "name": "Amaravati",
+   "state": "Andhra Pradesh",
+   "district": null,
+   "lat": 16.51,
+   "lng": 80.52,
+   "kind": "capital"
+  },
+  {
+   "name": "Itanagar",
+   "state": "Arunachal Pradesh",
+   "district": null,
+   "lat": 27.08,
+   "lng": 93.61,
+   "kind": "capital"
+  },
+  {
+   "name": "Dispur",
+   "state": "Assam",
+   "district": null,
+   "lat": 26.14,
+   "lng": 91.79,
+   "kind": "capital"
+  },
+  {
+   "name": "Patna",
+   "state": "Bihar",
+   "district": null,
+   "lat": 25.59,
+   "lng": 85.14,
+   "kind": "capital"
+  },
+  {
+   "name": "Raipur",
+   "state": "Chhattisgarh",
+   "district": null,
+   "lat": 21.25,
+   "lng": 81.63,
+   "kind": "capital"
+  },
+  {
+   "name": "Panaji",
+   "state": "Goa",
+   "district": null,
+   "lat": 15.49,
+   "lng": 73.83,
+   "kind": "capital"
+  },
+  {
+   "name": "Gandhinagar",
+   "state": "Gujarat",
+   "district": null,
+   "lat": 23.22,
+   "lng": 72.65,
+   "kind": "capital"
+  },
+  {
+   "name": "Chandigarh",
+   "state": "Haryana",
+   "district": null,
+   "lat": 30.73,
+   "lng": 76.78,
+   "kind": "capital"
+  },
+  {
+   "name": "Shimla",
+   "state": "Himachal Pradesh",
+   "district": null,
+   "lat": 31.1,
+   "lng": 77.17,
+   "kind": "capital"
+  },
+  {
+   "name": "Ranchi",
+   "state": "Jharkhand",
+   "district": null,
+   "lat": 23.34,
+   "lng": 85.31,
+   "kind": "capital"
+  },
+  {
+   "name": "Bengaluru",
+   "state": "Karnataka",
+   "district": null,
+   "lat": 12.97,
+   "lng": 77.59,
+   "kind": "capital"
+  },
+  {
+   "name": "Thiruvananthapuram",
+   "state": "Kerala",
+   "district": null,
+   "lat": 8.52,
+   "lng": 76.94,
+   "kind": "capital"
+  },
+  {
+   "name": "Bhopal",
+   "state": "Madhya Pradesh",
+   "district": null,
+   "lat": 23.26,
+   "lng": 77.41,
+   "kind": "capital"
+  },
+  {
+   "name": "Mumbai",
+   "state": "Maharashtra",
+   "district": null,
+   "lat": 19.08,
+   "lng": 72.88,
+   "kind": "capital"
+  },
+  {
+   "name": "Imphal",
+   "state": "Manipur",
+   "district": null,
+   "lat": 24.82,
+   "lng": 93.94,
+   "kind": "capital"
+  },
+  {
+   "name": "Shillong",
+   "state": "Meghalaya",
+   "district": null,
+   "lat": 25.58,
+   "lng": 91.89,
+   "kind": "capital"
+  },
+  {
+   "name": "Aizawl",
+   "state": "Mizoram",
+   "district": null,
+   "lat": 23.73,
+   "lng": 92.72,
+   "kind": "capital"
+  },
+  {
+   "name": "Kohima",
+   "state": "Nagaland",
+   "district": null,
+   "lat": 25.67,
+   "lng": 94.11,
+   "kind": "capital"
+  },
+  {
+   "name": "Bhubaneswar",
+   "state": "Odisha",
+   "district": null,
+   "lat": 20.3,
+   "lng": 85.82,
+   "kind": "capital"
+  },
+  {
+   "name": "Chandigarh",
+   "state": "Punjab",
+   "district": null,
+   "lat": 30.73,
+   "lng": 76.78,
+   "kind": "capital"
+  },
+  {
+   "name": "Jaipur",
+   "state": "Rajasthan",
+   "district": null,
+   "lat": 26.91,
+   "lng": 75.79,
+   "kind": "capital"
+  },
+  {
+   "name": "Gangtok",
+   "state": "Sikkim",
+   "district": null,
+   "lat": 27.33,
+   "lng": 88.61,
+   "kind": "capital"
+  },
+  {
+   "name": "Chennai",
+   "state": "Tamil Nadu",
+   "district": null,
+   "lat": 13.08,
+   "lng": 80.27,
+   "kind": "capital"
+  },
+  {
+   "name": "Hyderabad",
+   "state": "Telangana",
+   "district": null,
+   "lat": 17.39,
+   "lng": 78.49,
+   "kind": "capital"
+  },
+  {
+   "name": "Agartala",
+   "state": "Tripura",
+   "district": null,
+   "lat": 23.83,
+   "lng": 91.28,
+   "kind": "capital"
+  },
+  {
+   "name": "Lucknow",
+   "state": "Uttar Pradesh",
+   "district": null,
+   "lat": 26.85,
+   "lng": 80.95,
+   "kind": "capital"
+  },
+  {
+   "name": "Dehradun",
+   "state": "Uttarakhand",
+   "district": null,
+   "lat": 30.32,
+   "lng": 78.03,
+   "kind": "capital"
+  },
+  {
+   "name": "Kolkata",
+   "state": "West Bengal",
+   "district": null,
+   "lat": 22.57,
+   "lng": 88.36,
+   "kind": "capital"
+  },
+  {
+   "name": "Sri Vijaya Puram",
+   "state": "Andaman and Nicobar Islands",
+   "district": null,
+   "lat": 11.62,
+   "lng": 92.73,
+   "kind": "capital"
+  },
+  {
+   "name": "Chandigarh",
+   "state": "Chandigarh",
+   "district": null,
+   "lat": 30.73,
+   "lng": 76.78,
+   "kind": "capital"
+  },
+  {
+   "name": "Daman",
+   "state": "Dadra and Nagar Haveli and Daman and Diu",
+   "district": null,
+   "lat": 20.4,
+   "lng": 72.83,
+   "kind": "capital"
+  },
+  {
+   "name": "New Delhi",
+   "state": "Delhi",
+   "district": null,
+   "lat": 28.61,
+   "lng": 77.21,
+   "kind": "capital"
+  },
+  {
+   "name": "Srinagar",
+   "state": "Jammu and Kashmir",
+   "district": null,
+   "lat": 34.08,
+   "lng": 74.8,
+   "kind": "capital"
+  },
+  {
+   "name": "Leh",
+   "state": "Ladakh",
+   "district": null,
+   "lat": 34.15,
+   "lng": 77.58,
+   "kind": "capital"
+  },
+  {
+   "name": "Kavaratti",
+   "state": "Lakshadweep",
+   "district": null,
+   "lat": 10.57,
+   "lng": 72.64,
+   "kind": "capital"
+  },
+  {
+   "name": "Puducherry",
+   "state": "Puducherry",
+   "district": null,
+   "lat": 11.94,
+   "lng": 79.81,
+   "kind": "capital"
+  },
+  {
+   "name": "Mysuru",
+   "state": "Karnataka",
+   "district": "Mysuru",
+   "lat": 12.2958,
+   "lng": 76.6394,
+   "kind": "town"
+  },
+  {
+   "name": "Mandya",
+   "state": "Karnataka",
+   "district": "Mandya",
+   "lat": 12.5223,
+   "lng": 76.897,
+   "kind": "town"
+  },
+  {
+   "name": "Hubballi",
+   "state": "Karnataka",
+   "district": "Dharwad",
+   "lat": 15.3647,
+   "lng": 75.124,
+   "kind": "town"
+  },
+  {
+   "name": "Belagavi",
+   "state": "Karnataka",
+   "district": "Belagavi",
+   "lat": 15.8497,
+   "lng": 74.4977,
+   "kind": "town"
+  },
+  {
+   "name": "Mangaluru",
+   "state": "Karnataka",
+   "district": "Dakshina Kannada",
+   "lat": 12.9141,
+   "lng": 74.856,
+   "kind": "town"
+  },
+  {
+   "name": "Kalaburagi",
+   "state": "Karnataka",
+   "district": "Kalaburagi",
+   "lat": 17.3297,
+   "lng": 76.8343,
+   "kind": "town"
+  },
+  {
+   "name": "Chamarajanagar",
+   "state": "Karnataka",
+   "district": "Chamarajanagara",
+   "lat": 11.9261,
+   "lng": 76.9437,
+   "kind": "town"
+  },
+  {
+   "name": "Hunsur",
+   "state": "Karnataka",
+   "district": "Mysuru",
+   "lat": 12.309,
+   "lng": 76.29,
+   "kind": "town"
+  },
+  {
+   "name": "Nanjangud",
+   "state": "Karnataka",
+   "district": "Mysuru",
+   "lat": 12.12,
+   "lng": 76.68,
+   "kind": "town"
+  },
+  {
+   "name": "Pune",
+   "state": "Maharashtra",
+   "district": "Pune",
+   "lat": 18.5204,
+   "lng": 73.8567,
+   "kind": "town"
+  },
+  {
+   "name": "Nagpur",
+   "state": "Maharashtra",
+   "district": "Nagpur",
+   "lat": 21.1458,
+   "lng": 79.0882,
+   "kind": "town"
+  },
+  {
+   "name": "Varanasi",
+   "state": "Uttar Pradesh",
+   "district": "Varanasi",
+   "lat": 25.3176,
+   "lng": 82.9739,
+   "kind": "town"
+  },
+  {
+   "name": "Kanpur",
+   "state": "Uttar Pradesh",
+   "district": "Kanpur Nagar",
+   "lat": 26.4499,
+   "lng": 80.3319,
+   "kind": "town"
+  },
+  {
+   "name": "Indore",
+   "state": "Madhya Pradesh",
+   "district": "Indore",
+   "lat": 22.7196,
+   "lng": 75.8577,
+   "kind": "town"
+  },
+  {
+   "name": "Ahmedabad",
+   "state": "Gujarat",
+   "district": "Ahmedabad",
+   "lat": 23.0225,
+   "lng": 72.5714,
+   "kind": "town"
+  },
+  {
+   "name": "Surat",
+   "state": "Gujarat",
+   "district": "Surat",
+   "lat": 21.1702,
+   "lng": 72.8311,
+   "kind": "town"
+  },
+  {
+   "name": "Coimbatore",
+   "state": "Tamil Nadu",
+   "district": "Coimbatore",
+   "lat": 11.0168,
+   "lng": 76.9558,
+   "kind": "town"
+  },
+  {
+   "name": "Madurai",
+   "state": "Tamil Nadu",
+   "district": "Madurai",
+   "lat": 9.9252,
+   "lng": 78.1198,
+   "kind": "town"
+  },
+  {
+   "name": "Kochi",
+   "state": "Kerala",
+   "district": "Ernakulam",
+   "lat": 9.9312,
+   "lng": 76.2673,
+   "kind": "town"
+  },
+  {
+   "name": "Kozhikode",
+   "state": "Kerala",
+   "district": "Kozhikode",
+   "lat": 11.2588,
+   "lng": 75.7804,
+   "kind": "town"
+  },
+  {
+   "name": "Visakhapatnam",
+   "state": "Andhra Pradesh",
+   "district": "Visakhapatnam",
+   "lat": 17.6868,
+   "lng": 83.2185,
+   "kind": "town"
+  },
+  {
+   "name": "Vijayawada",
+   "state": "Andhra Pradesh",
+   "district": "NTR",
+   "lat": 16.5062,
+   "lng": 80.648,
+   "kind": "town"
+  },
+  {
+   "name": "Warangal",
+   "state": "Telangana",
+   "district": "Hanumakonda",
+   "lat": 17.9689,
+   "lng": 79.5941,
+   "kind": "town"
+  },
+  {
+   "name": "Darjeeling",
+   "state": "West Bengal",
+   "district": "Darjeeling",
+   "lat": 27.036,
+   "lng": 88.2627,
+   "kind": "town"
+  },
+  {
+   "name": "Siliguri",
+   "state": "West Bengal",
+   "district": "Darjeeling",
+   "lat": 26.7271,
+   "lng": 88.3953,
+   "kind": "town"
+  },
+  {
+   "name": "Gaya",
+   "state": "Bihar",
+   "district": "Gaya",
+   "lat": 24.7914,
+   "lng": 85.0002,
+   "kind": "town"
+  },
+  {
+   "name": "Darbhanga",
+   "state": "Bihar",
+   "district": "Darbhanga",
+   "lat": 26.1542,
+   "lng": 85.8918,
+   "kind": "town"
+  },
+  {
+   "name": "Cuttack",
+   "state": "Odisha",
+   "district": "Cuttack",
+   "lat": 20.4625,
+   "lng": 85.883,
+   "kind": "town"
+  },
+  {
+   "name": "Amritsar",
+   "state": "Punjab",
+   "district": "Amritsar",
+   "lat": 31.634,
+   "lng": 74.8723,
+   "kind": "town"
+  },
+  {
+   "name": "Ludhiana",
+   "state": "Punjab",
+   "district": "Ludhiana",
+   "lat": 30.901,
+   "lng": 75.8573,
+   "kind": "town"
+  },
+  {
+   "name": "Jodhpur",
+   "state": "Rajasthan",
+   "district": "Jodhpur",
+   "lat": 26.2389,
+   "lng": 73.0243,
+   "kind": "town"
+  },
+  {
+   "name": "Udaipur",
+   "state": "Rajasthan",
+   "district": "Udaipur",
+   "lat": 24.5854,
+   "lng": 73.7125,
+   "kind": "town"
+  },
+  {
+   "name": "Guwahati",
+   "state": "Assam",
+   "district": "Kamrup Metropolitan",
+   "lat": 26.1445,
+   "lng": 91.7362,
+   "kind": "town"
+  },
+  {
+   "name": "Jammu",
+   "state": "Jammu and Kashmir",
+   "district": "Jammu",
+   "lat": 32.7266,
+   "lng": 74.857,
+   "kind": "town"
+  },
+  {
+   "name": "Dhanbad",
+   "state": "Jharkhand",
+   "district": "Dhanbad",
+   "lat": 23.7957,
+   "lng": 86.4304,
+   "kind": "town"
+  },
+  {
+   "name": "Margao",
+   "state": "Goa",
+   "district": "South Goa",
+   "lat": 15.2832,
+   "lng": 73.9862,
+   "kind": "town"
+  },
+  {
+   "name": "Haridwar",
+   "state": "Uttarakhand",
+   "district": "Haridwar",
+   "lat": 29.9457,
+   "lng": 78.1642,
+   "kind": "town"
+  },
+  {
+   "name": "Bilaspur",
+   "state": "Chhattisgarh",
+   "district": "Bilaspur",
+   "lat": 22.0797,
+   "lng": 82.1409,
+   "kind": "town"
+  },
+  {
+   "name": "Silchar",
+   "state": "Assam",
+   "district": "Cachar",
+   "lat": 24.8333,
+   "lng": 92.7789,
+   "kind": "town"
+  }
+ ]
+}

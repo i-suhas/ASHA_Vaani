@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* light — teal / white / neutral. Red and amber are reserved for clinical alerts. */
+    --ink: 15 42 46;
+    --ink-soft: 58 86 90;
+    --ink-mute: 96 120 124;
+    --paper: 255 255 255;
+    --rule: 214 228 227;
+    --wash: 241 247 246;
+    --accent: 20 168 154;
+    --accent-deep: 13 128 118;
+    --accent-pale: 222 244 240;
+    --brand: 9 94 89;
+    --ok: 11 122 62;
+    --ok-pale: 221 243 230;
+    --amber: 180 90 0;
+    --amber-pale: 255 231 191;
+    --danger: 193 18 31;
+    --danger-pale: 253 224 226;
+    --shadow: 9 50 48;
+    color-scheme: light;
+  }
+  [data-theme='dark'] {
+    --ink: 226 240 238;
+    --ink-soft: 172 196 193;
+    --ink-mute: 138 162 159;
+    --paper: 16 30 32;
+    --rule: 42 66 66;
+    --wash: 10 21 22;
+    --accent: 22 150 138;
+    --accent-deep: 22 140 130;
+    --accent-pale: 18 58 55;
+    --brand: 110 220 206;
+    --ok: 70 190 120;
+    --ok-pale: 18 52 34;
+    --amber: 214 128 40;
+    --amber-pale: 66 44 14;
+    --danger: 230 72 72;
+    --danger-pale: 70 20 24;
+    --shadow: 0 0 0;
+    color-scheme: dark;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-wash font-sans text-body text-ink antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 3px solid rgb(var(--accent));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .tap {
+    @apply min-h-[56px] select-none transition-transform active:scale-[0.98];
+  }
+  .chip-btn {
+    @apply tap flex items-center gap-3 rounded-2xl border border-rule bg-paper px-4 py-3 text-left text-[1.0625rem] font-bold leading-snug text-ink shadow-lift;
+  }
+  .field-label {
+    @apply text-cap font-bold text-ink-mute;
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: rgb(var(--rule));
+    border-radius: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-rule bg-paper shadow-card;
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 font-bold transition-colors disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-paper hover:bg-brand/90;
+  }
+  .btn-accent {
+    @apply btn bg-teal text-white hover:bg-teal-deep;
+  }
+  .btn-ghost {
+    @apply btn border border-rule bg-paper text-ink hover:bg-wash;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-danger/90;
+  }
+  .input {
+    @apply min-h-[44px] w-full rounded-xl border border-rule bg-paper px-3 text-ink placeholder:text-ink-mute focus:border-teal focus:outline-none;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.8125rem] font-bold;
+  }
+  .page {
+    @apply mx-auto w-full max-w-6xl px-4 pb-28 pt-4 md:px-6 lg:pb-10;
+  }
+  .h1 {
+    @apply text-title font-bold tracking-tight;
+  }
+  .h2 {
+    @apply text-lead font-bold;
+  }
+}
+
+/* Grid and flex children may shrink below their content width (prevents page-level horizontal overflow on 320 px phones). */
+.grid > * {
+  min-width: 0;
+}
+
+/* Keep focused/scrolled-to controls clear of the fixed mobile bottom nav and sticky header. */
+html { scroll-padding-top: 64px; scroll-padding-bottom: 80px; }
+@media (min-width: 1024px) { html { scroll-padding-bottom: 0; } }
+
+/* v3.3 mobile: 16px inputs stop iOS from zooming on focus; calmer motion on low-end phones and for users who ask for it. */
+input, select, textarea { font-size: max(16px, 1em); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+.leaflet-container { touch-action: none; }
+/* phones: pinch to zoom; the +/- buttons would sit under the floating search bar */
+@media (max-width: 639px) { .leaflet-control-zoom { display: none; } }
+@media (min-width: 640px) { .leaflet-top.leaflet-left { top: 60px; } }

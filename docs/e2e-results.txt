@@ -1,0 +1,47 @@
+PASS 1. invalid phone number is rejected before sending
+PASS 2. wrong OTP shows an error
+PASS 3. ASHA signs in with OTP and sees Today with synthetic due items
+PASS 4. ANM signs in in a separate session
+PASS 4a. Karnataka location-based language recommendation is shown with its reason
+   place: Mysuru, Karnataka (approximate) · from GPS
+PASS 4b. GPS → state, district and place, with offline fallback when the place service is unreachable
+PASS 4c. select Kannada → Kannada screens, kn-IN dictation locale, typed text preserved
+   route: 10.85 km · about 26 min · 3 stop(s) | Straight-line estimate: the road router was unreachable
+   tile proxy /api/tiles/5/22/14.png → 502 (upstream tile server unreachable from this machine)
+PASS 4d. map: India place search, facilities (verified vs not), save house, route with skipped houses
+PASS 5. ASHA records a red-flag visit by typed notes → server applies rule with source
+PASS 6. ANM receives the flagged visit live (no reload)
+   delivered to ANM screen in 109 ms
+PASS 7. ASHA sends a referral; ANM is notified in real time
+PASS 8. ANM acknowledges → asks a question → assigns follow-up; ASHA sees each change
+PASS 9. offline visit is queued, then sent exactly once when back online
+PASS 10. ASHA cannot open administrator or ANM screens
+PASS 11. speech without server credentials reports the reason, never a fake transcript
+PASS 12. guideline question returns cited answer
+PASS 13. Vaani finds a person and proposes (not performs) a visit
+PASS 13b. Vaani lists government schemes for a pregnant woman, with sources
+PASS 14. sign out clears the session; restore after reload works before that
+PASS 15. admin approves a pending sign-up and assigns a role
+   CSV 8 rows, no names or phone numbers
+PASS 15b. admin verifies a facility, uploads a synthetic guideline PDF, ASHA gets a page citation
+PASS 17. home shows four programme cards whose numbers equal the database counts
+PASS 18. code-mixed multi-intent voice task → asks which Lakshmi → confirm → receipts; replay-safe
+PASS 19. shortcut "What is due tomorrow" answers from the database without writing
+PASS 20. ANC programme page: four actions, server search, Record visit pins the programme
+PASS 21. records: "waiting for review" filter runs on the server and matches the API total
+PASS 22. ANM sees the alert from the voice visit, acknowledges, then resolves with a note
+PASS 23. family survey: consent required, saved to the household, visible in its history
+PASS 24. home is in spec order; one Speak-a-task button; sidebar has no duplicate tabs
+PASS 25. sign-in page: two columns, role selector, demo accounts labelled, no universal PIN hint
+PASS 26. guided voice registration (typed turns): one question at a time, correction, nothing saved before "yes", replay-safe
+PASS 27. one-shot registration asks only what is missing; switching programme drops the draft
+PASS 28. Ask Vaani: pause keeps context, resume, save twice = one saved conversation, reopen from history
+PASS 29. GPS denied: clear message, no invented place; header chip reads GPS in one tap
+PASS 30. reported bug: "Lakshmi follow-up Monday" → "Save all" asks which Lakshmi (no save) → choose → "Save all" saves once, session ends
+PASS 31. registration: "Save all" confirms, success is announced once, later words do not re-prompt or save again
+PASS 32. map like a maps app: floating search + my-location button → blue dot + place card → use as my location
+PASS 33. installable app: valid manifest (standalone, maskable icon, iOS icon) and the service worker controls the page
+PASS 16. no page-level horizontal overflow at 8 widths — ASHA screens
+PASS 16. no page-level horizontal overflow at 8 widths — ANM screens
+PASS 16. no page-level horizontal overflow at 8 widths — admin screens
+41/41 passed

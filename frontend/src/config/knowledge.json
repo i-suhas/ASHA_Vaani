@@ -1,0 +1,832 @@
+{
+ "pack_version": "2026.12-demo-1",
+ "notice": "Demo knowledge pack: short paraphrased summaries written for this prototype from the listed public guidance. They are NOT verbatim extracts. Verify every card against the source document before field use, or ingest the official PDFs (backend/knowledge/pdfs) to get page-level citations.",
+ "cards": [
+  {
+   "id": "anc_danger_signs",
+   "programs": [
+    "ANC"
+   ],
+   "title": {
+    "en": "Danger signs in pregnancy",
+    "hi": "गर्भावस्था में खतरे के लक्षण",
+    "kn": "ಗರ್ಭಾವಸ್ಥೆಯ ಅಪಾಯದ ಚಿಹ್ನೆಗಳು",
+    "mr": "गर्भावस्थेतील धोक्याची लक्षणे",
+    "te": "గర్భధారణలో ప్రమాద సంకేతాలు"
+   },
+   "keywords": [
+    "danger sign",
+    "pregnancy",
+    "bleeding",
+    "headache",
+    "blurred vision",
+    "fits",
+    "convulsion",
+    "swelling face",
+    "fetal movement",
+    "abdominal pain",
+    "fever",
+    "khoon",
+    "daura",
+    "sujan",
+    "khatre",
+    "lakshan",
+    "ಅಪಾಯ",
+    "ಗರ್ಭಿಣಿ",
+    "धोका",
+    "ప్రమాద",
+    "गर्भवती",
+    "खतरा"
+   ],
+   "lexicon": [
+    "bleeding",
+    "severe_headache",
+    "blurred_vision",
+    "fits",
+    "swelling_face_hands",
+    "reduced_fetal_movement",
+    "upper_abdominal_pain"
+   ],
+   "source": {
+    "title": "Guidelines for Antenatal Care and Skilled Attendance at Birth by ANMs/LHVs/SNs",
+    "publisher": "MoHFW, Government of India",
+    "section": "Danger signs during pregnancy"
+   },
+   "body": "Any of these during pregnancy needs urgent referral to a facility: vaginal bleeding; severe headache; blurred vision; fits or convulsions; swelling of the face or hands; high fever; severe abdominal pain; the baby moving less than usual; leaking of fluid; breathlessness. The ASHA should not wait for the next scheduled visit — inform the ANM and arrange transport (108) for emergencies.",
+   "simple": {
+    "en": "Bleeding, severe headache, blurred vision, fits, swelling of face or hands, high fever, severe stomach pain or the baby moving less are danger signs. Take her to a hospital at once and inform the ANM.",
+    "hi": "खून आना, तेज़ सिर दर्द, धुंधला दिखना, दौरे, चेहरे या हाथों में सूजन, तेज़ बुखार, पेट में तेज़ दर्द या बच्चे की हलचल कम होना खतरे के लक्षण हैं। उन्हें तुरंत अस्पताल ले जाएँ और ANM को बताएँ।",
+    "kn": "ರಕ್ತಸ್ರಾವ, ತೀವ್ರ ತಲೆನೋವು, ಮಸುಕಾದ ದೃಷ್ಟಿ, ಸೆಳೆತ, ಮುಖ ಅಥವಾ ಕೈ ಊತ, ಹೆಚ್ಚು ಜ್ವರ, ತೀವ್ರ ಹೊಟ್ಟೆನೋವು ಅಥವಾ ಮಗುವಿನ ಚಲನೆ ಕಡಿಮೆ ಆಗುವುದು ಅಪಾಯದ ಚಿಹ್ನೆಗಳು. ಕೂಡಲೇ ಆಸ್ಪತ್ರೆಗೆ ಕರೆದೊಯ್ಯಿರಿ ಮತ್ತು ANM ಗೆ ತಿಳಿಸಿ.",
+    "mr": "रक्तस्त्राव, तीव्र डोकेदुखी, धूसर दिसणे, झटके, चेहऱ्यावर किंवा हातांवर सूज, जास्त ताप, पोटात तीव्र दुखणे किंवा बाळाची हालचाल कमी होणे ही धोक्याची लक्षणे आहेत. लगेच रुग्णालयात न्या आणि ANM ला कळवा.",
+    "te": "రక్తస్రావం, తీవ్రమైన తలనొప్పి, కళ్ళు మసకబారడం, మూర్ఛ, ముఖం లేదా చేతుల వాపు, ఎక్కువ జ్వరం, తీవ్రమైన కడుపు నొప్పి లేదా బిడ్డ కదలిక తగ్గడం ప్రమాద సంకేతాలు. వెంటనే ఆసుపత్రికి తీసుకెళ్లి ANM కి చెప్పండి."
+   },
+   "teachback": {
+    "q": {
+     "en": "If a pregnant woman has a severe headache and blurred vision, should she wait for the next check-up?",
+     "hi": "अगर गर्भवती महिला को तेज़ सिर दर्द और धुंधला दिखे, तो क्या उसे अगली जाँच तक रुकना चाहिए?",
+     "kn": "ಗರ್ಭಿಣಿಗೆ ತೀವ್ರ ತಲೆನೋವು ಮತ್ತು ಮಸುಕಾದ ದೃಷ್ಟಿ ಇದ್ದರೆ, ಮುಂದಿನ ತಪಾಸಣೆಗೆ ಕಾಯಬೇಕೇ?",
+     "mr": "गर्भवती स्त्रीला तीव्र डोकेदुखी आणि धूसर दिसत असेल, तर तिने पुढच्या तपासणीपर्यंत थांबावे का?",
+     "te": "గర్భిణికి తీవ్రమైన తలనొప్పి, కళ్ళు మసకబారితే, తదుపరి పరీక్ష వరకు ఆగాలా?"
+    },
+    "answer": "no"
+   }
+  },
+  {
+   "id": "anc_hypertension",
+   "programs": [
+    "ANC"
+   ],
+   "title": {
+    "en": "High BP in pregnancy",
+    "hi": "गर्भावस्था में हाई बीपी",
+    "kn": "ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಹೆಚ್ಚಿನ ಬಿಪಿ",
+    "mr": "गर्भावस्थेत उच्च रक्तदाब",
+    "te": "గర్భధారణలో అధిక బీపీ"
+   },
+   "keywords": [
+    "bp",
+    "blood pressure",
+    "high bp",
+    "hypertension",
+    "140/90",
+    "160/110",
+    "pre-eclampsia",
+    "pregnancy",
+    "बीपी",
+    "ಬಿಪಿ",
+    "బీపీ",
+    "रक्तदाब",
+    "pressure"
+   ],
+   "lexicon": [
+    "severe_headache",
+    "blurred_vision"
+   ],
+   "source": {
+    "title": "Guidelines for Antenatal Care and Skilled Attendance at Birth by ANMs/LHVs/SNs",
+    "publisher": "MoHFW, Government of India",
+    "section": "Hypertensive disorders of pregnancy"
+   },
+   "body": "A BP of 140/90 or above in pregnancy is high and the woman should be referred to a medical officer for assessment the same day. BP of 160/110 or above, or raised BP with severe headache, blurred vision, upper abdominal pain, fits or breathlessness, suggests severe pre-eclampsia and is an emergency. Recheck BP at every visit after resting for a few minutes.",
+   "simple": {
+    "en": "In pregnancy, BP of 140 over 90 or more is high — she must see the ANM or doctor today. BP of 160 over 110, or high BP with headache or blurred vision, is an emergency: call 108.",
+    "hi": "गर्भावस्था में 140 बाय 90 या उससे ज़्यादा बीपी हाई है — उसे आज ही ANM या डॉक्टर को दिखाएँ। 160 बाय 110, या सिर दर्द या धुंधलेपन के साथ हाई बीपी आपातकाल है: 108 पर कॉल करें।",
+    "kn": "ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ 140 ಬೈ 90 ಅಥವಾ ಹೆಚ್ಚು ಬಿಪಿ ಹೆಚ್ಚು — ಇಂದೇ ANM ಅಥವಾ ವೈದ್ಯರಿಗೆ ತೋರಿಸಿ. 160 ಬೈ 110, ಅಥವಾ ತಲೆನೋವು ಅಥವಾ ಮಸುಕಾದ ದೃಷ್ಟಿಯೊಂದಿಗೆ ಹೆಚ್ಚಿನ ಬಿಪಿ ತುರ್ತು: 108 ಗೆ ಕರೆ ಮಾಡಿ.",
+    "mr": "गर्भावस्थेत 140 बाय 90 किंवा जास्त बीपी जास्त आहे — आजच ANM किंवा डॉक्टरांना दाखवा. 160 बाय 110, किंवा डोकेदुखी किंवा धूसर दिसण्यासह जास्त बीपी ही आणीबाणी आहे: 108 ला कॉल करा.",
+    "te": "గర్భధారణలో 140 బై 90 లేదా ఎక్కువ బీపీ ఎక్కువ — ఈరోజే ANM లేదా డాక్టర్‌కు చూపించండి. 160 బై 110, లేదా తలనొప్పి, కళ్ళు మసకబారడంతో అధిక బీపీ అత్యవసరం: 108 కి కాల్ చేయండి."
+   },
+   "teachback": {
+    "q": {
+     "en": "Is a BP of 150 over 100 in pregnancy normal?",
+     "hi": "क्या गर्भावस्था में 150 बाय 100 बीपी सामान्य है?",
+     "kn": "ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ 150 ಬೈ 100 ಬಿಪಿ ಸಾಮಾನ್ಯವೇ?",
+     "mr": "गर्भावस्थेत 150 बाय 100 बीपी सामान्य आहे का?",
+     "te": "గర్భధారణలో 150 బై 100 బీపీ సాధారణమా?"
+    },
+    "answer": "no"
+   }
+  },
+  {
+   "id": "anc_visits_pmsma",
+   "programs": [
+    "ANC"
+   ],
+   "title": {
+    "en": "Antenatal check-ups and PMSMA",
+    "hi": "प्रसव पूर्व जाँच और PMSMA",
+    "kn": "ಪ್ರಸವ ಪೂರ್ವ ತಪಾಸಣೆ ಮತ್ತು PMSMA",
+    "mr": "प्रसूतीपूर्व तपासणी आणि PMSMA",
+    "te": "ప్రసవ పూర్వ పరీక్షలు మరియు PMSMA"
+   },
+   "keywords": [
+    "anc",
+    "check-up",
+    "checkup",
+    "antenatal",
+    "visits",
+    "pmsma",
+    "9th",
+    "ninth",
+    "jaanch",
+    "जाँच",
+    "ತಪಾಸಣೆ",
+    "तपासणी",
+    "పరీక్ష",
+    "how many"
+   ],
+   "lexicon": [],
+   "source": {
+    "title": "Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA) Operational Framework",
+    "publisher": "MoHFW, Government of India",
+    "section": "Antenatal care at PMSMA sessions"
+   },
+   "body": "Every pregnant woman should have at least four antenatal check-ups, with the first as early as possible after the pregnancy is known. Under PMSMA, government facilities provide a fixed-day antenatal check-up by a doctor on the 9th of every month for women in the second and third trimester. High-risk pregnancies identified there need follow-up, which the ASHA helps arrange.",
+   "simple": {
+    "en": "Every pregnant woman needs at least four check-ups, the first one early. On the 9th of every month, government hospitals hold a free doctor check-up under PMSMA for women in months 4 to 9.",
+    "hi": "हर गर्भवती महिला की कम से कम चार जाँच होनी चाहिए, पहली जल्दी। हर महीने की 9 तारीख को सरकारी अस्पताल में PMSMA के तहत 4 से 9 महीने की महिलाओं की मुफ़्त डॉक्टर जाँच होती है।",
+    "kn": "ಪ್ರತಿ ಗರ್ಭಿಣಿಗೆ ಕನಿಷ್ಠ ನಾಲ್ಕು ತಪಾಸಣೆಗಳು ಬೇಕು, ಮೊದಲನೆಯದು ಬೇಗ. ಪ್ರತಿ ತಿಂಗಳ 9 ರಂದು ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಗಳಲ್ಲಿ PMSMA ಅಡಿಯಲ್ಲಿ 4 ರಿಂದ 9 ತಿಂಗಳ ಮಹಿಳೆಯರಿಗೆ ಉಚಿತ ವೈದ್ಯರ ತಪಾಸಣೆ ಇದೆ.",
+    "mr": "प्रत्येक गर्भवती स्त्रीच्या किमान चार तपासण्या व्हायला हव्यात, पहिली लवकर. दर महिन्याच्या 9 तारखेला सरकारी रुग्णालयात PMSMA अंतर्गत 4 ते 9 महिन्यांच्या स्त्रियांची मोफत डॉक्टर तपासणी होते.",
+    "te": "ప్రతి గర్భిణికి కనీసం నాలుగు పరీక్షలు అవసరం, మొదటిది త్వరగా. ప్రతి నెల 9వ తేదీన ప్రభుత్వ ఆసుపత్రులలో PMSMA కింద 4 నుండి 9 నెలల మహిళలకు ఉచిత డాక్టర్ పరీక్ష ఉంటుంది."
+   },
+   "teachback": {
+    "q": {
+     "en": "Is there a free doctor check-up for pregnant women on the 9th of every month?",
+     "hi": "क्या हर महीने की 9 तारीख को गर्भवती महिलाओं की मुफ़्त डॉक्टर जाँच होती है?",
+     "kn": "ಪ್ರತಿ ತಿಂಗಳ 9 ರಂದು ಗರ್ಭಿಣಿಯರಿಗೆ ಉಚಿತ ವೈದ್ಯರ ತಪಾಸಣೆ ಇದೆಯೇ?",
+     "mr": "दर महिन्याच्या 9 तारखेला गर्भवती स्त्रियांची मोफत डॉक्टर तपासणी होते का?",
+     "te": "ప్రతి నెల 9వ తేదీన గర్భిణులకు ఉచిత డాక్టర్ పరీక్ష ఉందా?"
+    },
+    "answer": "yes"
+   }
+  },
+  {
+   "id": "ifa_anaemia",
+   "programs": [
+    "ANC",
+    "PNC_IMM"
+   ],
+   "title": {
+    "en": "Iron tablets (IFA) and anaemia",
+    "hi": "आयरन की गोली और खून की कमी",
+    "kn": "ಕಬ್ಬಿಣದ ಮಾತ್ರೆ ಮತ್ತು ರಕ್ತಹೀನತೆ",
+    "mr": "लोहाची गोळी आणि रक्तक्षय",
+    "te": "ఐరన్ మాత్రలు మరియు రక్తహీనత"
+   },
+   "keywords": [
+    "iron",
+    "ifa",
+    "tablet",
+    "goli",
+    "anaemia",
+    "anemia",
+    "khoon ki kami",
+    "hemoglobin",
+    "hb",
+    "180",
+    "black stool",
+    "गोली",
+    "आयरन",
+    "ಮಾತ್ರೆ",
+    "गोळी",
+    "మాత్ర",
+    "red tablet"
+   ],
+   "lexicon": [
+    "iron_folic_acid",
+    "anemia"
+   ],
+   "source": {
+    "title": "Anemia Mukt Bharat — Intensified National Iron Plus Initiative: Operational Guidelines",
+    "publisher": "MoHFW, Government of India",
+    "section": "IFA supplementation for pregnant and lactating women"
+   },
+   "body": "Pregnant women take one IFA tablet daily starting from the fourth month of pregnancy (second trimester) for at least 180 days, and continue one tablet daily for 180 days after delivery. The tablet is best taken after a meal and not with tea or coffee. Black stools and mild nausea can occur and are not a reason to stop. Women found anaemic are managed as per the facility's advice.",
+   "simple": {
+    "en": "From the 4th month, she should take one iron tablet every day for at least 180 days, and again for 180 days after delivery. Take it after food, not with tea. Black stool is normal.",
+    "hi": "चौथे महीने से रोज़ एक आयरन की गोली कम से कम 180 दिन लें, और डिलीवरी के बाद फिर 180 दिन। खाने के बाद लें, चाय के साथ नहीं। काला मल आना सामान्य है।",
+    "kn": "4ನೇ ತಿಂಗಳಿನಿಂದ ಪ್ರತಿದಿನ ಒಂದು ಕಬ್ಬಿಣದ ಮಾತ್ರೆಯನ್ನು ಕನಿಷ್ಠ 180 ದಿನ ತೆಗೆದುಕೊಳ್ಳಬೇಕು, ಹೆರಿಗೆಯ ನಂತರ ಮತ್ತೆ 180 ದಿನ. ಊಟದ ನಂತರ ತೆಗೆದುಕೊಳ್ಳಿ, ಚಹಾದೊಂದಿಗೆ ಅಲ್ಲ. ಕಪ್ಪು ಮಲ ಸಾಮಾನ್ಯ.",
+    "mr": "चौथ्या महिन्यापासून रोज एक लोहाची गोळी किमान 180 दिवस घ्यावी, आणि प्रसूतीनंतर पुन्हा 180 दिवस. जेवणानंतर घ्या, चहासोबत नाही. काळी शौच होणे सामान्य आहे.",
+    "te": "4వ నెల నుండి ప్రతిరోజూ ఒక ఐరన్ మాత్ర కనీసం 180 రోజులు వేసుకోవాలి, ప్రసవం తర్వాత మళ్ళీ 180 రోజులు. భోజనం తర్వాత వేసుకోండి, టీతో కాదు. నల్లని మలం సాధారణం."
+   },
+   "teachback": {
+    "q": {
+     "en": "Should she stop the iron tablet if her stool becomes black?",
+     "hi": "अगर मल काला हो जाए तो क्या आयरन की गोली बंद कर देनी चाहिए?",
+     "kn": "ಮಲ ಕಪ್ಪಾದರೆ ಕಬ್ಬಿಣದ ಮಾತ್ರೆ ನಿಲ್ಲಿಸಬೇಕೇ?",
+     "mr": "शौच काळी झाली तर लोहाची गोळी बंद करावी का?",
+     "te": "మలం నల్లగా మారితే ఐరన్ మాత్ర ఆపాలా?"
+    },
+    "answer": "no"
+   }
+  },
+  {
+   "id": "calcium",
+   "programs": [
+    "ANC"
+   ],
+   "title": {
+    "en": "Calcium tablets in pregnancy",
+    "hi": "गर्भावस्था में कैल्शियम की गोली",
+    "kn": "ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಕ್ಯಾಲ್ಸಿಯಂ ಮಾತ್ರೆ",
+    "mr": "गर्भावस्थेत कॅल्शियमची गोळी",
+    "te": "గర్భధారణలో కాల్షియం మాత్రలు"
+   },
+   "keywords": [
+    "calcium",
+    "tablet",
+    "two tablets",
+    "kaishiyam",
+    "कैल्शियम",
+    "ಕ್ಯಾಲ್ಸಿಯಂ",
+    "कॅल्शियम",
+    "కాల్షియం",
+    "bones"
+   ],
+   "lexicon": [
+    "calcium"
+   ],
+   "source": {
+    "title": "National Guidelines for Calcium Supplementation during Pregnancy and Lactation",
+    "publisher": "MoHFW, Government of India",
+    "section": "Dose and timing"
+   },
+   "body": "Pregnant women are given calcium supplements — two tablets a day — from the second trimester (after 14 weeks) and continued for six months after delivery. Calcium should not be taken at the same time as the IFA tablet; keep a gap, for example IFA at one meal and calcium at another.",
+   "simple": {
+    "en": "From the 4th month, she takes two calcium tablets a day, and continues for six months after delivery. Do not take calcium and iron tablets together — keep them at different meals.",
+    "hi": "चौथे महीने से रोज़ दो कैल्शियम की गोली लें, और डिलीवरी के बाद छह महीने तक जारी रखें। कैल्शियम और आयरन की गोली एक साथ न लें — अलग-अलग भोजन के समय लें।",
+    "kn": "4ನೇ ತಿಂಗಳಿನಿಂದ ದಿನಕ್ಕೆ ಎರಡು ಕ್ಯಾಲ್ಸಿಯಂ ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಿ, ಹೆರಿಗೆಯ ನಂತರ ಆರು ತಿಂಗಳು ಮುಂದುವರಿಸಿ. ಕ್ಯಾಲ್ಸಿಯಂ ಮತ್ತು ಕಬ್ಬಿಣದ ಮಾತ್ರೆಯನ್ನು ಒಟ್ಟಿಗೆ ತೆಗೆದುಕೊಳ್ಳಬೇಡಿ.",
+    "mr": "चौथ्या महिन्यापासून रोज दोन कॅल्शियमच्या गोळ्या घ्या, आणि प्रसूतीनंतर सहा महिने सुरू ठेवा. कॅल्शियम आणि लोहाची गोळी एकत्र घेऊ नका.",
+    "te": "4వ నెల నుండి రోజుకు రెండు కాల్షియం మాత్రలు వేసుకోండి, ప్రసవం తర్వాత ఆరు నెలలు కొనసాగించండి. కాల్షియం, ఐరన్ మాత్రలు కలిపి వేసుకోవద్దు."
+   },
+   "teachback": {
+    "q": {
+     "en": "Should the calcium and iron tablets be taken at the same time?",
+     "hi": "क्या कैल्शियम और आयरन की गोली एक साथ लेनी चाहिए?",
+     "kn": "ಕ್ಯಾಲ್ಸಿಯಂ ಮತ್ತು ಕಬ್ಬಿಣದ ಮಾತ್ರೆಯನ್ನು ಒಟ್ಟಿಗೆ ತೆಗೆದುಕೊಳ್ಳಬೇಕೇ?",
+     "mr": "कॅल्शियम आणि लोहाची गोळी एकत्र घ्यावी का?",
+     "te": "కాల్షియం, ఐరన్ మాత్రలు ఒకేసారి వేసుకోవాలా?"
+    },
+    "answer": "no"
+   }
+  },
+  {
+   "id": "td_vaccine",
+   "programs": [
+    "ANC"
+   ],
+   "title": {
+    "en": "Td injection in pregnancy",
+    "hi": "गर्भावस्था में टीडी का टीका",
+    "kn": "ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಟಿಡಿ ಲಸಿಕೆ",
+    "mr": "गर्भावस्थेत टीडी लस",
+    "te": "గర్భధారణలో టీడీ టీకా"
+   },
+   "keywords": [
+    "td",
+    "tt",
+    "tetanus",
+    "injection",
+    "teeka",
+    "td-1",
+    "td-2",
+    "booster",
+    "टीका",
+    "ಲಸಿಕೆ",
+    "लस",
+    "టీకా",
+    "pregnant",
+    "गर्भवती",
+    "ಗರ್ಭಿಣಿ",
+    "గర్భిణి"
+   ],
+   "lexicon": [
+    "td_vaccine"
+   ],
+   "source": {
+    "title": "Immunization Handbook for Health Workers / National Immunization Schedule",
+    "publisher": "MoHFW, Government of India",
+    "section": "Td for pregnant women"
+   },
+   "body": "A pregnant woman receives Td-1 early in pregnancy and Td-2 four weeks after Td-1. If she received two doses of Td in a pregnancy within the last three years, a single booster dose is given instead.",
+   "simple": {
+    "en": "She gets the first Td injection early in pregnancy and the second four weeks later. If she had two Td doses in a pregnancy within the last three years, one booster is enough.",
+    "hi": "पहला टीडी का टीका गर्भावस्था में जल्दी और दूसरा चार हफ्ते बाद लगता है। अगर पिछले तीन साल में किसी गर्भावस्था में दो टीके लगे थे, तो एक बूस्टर काफ़ी है।",
+    "kn": "ಮೊದಲ ಟಿಡಿ ಲಸಿಕೆ ಗರ್ಭಾವಸ್ಥೆಯ ಆರಂಭದಲ್ಲಿ, ಎರಡನೆಯದು ನಾಲ್ಕು ವಾರಗಳ ನಂತರ. ಕಳೆದ ಮೂರು ವರ್ಷಗಳಲ್ಲಿ ಎರಡು ಡೋಸ್ ಪಡೆದಿದ್ದರೆ, ಒಂದು ಬೂಸ್ಟರ್ ಸಾಕು.",
+    "mr": "पहिली टीडी लस गर्भावस्थेत लवकर आणि दुसरी चार आठवड्यांनी दिली जाते. मागील तीन वर्षांत दोन डोस घेतले असतील तर एक बूस्टर पुरेसा आहे.",
+    "te": "మొదటి టీడీ టీకా గర్భధారణ ప్రారంభంలో, రెండవది నాలుగు వారాల తర్వాత. గత మూడేళ్లలో రెండు డోసులు తీసుకుంటే, ఒక బూస్టర్ సరిపోతుంది."
+   },
+   "teachback": {
+    "q": {
+     "en": "Is the second Td injection given four weeks after the first?",
+     "hi": "क्या दूसरा टीडी का टीका पहले के चार हफ्ते बाद लगता है?",
+     "kn": "ಎರಡನೇ ಟಿಡಿ ಲಸಿಕೆ ಮೊದಲನೆಯ ನಾಲ್ಕು ವಾರಗಳ ನಂತರ ನೀಡಲಾಗುತ್ತದೆಯೇ?",
+     "mr": "दुसरी टीडी लस पहिल्यानंतर चार आठवड्यांनी दिली जाते का?",
+     "te": "రెండవ టీడీ టీకా మొదటిదాని తర్వాత నాలుగు వారాలకు ఇస్తారా?"
+    },
+    "answer": "yes"
+   }
+  },
+  {
+   "id": "breastfeeding",
+   "programs": [
+    "PNC_IMM"
+   ],
+   "title": {
+    "en": "Breastfeeding",
+    "hi": "स्तनपान",
+    "kn": "ಸ್ತನ್ಯಪಾನ",
+    "mr": "स्तनपान",
+    "te": "తల్లిపాలు"
+   },
+   "keywords": [
+    "breastfeeding",
+    "breast milk",
+    "doodh",
+    "colostrum",
+    "first hour",
+    "exclusive",
+    "six months",
+    "water",
+    "honey",
+    "स्तनपान",
+    "दूध",
+    "ಹಾಲು",
+    "ಸ್ತನ್ಯಪಾನ",
+    "दूध",
+    "పాలు",
+    "feeding",
+    "पानी",
+    "पाणी",
+    "ನೀರು",
+    "నీరు",
+    "बाळाला",
+    "शहद",
+    "मध",
+    "exclusive breastfeeding"
+   ],
+   "lexicon": [
+    "not_feeding"
+   ],
+   "source": {
+    "title": "MAA (Mothers' Absolute Affection) Programme Operational Guidelines",
+    "publisher": "MoHFW, Government of India",
+    "section": "Early and exclusive breastfeeding"
+   },
+   "body": "Breastfeeding should start within one hour of birth, and the first thick yellow milk (colostrum) must be given. Babies should be exclusively breastfed for the first six months — no water, honey, ghutti or other liquids. Feed on demand, day and night, usually 8 or more times in 24 hours.",
+   "simple": {
+    "en": "Start breastfeeding within one hour of birth and give the first yellow milk. For six months give only breast milk — no water, honey or ghutti. Feed whenever the baby wants, day and night.",
+    "hi": "जन्म के एक घंटे के अंदर स्तनपान शुरू करें और पहला पीला गाढ़ा दूध ज़रूर दें। छह महीने तक सिर्फ़ माँ का दूध दें — पानी, शहद या घुट्टी नहीं। जब भी बच्चा चाहे, दिन-रात दूध पिलाएँ।",
+    "kn": "ಹುಟ್ಟಿದ ಒಂದು ಗಂಟೆಯೊಳಗೆ ಹಾಲುಣಿಸಲು ಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ಮೊದಲ ಹಳದಿ ಹಾಲು ನೀಡಿ. ಆರು ತಿಂಗಳು ತಾಯಿಯ ಹಾಲು ಮಾತ್ರ — ನೀರು, ಜೇನು ಬೇಡ. ಮಗು ಬಯಸಿದಾಗಲೆಲ್ಲಾ ಹಾಲುಣಿಸಿ.",
+    "mr": "जन्मानंतर एका तासाच्या आत स्तनपान सुरू करा आणि पहिले पिवळे दूध द्या. सहा महिने फक्त आईचे दूध — पाणी, मध किंवा घुटी नको. बाळाला हवे तेव्हा दिवस-रात्र पाजा.",
+    "te": "పుట్టిన ఒక గంటలోపు తల్లిపాలు ప్రారంభించి, మొదటి పసుపు పాలు ఇవ్వండి. ఆరు నెలలు తల్లిపాలు మాత్రమే — నీరు, తేనె వద్దు. బిడ్డ కోరినప్పుడల్లా పాలు ఇవ్వండి."
+   },
+   "teachback": {
+    "q": {
+     "en": "Should a two-month-old baby be given water?",
+     "hi": "क्या दो महीने के बच्चे को पानी देना चाहिए?",
+     "kn": "ಎರಡು ತಿಂಗಳ ಮಗುವಿಗೆ ನೀರು ಕೊಡಬೇಕೇ?",
+     "mr": "दोन महिन्यांच्या बाळाला पाणी द्यावे का?",
+     "te": "రెండు నెలల బిడ్డకు నీరు ఇవ్వాలా?"
+    },
+    "answer": "no"
+   }
+  },
+  {
+   "id": "newborn_danger_signs",
+   "programs": [
+    "PNC_IMM"
+   ],
+   "title": {
+    "en": "Danger signs in a newborn",
+    "hi": "नवजात में खतरे के लक्षण",
+    "kn": "ನವಜಾತ ಶಿಶುವಿನ ಅಪಾಯದ ಚಿಹ್ನೆಗಳು",
+    "mr": "नवजात बाळातील धोक्याची लक्षणे",
+    "te": "నవజాత శిశువులో ప్రమాద సంకేతాలు"
+   },
+   "keywords": [
+    "newborn",
+    "baby",
+    "danger",
+    "not feeding",
+    "fits",
+    "fast breathing",
+    "chest indrawing",
+    "cold",
+    "fever",
+    "jaundice",
+    "yellow",
+    "lethargic",
+    "cord",
+    "pus",
+    "bachcha",
+    "नवजात",
+    "बच्चा",
+    "ಮಗು",
+    "बाळ",
+    "బిడ్డ",
+    "శిశువు"
+   ],
+   "lexicon": [
+    "not_feeding",
+    "fits",
+    "breathlessness",
+    "fever"
+   ],
+   "source": {
+    "title": "Home Based Newborn Care (HBNC) Operational Guidelines",
+    "publisher": "MoHFW, Government of India",
+    "section": "Danger signs in the newborn — refer immediately"
+   },
+   "body": "Refer the newborn immediately if any of these are present: not feeding well or unable to suck; convulsions; fast breathing (60 or more breaths a minute) or chest indrawing; the baby feels very hot or very cold; yellow palms or soles; the baby is lethargic or unconscious; redness or pus around the umbilical cord; bleeding from any site.",
+   "simple": {
+    "en": "Take the baby to a hospital at once if it is not feeding, has fits, breathes fast or with chest pulling in, feels very hot or cold, has yellow palms or soles, is very sleepy, or the cord is red or has pus.",
+    "hi": "अगर बच्चा दूध नहीं पी रहा, दौरे आ रहे, तेज़ साँस या पसली चल रही, बहुत गरम या ठंडा है, हथेली-तलवे पीले हैं, बहुत सुस्त है, या नाल लाल या मवाद वाली है — तुरंत अस्पताल ले जाएँ।",
+    "kn": "ಮಗು ಹಾಲು ಕುಡಿಯದಿದ್ದರೆ, ಸೆಳೆತ ಇದ್ದರೆ, ವೇಗವಾಗಿ ಉಸಿರಾಡಿದರೆ, ತುಂಬಾ ಬಿಸಿ ಅಥವಾ ತಣ್ಣಗಿದ್ದರೆ, ಅಂಗೈ-ಅಂಗಾಲು ಹಳದಿಯಾಗಿದ್ದರೆ, ತುಂಬಾ ನಿದ್ರಾವಸ್ಥೆಯಲ್ಲಿದ್ದರೆ ಕೂಡಲೇ ಆಸ್ಪತ್ರೆಗೆ ಕರೆದೊಯ್ಯಿರಿ.",
+    "mr": "बाळ दूध पीत नसेल, झटके येत असतील, जलद श्वास घेत असेल, खूप गरम किंवा थंड असेल, तळहात-तळपाय पिवळे असतील, खूप सुस्त असेल किंवा नाळ लाल असेल — लगेच रुग्णालयात न्या.",
+    "te": "బిడ్డ పాలు తాగకపోతే, మూర్ఛ వస్తే, వేగంగా శ్వాస తీసుకుంటే, చాలా వేడిగా లేదా చల్లగా ఉంటే, అరచేతులు-అరికాళ్లు పసుపుగా ఉంటే, చాలా నిద్రగా ఉంటే వెంటనే ఆసుపత్రికి తీసుకెళ్లండి."
+   },
+   "teachback": {
+    "q": {
+     "en": "If a newborn has yellow palms and soles, is it a danger sign?",
+     "hi": "अगर नवजात की हथेली और तलवे पीले हैं, तो क्या यह खतरे का लक्षण है?",
+     "kn": "ನವಜಾತ ಶಿಶುವಿನ ಅಂಗೈ ಮತ್ತು ಅಂಗಾಲು ಹಳದಿಯಾಗಿದ್ದರೆ ಅದು ಅಪಾಯದ ಚಿಹ್ನೆಯೇ?",
+     "mr": "नवजात बाळाचे तळहात आणि तळपाय पिवळे असतील तर ते धोक्याचे लक्षण आहे का?",
+     "te": "నవజాత శిశువు అరచేతులు, అరికాళ్లు పసుపుగా ఉంటే అది ప్రమాద సంకేతమా?"
+    },
+    "answer": "yes"
+   }
+  },
+  {
+   "id": "newborn_care",
+   "programs": [
+    "PNC_IMM"
+   ],
+   "title": {
+    "en": "Keeping the newborn warm and clean",
+    "hi": "नवजात को गरम और साफ़ रखना",
+    "kn": "ನವಜಾತ ಶಿಶುವನ್ನು ಬೆಚ್ಚಗೆ ಮತ್ತು ಸ್ವಚ್ಛವಾಗಿಡುವುದು",
+    "mr": "नवजात बाळाला उबदार आणि स्वच्छ ठेवणे",
+    "te": "నవజాత శిశువును వెచ్చగా, శుభ్రంగా ఉంచడం"
+   },
+   "keywords": [
+    "warm",
+    "skin to skin",
+    "kangaroo",
+    "bath",
+    "cord care",
+    "umbilical",
+    "oil",
+    "newborn care",
+    "garam",
+    "नहलाना",
+    "नाल",
+    "ಬೆಚ್ಚಗೆ",
+    "उबदार",
+    "వెచ్చగా"
+   ],
+   "lexicon": [],
+   "source": {
+    "title": "Home Based Newborn Care (HBNC) Operational Guidelines",
+    "publisher": "MoHFW, Government of India",
+    "section": "Essential newborn care at home"
+   },
+   "body": "Keep the baby warm: skin-to-skin contact with the mother, cover the head and feet, and delay the first bath (do not bathe on the first day). Keep the umbilical cord clean and dry and do not apply anything on it. Wash hands before handling the baby. Low-birth-weight babies need extra care for warmth (kangaroo mother care) and feeding.",
+   "simple": {
+    "en": "Keep the baby warm with skin-to-skin contact and cover the head and feet. Do not bathe the baby on the first day. Keep the cord clean and dry — put nothing on it. Wash hands before touching the baby.",
+    "hi": "बच्चे को माँ की त्वचा से लगाकर गरम रखें, सिर और पैर ढकें। पहले दिन नहलाएँ नहीं। नाल को साफ़ और सूखा रखें — उस पर कुछ न लगाएँ। बच्चे को छूने से पहले हाथ धोएँ।",
+    "kn": "ಮಗುವನ್ನು ತಾಯಿಯ ಚರ್ಮಕ್ಕೆ ತಾಗಿಸಿ ಬೆಚ್ಚಗಿಡಿ, ತಲೆ ಮತ್ತು ಕಾಲು ಮುಚ್ಚಿ. ಮೊದಲ ದಿನ ಸ್ನಾನ ಮಾಡಿಸಬೇಡಿ. ಹೊಕ್ಕುಳಬಳ್ಳಿಯನ್ನು ಸ್ವಚ್ಛ ಮತ್ತು ಒಣಗಿಡಿ — ಏನೂ ಹಚ್ಚಬೇಡಿ.",
+    "mr": "बाळाला आईच्या त्वचेला लावून उबदार ठेवा, डोके आणि पाय झाका. पहिल्या दिवशी आंघोळ घालू नका. नाळ स्वच्छ आणि कोरडी ठेवा — त्यावर काहीही लावू नका.",
+    "te": "బిడ్డను తల్లి చర్మానికి తాకించి వెచ్చగా ఉంచండి, తల, పాదాలు కప్పండి. మొదటి రోజు స్నానం చేయించవద్దు. బొడ్డుతాడును శుభ్రంగా, పొడిగా ఉంచండి — ఏమీ రాయవద్దు."
+   },
+   "teachback": {
+    "q": {
+     "en": "Should anything be applied on the baby's cord?",
+     "hi": "क्या बच्चे की नाल पर कुछ लगाना चाहिए?",
+     "kn": "ಮಗುವಿನ ಹೊಕ್ಕುಳಬಳ್ಳಿಗೆ ಏನಾದರೂ ಹಚ್ಚಬೇಕೇ?",
+     "mr": "बाळाच्या नाळेवर काही लावावे का?",
+     "te": "బిడ్డ బొడ్డుతాడుపై ఏమైనా రాయాలా?"
+    },
+    "answer": "no"
+   }
+  },
+  {
+   "id": "immunisation_schedule",
+   "programs": [
+    "PNC_IMM"
+   ],
+   "title": {
+    "en": "Child vaccination schedule",
+    "hi": "बच्चों का टीकाकरण",
+    "kn": "ಮಕ್ಕಳ ಲಸಿಕೆ ವೇಳಾಪಟ್ಟಿ",
+    "mr": "बाळांचे लसीकरण वेळापत्रक",
+    "te": "పిల్లల టీకాల షెడ్యూల్"
+   },
+   "keywords": [
+    "vaccine",
+    "vaccination",
+    "schedule",
+    "bcg",
+    "opv",
+    "polio",
+    "pentavalent",
+    "penta",
+    "rota",
+    "pcv",
+    "ipv",
+    "measles",
+    "mr",
+    "6 weeks",
+    "10 weeks",
+    "14 weeks",
+    "9 months",
+    "teeka",
+    "टीकाकरण",
+    "टीका",
+    "ಲಸಿಕೆ",
+    "लसीकरण",
+    "టీకా",
+    "due",
+    "immunisation",
+    "baby",
+    "child",
+    "ಮಗು",
+    "ಮಕ್ಕಳ",
+    "बच्चे",
+    "बच्चा",
+    "बाळ",
+    "బిడ్డ",
+    "పిల్లల",
+    "when"
+   ],
+   "lexicon": [
+    "pentavalent",
+    "opv",
+    "mr_vaccine",
+    "vaccine_generic"
+   ],
+   "source": {
+    "title": "National Immunization Schedule (Universal Immunization Programme)",
+    "publisher": "MoHFW, Government of India",
+    "section": "Schedule for infants and children"
+   },
+   "body": "At birth: BCG, OPV-0 and Hepatitis B birth dose. At 6, 10 and 14 weeks: OPV, Pentavalent and Rotavirus vaccine; fractional IPV at 6 and 14 weeks; PCV at 6 and 14 weeks with a booster at 9 months (where introduced). At 9–12 months: MR-1, JE-1 in endemic districts, and Vitamin A. At 16–24 months: MR-2, DPT booster-1, OPV booster and JE-2 where applicable. Check the state schedule for local additions.",
+   "simple": {
+    "en": "At birth: BCG, polio and Hepatitis B. At 6, 10 and 14 weeks: polio, Pentavalent and Rota, plus IPV and PCV as scheduled. At 9 months: measles-rubella and Vitamin A. At 16 to 24 months: second measles-rubella and boosters.",
+    "hi": "जन्म पर: बीसीजी, पोलियो और हेपेटाइटिस बी। 6, 10 और 14 हफ्ते पर: पोलियो, पेंटावैलेंट और रोटा, साथ में तय समय पर आईपीवी और पीसीवी। 9 महीने पर: खसरा-रूबेला और विटामिन ए। 16 से 24 महीने पर: दूसरा खसरा-रूबेला और बूस्टर।",
+    "kn": "ಹುಟ್ಟಿದಾಗ: ಬಿಸಿಜಿ, ಪೋಲಿಯೊ ಮತ್ತು ಹೆಪಟೈಟಿಸ್ ಬಿ. 6, 10, 14 ವಾರಗಳಲ್ಲಿ: ಪೋಲಿಯೊ, ಪೆಂಟಾ, ರೋಟಾ, ಜೊತೆಗೆ ಐಪಿವಿ ಮತ್ತು ಪಿಸಿವಿ. 9 ತಿಂಗಳಲ್ಲಿ: ದಡಾರ-ರುಬೆಲ್ಲಾ ಮತ್ತು ವಿಟಮಿನ್ ಎ. 16–24 ತಿಂಗಳಲ್ಲಿ: ಎರಡನೇ ದಡಾರ-ರುಬೆಲ್ಲಾ ಮತ್ತು ಬೂಸ್ಟರ್.",
+    "mr": "जन्मावेळी: बीसीजी, पोलिओ आणि हिपॅटायटिस बी. 6, 10 आणि 14 आठवड्यांत: पोलिओ, पेंटा आणि रोटा, सोबत आयपीव्ही आणि पीसीव्ही. 9 महिन्यांत: गोवर-रुबेला आणि जीवनसत्त्व अ. 16 ते 24 महिन्यांत: दुसरी गोवर-रुबेला आणि बूस्टर.",
+    "te": "పుట్టినప్పుడు: బీసీజీ, పోలియో, హెపటైటిస్ బి. 6, 10, 14 వారాలకు: పోలియో, పెంటా, రోటా, ఐపీవీ, పీసీవీ. 9 నెలలకు: తట్టు-రుబెల్లా, విటమిన్ ఎ. 16–24 నెలలకు: రెండవ తట్టు-రుబెల్లా, బూస్టర్లు."
+   },
+   "teachback": {
+    "q": {
+     "en": "Is the first measles-rubella vaccine given at 9 months?",
+     "hi": "क्या पहला खसरा-रूबेला टीका 9 महीने पर लगता है?",
+     "kn": "ಮೊದಲ ದಡಾರ-ರುಬೆಲ್ಲಾ ಲಸಿಕೆ 9 ತಿಂಗಳಲ್ಲಿ ನೀಡಲಾಗುತ್ತದೆಯೇ?",
+     "mr": "पहिली गोवर-रुबेला लस 9 महिन्यांत दिली जाते का?",
+     "te": "మొదటి తట్టు-రుబెల్లా టీకా 9 నెలలకు ఇస్తారా?"
+    },
+    "answer": "yes"
+   }
+  },
+  {
+   "id": "vaccine_side_effects",
+   "programs": [
+    "PNC_IMM"
+   ],
+   "title": {
+    "en": "After a vaccine (AEFI)",
+    "hi": "टीके के बाद क्या ध्यान रखें",
+    "kn": "ಲಸಿಕೆಯ ನಂತರ",
+    "mr": "लसीकरणानंतर",
+    "te": "టీకా తర్వాత"
+   },
+   "keywords": [
+    "side effect",
+    "fever after vaccine",
+    "swelling",
+    "pain",
+    "aefi",
+    "after vaccine",
+    "bukhar",
+    "टीके के बाद",
+    "ಲಸಿಕೆಯ ನಂತರ",
+    "लसीनंतर",
+    "టీకా తర్వాత"
+   ],
+   "lexicon": [
+    "fever"
+   ],
+   "source": {
+    "title": "Adverse Events Following Immunization (AEFI) Surveillance and Response Operational Guidelines",
+    "publisher": "MoHFW, Government of India",
+    "section": "Common minor reactions and when to report"
+   },
+   "body": "Mild fever, pain or swelling at the injection site and irritability are common after vaccination and settle in a day or two; continue breastfeeding. Report immediately and refer if the child has high fever, convulsions, difficulty breathing, persistent inconsolable crying, swelling of the face, or becomes unresponsive.",
+   "simple": {
+    "en": "Mild fever, pain or swelling where the injection was given is common and goes away in a day or two — keep breastfeeding. If there is high fever, fits, trouble breathing or the child becomes very weak, take the child to hospital and report it.",
+    "hi": "हल्का बुखार, इंजेक्शन की जगह दर्द या सूजन आम है और एक-दो दिन में ठीक हो जाता है — स्तनपान जारी रखें। तेज़ बुखार, दौरे, साँस में तकलीफ़ या बच्चा बहुत कमज़ोर हो तो अस्पताल ले जाएँ और सूचना दें।",
+    "kn": "ಸ್ವಲ್ಪ ಜ್ವರ, ಚುಚ್ಚುಮದ್ದಿನ ಜಾಗದಲ್ಲಿ ನೋವು ಅಥವಾ ಊತ ಸಾಮಾನ್ಯ, ಒಂದೆರಡು ದಿನದಲ್ಲಿ ಹೋಗುತ್ತದೆ. ಹೆಚ್ಚು ಜ್ವರ, ಸೆಳೆತ, ಉಸಿರಾಟದ ತೊಂದರೆ ಇದ್ದರೆ ಆಸ್ಪತ್ರೆಗೆ ಕರೆದೊಯ್ಯಿರಿ ಮತ್ತು ವರದಿ ಮಾಡಿ.",
+    "mr": "हलका ताप, इंजेक्शनच्या जागी दुखणे किंवा सूज सामान्य आहे आणि एक-दोन दिवसांत जाते. जास्त ताप, झटके, श्वास घेण्यास त्रास असल्यास रुग्णालयात न्या आणि कळवा.",
+    "te": "తేలికపాటి జ్వరం, ఇంజెక్షన్ చోట నొప్పి లేదా వాపు సాధారణం, ఒకటి రెండు రోజుల్లో తగ్గుతుంది. ఎక్కువ జ్వరం, మూర్ఛ, శ్వాస ఇబ్బంది ఉంటే ఆసుపత్రికి తీసుకెళ్లి తెలియజేయండి."
+   },
+   "teachback": {
+    "q": {
+     "en": "Is mild fever after a vaccine usually normal?",
+     "hi": "क्या टीके के बाद हल्का बुखार आमतौर पर सामान्य है?",
+     "kn": "ಲಸಿಕೆಯ ನಂತರ ಸ್ವಲ್ಪ ಜ್ವರ ಸಾಮಾನ್ಯವೇ?",
+     "mr": "लसीनंतर हलका ताप सहसा सामान्य असतो का?",
+     "te": "టీకా తర్వాత తేలికపాటి జ్వరం సాధారణమేనా?"
+    },
+    "answer": "yes"
+   }
+  },
+  {
+   "id": "ncd_bp_screening",
+   "programs": [
+    "NCD"
+   ],
+   "title": {
+    "en": "BP screening for adults",
+    "hi": "वयस्कों की बीपी जाँच",
+    "kn": "ವಯಸ್ಕರ ಬಿಪಿ ತಪಾಸಣೆ",
+    "mr": "प्रौढांची बीपी तपासणी",
+    "te": "పెద్దలకు బీపీ పరీక్ష"
+   },
+   "keywords": [
+    "ncd",
+    "screening",
+    "adult",
+    "30",
+    "hypertension",
+    "bp",
+    "cbac",
+    "diabetes",
+    "chest pain",
+    "stroke",
+    "बीपी जांच",
+    "ಬಿಪಿ",
+    "बीपी",
+    "బీపీ",
+    "high bp"
+   ],
+   "lexicon": [
+    "chest_pain",
+    "one_sided_weakness",
+    "speech_trouble"
+   ],
+   "source": {
+    "title": "Operational Guidelines: Prevention, Screening and Control of Common Non-Communicable Diseases",
+    "publisher": "MoHFW, Government of India",
+    "section": "Population-based screening for hypertension"
+   },
+   "body": "All adults aged 30 years and above are screened. The ASHA fills the CBAC form; people with higher scores are prioritised. A BP reading of 140/90 or above should be repeated and the person referred to the medical officer for confirmation and treatment. Very high BP with chest pain, breathlessness, sudden severe headache, weakness on one side or trouble speaking is an emergency.",
+   "simple": {
+    "en": "Everyone aged 30 or more should have a BP check. If BP is 140 over 90 or more, check again and send them to the doctor. Very high BP with chest pain, weakness on one side or trouble speaking is an emergency — call 108.",
+    "hi": "30 साल या उससे ज़्यादा उम्र के हर व्यक्ति की बीपी जाँच होनी चाहिए। बीपी 140 बाय 90 या ज़्यादा हो तो दोबारा नापें और डॉक्टर के पास भेजें। सीने में दर्द, एक तरफ कमज़ोरी या बोलने में दिक्कत के साथ बहुत हाई बीपी आपातकाल है — 108 पर कॉल करें।",
+    "kn": "30 ವರ್ಷ ಮೇಲ್ಪಟ್ಟ ಎಲ್ಲರಿಗೂ ಬಿಪಿ ತಪಾಸಣೆ ಬೇಕು. ಬಿಪಿ 140 ಬೈ 90 ಅಥವಾ ಹೆಚ್ಚಿದ್ದರೆ ಮತ್ತೆ ಅಳೆಯಿರಿ ಮತ್ತು ವೈದ್ಯರಿಗೆ ಕಳುಹಿಸಿ. ಎದೆನೋವು ಅಥವಾ ಒಂದು ಬದಿ ದೌರ್ಬಲ್ಯದೊಂದಿಗೆ ತುಂಬಾ ಹೆಚ್ಚಿನ ಬಿಪಿ ತುರ್ತು — 108 ಗೆ ಕರೆ ಮಾಡಿ.",
+    "mr": "30 वर्षांवरील प्रत्येकाची बीपी तपासणी व्हायला हवी. बीपी 140 बाय 90 किंवा जास्त असेल तर पुन्हा मोजा आणि डॉक्टरांकडे पाठवा. छातीत दुखणे किंवा एका बाजूला अशक्तपणासह खूप जास्त बीपी ही आणीबाणी आहे — 108 ला कॉल करा.",
+    "te": "30 ఏళ్లు పైబడిన అందరికీ బీపీ పరీక్ష అవసరం. బీపీ 140 బై 90 లేదా ఎక్కువ ఉంటే మళ్ళీ చూసి డాక్టర్‌కు పంపండి. ఛాతీ నొప్పి లేదా ఒక వైపు బలహీనతతో చాలా ఎక్కువ బీపీ అత్యవసరం — 108 కి కాల్ చేయండి."
+   },
+   "teachback": {
+    "q": {
+     "en": "Should a person with BP of 150 over 95 see the doctor?",
+     "hi": "क्या 150 बाय 95 बीपी वाले व्यक्ति को डॉक्टर को दिखाना चाहिए?",
+     "kn": "150 ಬೈ 95 ಬಿಪಿ ಇರುವವರು ವೈದ್ಯರನ್ನು ನೋಡಬೇಕೇ?",
+     "mr": "150 बाय 95 बीपी असलेल्या व्यक्तीने डॉक्टरांना दाखवावे का?",
+     "te": "150 బై 95 బీపీ ఉన్నవారు డాక్టర్‌ను కలవాలా?"
+    },
+    "answer": "yes"
+   }
+  },
+  {
+   "id": "maternal_nutrition",
+   "programs": [
+    "ANC",
+    "PNC_IMM"
+   ],
+   "title": {
+    "en": "Food and rest in pregnancy",
+    "hi": "गर्भावस्था में खाना और आराम",
+    "kn": "ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಆಹಾರ ಮತ್ತು ವಿಶ್ರಾಂತಿ",
+    "mr": "गर्भावस्थेत आहार आणि विश्रांती",
+    "te": "గర్భధారణలో ఆహారం, విశ్రాంతి"
+   },
+   "keywords": [
+    "nutrition",
+    "food",
+    "diet",
+    "eat",
+    "rest",
+    "khana",
+    "aaram",
+    "take home ration",
+    "anganwadi",
+    "खाना",
+    "आहार",
+    "ಆಹಾರ",
+    "आहार",
+    "ఆహారం",
+    "weight"
+   ],
+   "lexicon": [],
+   "source": {
+    "title": "Guidelines for Antenatal Care and Skilled Attendance at Birth by ANMs/LHVs/SNs",
+    "publisher": "MoHFW, Government of India",
+    "section": "Advice on diet and rest"
+   },
+   "body": "A pregnant woman needs one extra meal a day and a varied diet including cereals, pulses, green leafy vegetables, fruits, milk or curd, and eggs or meat if she eats them. She should rest for about two hours during the day and sleep well at night, avoid heavy work, and collect take-home ration from the Anganwadi centre.",
+   "simple": {
+    "en": "She should eat one extra meal every day — dal, green vegetables, fruit, milk or curd, and eggs if she eats them. She needs two hours of rest in the day, and can collect take-home ration from the Anganwadi.",
+    "hi": "उसे रोज़ एक बार ज़्यादा खाना चाहिए — दाल, हरी सब्ज़ी, फल, दूध या दही, और अगर खाती हो तो अंडा। दिन में दो घंटे आराम ज़रूरी है, और आंगनवाड़ी से टेक-होम राशन ले सकती है।",
+    "kn": "ಅವಳು ಪ್ರತಿದಿನ ಒಂದು ಹೆಚ್ಚುವರಿ ಊಟ ಮಾಡಬೇಕು — ಬೇಳೆ, ಹಸಿರು ತರಕಾರಿ, ಹಣ್ಣು, ಹಾಲು ಅಥವಾ ಮೊಸರು. ಹಗಲಿನಲ್ಲಿ ಎರಡು ಗಂಟೆ ವಿಶ್ರಾಂತಿ ಬೇಕು, ಅಂಗನವಾಡಿಯಿಂದ ಆಹಾರ ಪಡೆಯಬಹುದು.",
+    "mr": "तिने रोज एक जास्तीचे जेवण घ्यावे — डाळ, हिरव्या भाज्या, फळे, दूध किंवा दही. दिवसा दोन तास विश्रांती गरजेची आहे, आणि अंगणवाडीतून आहार घेऊ शकते.",
+    "te": "ఆమె రోజూ ఒక అదనపు భోజనం చేయాలి — పప్పు, ఆకుకూరలు, పండ్లు, పాలు లేదా పెరుగు. పగలు రెండు గంటల విశ్రాంతి అవసరం, అంగన్వాడీ నుండి రేషన్ తీసుకోవచ్చు."
+   },
+   "teachback": {
+    "q": {
+     "en": "Does a pregnant woman need one extra meal a day?",
+     "hi": "क्या गर्भवती महिला को रोज़ एक बार ज़्यादा खाना चाहिए?",
+     "kn": "ಗರ್ಭಿಣಿಗೆ ದಿನಕ್ಕೆ ಒಂದು ಹೆಚ್ಚುವರಿ ಊಟ ಬೇಕೇ?",
+     "mr": "गर्भवती स्त्रीला रोज एक जास्तीचे जेवण हवे का?",
+     "te": "గర్భిణికి రోజుకు ఒక అదనపు భోజనం అవసరమా?"
+    },
+    "answer": "yes"
+   }
+  },
+  {
+   "id": "handwashing_water",
+   "programs": [
+    "ANC",
+    "PNC_IMM",
+    "NCD"
+   ],
+   "title": {
+    "en": "Handwashing and safe water",
+    "hi": "हाथ धोना और साफ़ पानी",
+    "kn": "ಕೈ ತೊಳೆಯುವುದು ಮತ್ತು ಸುರಕ್ಷಿತ ನೀರು",
+    "mr": "हात धुणे आणि सुरक्षित पाणी",
+    "te": "చేతులు కడుక్కోవడం, సురక్షిత నీరు"
+   },
+   "keywords": [
+    "hygiene",
+    "handwashing",
+    "hand wash",
+    "soap",
+    "water",
+    "toilet",
+    "diarrhoea",
+    "boil",
+    "safai",
+    "हाथ धोना",
+    "पानी",
+    "ಕೈ ತೊಳೆ",
+    "हात धुणे",
+    "చేతులు"
+   ],
+   "lexicon": [],
+   "source": {
+    "title": "WHO guidance on hand hygiene and safe drinking water (community level)",
+    "publisher": "World Health Organization",
+    "section": "Key moments for handwashing"
+   },
+   "body": "Wash hands with soap and water before preparing food, before eating or feeding a child, after using the toilet and after cleaning a child. Store drinking water covered and use a ladle; boil or treat water if the source is unsafe. Use a toilet rather than open defecation.",
+   "simple": {
+    "en": "Wash hands with soap before cooking, before eating or feeding the baby, and after the toilet. Keep drinking water covered, and boil it if the source is not safe.",
+    "hi": "खाना बनाने से पहले, खाने या बच्चे को खिलाने से पहले, और शौचालय के बाद साबुन से हाथ धोएँ। पीने का पानी ढककर रखें, और स्रोत सुरक्षित न हो तो उबालें।",
+    "kn": "ಅಡುಗೆಗೆ ಮೊದಲು, ಊಟ ಅಥವಾ ಮಗುವಿಗೆ ಉಣಿಸುವ ಮೊದಲು, ಶೌಚಾಲಯದ ನಂತರ ಸಾಬೂನಿನಿಂದ ಕೈ ತೊಳೆಯಿರಿ. ಕುಡಿಯುವ ನೀರನ್ನು ಮುಚ್ಚಿಡಿ, ಸುರಕ್ಷಿತವಲ್ಲದಿದ್ದರೆ ಕುದಿಸಿ.",
+    "mr": "स्वयंपाकापूर्वी, जेवण्यापूर्वी किंवा बाळाला भरवण्यापूर्वी आणि शौचानंतर साबणाने हात धुवा. पिण्याचे पाणी झाकून ठेवा, स्रोत सुरक्षित नसेल तर उकळा.",
+    "te": "వంట ముందు, తినే ముందు లేదా బిడ్డకు తినిపించే ముందు, మరుగుదొడ్డి తర్వాత సబ్బుతో చేతులు కడుక్కోండి. తాగునీటిని మూతపెట్టి ఉంచండి, సురక్షితం కాకపోతే మరిగించండి."
+   },
+   "teachback": {
+    "q": {
+     "en": "Should hands be washed with soap before feeding the baby?",
+     "hi": "क्या बच्चे को खिलाने से पहले साबुन से हाथ धोने चाहिए?",
+     "kn": "ಮಗುವಿಗೆ ಉಣಿಸುವ ಮೊದಲು ಸಾಬೂನಿನಿಂದ ಕೈ ತೊಳೆಯಬೇಕೇ?",
+     "mr": "बाळाला भरवण्यापूर्वी साबणाने हात धुवावेत का?",
+     "te": "బిడ్డకు తినిపించే ముందు సబ్బుతో చేతులు కడుక్కోవాలా?"
+    },
+    "answer": "yes"
+   }
+  }
+ ]
+}

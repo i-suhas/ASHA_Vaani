@@ -1,0 +1,44 @@
+{
+  "summary": "Validated public ASHA Vaani preview at 390px, ASHA demo login, Today mini-map rendering, Map navigation, status markers and live legend. Backend regression suite passed 171/171.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Today mini-map -> Open map",
+        "issue": "Tapping [data-testid=open-full-map] did not navigate to the Map screen in the live preview; the screen remained on Today. Bottom Map navigation worked as a workaround.",
+        "affected_testIDs": ["today-mini-map", "open-full-map"]
+      }
+    ],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/test_reports/pytest/iteration6.xml",
+    "/app/test_reports/automation_output/iteration6/preview.png",
+    "/app/test_reports/automation_output/iteration6/asha-map.png"
+  ],
+  "action_items": [
+    "Investigate why TodayRouteMap's Open map button does not trigger go('map') in the public preview; verify route/tab state update and event interception."
+  ],
+  "critical_code_review_comments": [
+    "Map status markers and legend implementation are present and rendered with the expected live counts.",
+    "Expo supervisor process was stopped and restart failed with 'expo: command not found', although the public preview remained available and served the tested UI."
+  ],
+  "updated_files": [
+    "/app/test_reports/iteration_6.json",
+    "/app/test_reports/pytest/iteration6.xml"
+  ],
+  "success_rate": {
+    "backend": "100% (171/171)",
+    "frontend": "80% (login, mini-map render, Map tab and legend pass; mini-map Open map navigation failed)"
+  },
+  "seed_data_creation": "None",
+  "retest_needed": true,
+  "should_call_test_agent_after_fix": true,
+  "context_for_next_testing_agent": "ASHA-LKO-017/1111 login works. Public preview is usable at 390px. Bottom Map tab showed status markers and legend: flag (1), Visit planned (3), Visited recently (2). Mini-map rendered four numbered stops, but its Open map button did not navigate. Supervisor aggregation and GPS route planning were not executed in this pass.",
+  "rca_of_issue": "Reproduction: sign in as ASHA, remain on Today, tap [data-testid=open-full-map]. After waiting, Today remains visible and Map legend is absent. The same session navigates successfully when the bottom Map text/tab is tapped. Likely causes are event interception/overlay or route state transition not being observed from TodayRouteMap; confirm with browser event tracing and store navigation state."
+}

@@ -54,6 +54,16 @@ User choices confirmed:
 - **Mandatory final testing (user requirement)**: USP1/2/3 tested independently AND as an integrated flow; 169/169 backend pytest (165 original assertions untouched + 4 new USP tests in tests/test_usp.py), 38/38 vitest, typecheck clean; live checks: voice day-plan (1.84 km OSRM, overdue/amber first), mixed-stop plan with skipped-house reasons, scheme statuses/dates for UP vs Karnataka, ambiguity→clarify→execute chain; responsive at 320 px and 390 px; testing agent iteration 5: USP regression 4/4, mobile login/map verified, no product defect found
 - **Honest limitations (not placeholders, just untestable here)**: real microphone capture and physical-device GPS need the deployed HTTPS PWA on a phone (browser sandbox used text input + playwright geolocation); OSRM uses the free public router (driving profile); scheme rules verified against sources as of 2026-12 and re-checked before promising money
 
+## Round 4 (2026-12-13) — v4 map experience ported (user: "update map thing from vani4.netlify.app")
+- Ported the newer v4 build's area-map model into this app (extracted and read the vani4 MapPage bundle):
+  - **Household status layer** — backend computes per-household status (red/amber = risk-flagged visit ≤7 days, due = appointment today/overdue, ok = visited ≤30 days, gap = none in 30 days, none = no members); markers are status-coloured ring dots, becoming numbered status-coloured circles when part of the planned route
+  - **Rich household popups** — head · house no, status in the worker's language, member list with relations; tapping a member opens the family record from the popup
+  - **Supervisor aggregated view** — admins see translucent village-cluster circles (500 + n·150 m) with flagged/gap counts and "names hidden for supervisors" (privacy); ASHA/ANM keep detail
+  - **Status legend** with live counts under the map; `preferCanvas` for performance
+  - **Today's route map** mini-map card on the home screen: due-today/overdue located houses numbered nearest-next with a dashed line and "Open full map" button
+- **Fixed en route**: a bad GPS capture (house saved 2500 km away by an earlier test session) produced a 2527 km plan → implausible-location guard skips stops >20 km from the origin with a "saved location looks wrong — re-capture" reason (demo data repaired too); mini-map "Open full map" button moved out of the Leaflet container after a click-instability defect
+- **Verification**: 171/171 backend pytest (+2 new: status flags after a red visit, far-location skip), 38/38 vitest, typecheck clean; live screenshots confirm statuses, popups, legend, numbered route (3.26 km/4 min) and mini-map navigation; testing agent iteration 6 found the mini-map defect, fixed and re-verified
+
 ## Prioritized backlog
 - **P0** (none — all user asks delivered and verified)
 - **P1**

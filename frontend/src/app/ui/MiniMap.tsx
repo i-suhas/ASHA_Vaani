@@ -62,15 +62,17 @@ export function TodayRouteMap() {
   }, [households, appointments, patients]);
 
   return (
-    <div className="relative" data-testid="today-mini-map">
-      <div ref={el} className="h-44 w-full rounded-xl bg-wash" role="application" aria-label="Map of today's households" />
-      {stops.length === 0 && (
-        <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-paper/80 text-center text-cap text-ink-mute">
-          <Empty>No located visits due today. Capture house locations on the map.</Empty>
-        </div>
-      )}
-      <button className="btn-ghost absolute bottom-2 right-2 !min-h-[36px] shadow-lift" onClick={() => go('map')} data-testid="open-full-map">
-        <MapPinned size={16} /> Open map
+    <div data-testid="today-mini-map">
+      <div className="relative">
+        <div ref={el} className="h-44 w-full rounded-xl bg-wash" role="application" aria-label="Map of today's households" />
+        {stops.length === 0 && (
+          <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-paper/80 text-center text-cap text-ink-mute">
+            <Empty>No located visits due today. Capture house locations on the map.</Empty>
+          </div>
+        )}
+      </div>
+      <button className="btn-ghost mt-2 w-full" onClick={() => go('map')} data-testid="open-full-map">
+        <MapPinned size={16} /> Open full map
       </button>
     </div>
   );

@@ -1,4 +1,4 @@
-import { Eye, EyeOff, Globe, KeyRound, Mic, Phone } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Globe, KeyRound, Mic, Phone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { TeamCredit, Wordmark } from '../../components/shell/Brand';
 import { ApiError, auth, get, post, type User } from '../api';
@@ -10,6 +10,7 @@ import { Notice, Spinner } from '../ui/kit';
 interface AuthConfig {
   provider: 'firebase' | 'twilio' | 'dev';
   dev_mode: boolean;
+  demo_logins: { login_id: string; label: string; role: RoleId }[] | null;
   resend_seconds: number;
   otp_ttl_seconds: number;
   country_codes: { code: string; label: string }[];
@@ -26,11 +27,11 @@ const DEMO: { phone: string; role: RoleId; label: string }[] = [
 ];
 
 const T = {
-  en: { phone: 'Mobile number', send: 'Send code', code: '6-digit code from SMS', verify: 'Verify and sign in', resend: 'Send a new code', wait: 'New code in {s} s', change: 'Change number', sent: 'Code sent to {p}', filled: 'Code filled for you — tap “Verify and sign in”.' },
-  hi: { phone: 'मोबाइल नंबर', send: 'कोड भेजें', code: 'SMS वाला 6 अंकों का कोड', verify: 'जाँचें और साइन इन करें', resend: 'नया कोड भेजें', wait: '{s} सेकंड में नया कोड', change: 'नंबर बदलें', sent: '{p} पर कोड भेजा गया', filled: 'कोड भर दिया गया है — “जाँचें और साइन इन करें” दबाएँ।' },
-  kn: { phone: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', send: 'ಕೋಡ್ ಕಳುಹಿಸಿ', code: 'SMS ನ 6 ಅಂಕಿಯ ಕೋಡ್', verify: 'ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸೈನ್ ಇನ್', resend: 'ಹೊಸ ಕೋಡ್ ಕಳುಹಿಸಿ', wait: '{s} ಸೆಕೆಂಡಿನಲ್ಲಿ ಹೊಸ ಕೋಡ್', change: 'ಸಂಖ್ಯೆ ಬದಲಿಸಿ', sent: '{p} ಗೆ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿದೆ', filled: 'ಕೋಡ್ ತುಂಬಿಸಲಾಗಿದೆ — “ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸೈನ್ ಇನ್” ಒತ್ತಿ.' },
-  te: { phone: 'మొబైల్ నంబర్', send: 'కోడ్ పంపండి', code: 'SMS లోని 6 అంకెల కోడ్', verify: 'ధృవీకరించి సైన్ ఇన్', resend: 'కొత్త కోడ్ పంపండి', wait: '{s} సెకన్లలో కొత్త కోడ్', change: 'నంబర్ మార్చండి', sent: '{p} కి కోడ్ పంపబడింది', filled: 'కోడ్ నింపబడింది — “ధృవీకరించి సైన్ ఇన్” నొక్కండి.' },
-  mr: { phone: 'मोबाइल नंबर', send: 'कोड पाठवा', code: 'SMS मधील 6 अंकी कोड', verify: 'तपासा आणि साइन इन करा', resend: 'नवीन कोड पाठवा', wait: '{s} सेकंदात नवीन कोड', change: 'नंबर बदला', sent: '{p} वर कोड पाठवला', filled: 'कोड भरला आहे — “तपासा आणि साइन इन करा” दाबा.' },
+  en: { phone: 'Mobile number', send: 'Send code', code: '6-digit code from SMS', verify: 'Verify and sign in', resend: 'Send a new code', wait: 'New code in {s} s', change: 'Change number', sent: 'Code sent to {p}', filled: 'Code filled for you — tap “Verify and sign in”.', userid: 'User ID', pin: 'PIN', hint: 'Demo PIN: ASHA 1111 · ANM 2222 · Supervisor 3333', cont: 'Continue' },
+  hi: { phone: 'मोबाइल नंबर', send: 'कोड भेजें', code: 'SMS वाला 6 अंकों का कोड', verify: 'जाँचें और साइन इन करें', resend: 'नया कोड भेजें', wait: '{s} सेकंड में नया कोड', change: 'नंबर बदलें', sent: '{p} पर कोड भेजा गया', filled: 'कोड भर दिया गया है — “जाँचें और साइन इन करें” दबाएँ।', userid: 'यूज़र आईडी', pin: 'पिन', hint: 'डेमो पिन: ASHA 1111 · ANM 2222 · Supervisor 3333', cont: 'आगे बढ़ें' },
+  kn: { phone: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', send: 'ಕೋಡ್ ಕಳುಹಿಸಿ', code: 'SMS ನ 6 ಅಂಕಿಯ ಕೋಡ್', verify: 'ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸೈನ್ ಇನ್', resend: 'ಹೊಸ ಕೋಡ್ ಕಳುಹಿಸಿ', wait: '{s} ಸೆಕೆಂಡಿನಲ್ಲಿ ಹೊಸ ಕೋಡ್', change: 'ಸಂಖ್ಯೆ ಬದಲಿಸಿ', sent: '{p} ಗೆ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿದೆ', filled: 'ಕೋಡ್ ತುಂಬಿಸಲಾಗಿದೆ — “ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸೈನ್ ಇನ್” ಒತ್ತಿ.', userid: 'ಬಳಕೆದಾರ ಐಡಿ', pin: 'ಪಿನ್', hint: 'ಡೆಮೊ ಪಿನ್: ASHA 1111 · ANM 2222 · Supervisor 3333', cont: 'ಮುಂದುವರಿಸಿ' },
+  te: { phone: 'మొబైల్ నంబర్', send: 'కోడ్ పంపండి', code: 'SMS లోని 6 అంకెల కోడ్', verify: 'ధృవీకరించి సైన్ ఇన్', resend: 'కొత్త కోడ్ పంపండి', wait: '{s} సెకన్లలో కొత్త కోడ్', change: 'నంబర్ మార్చండి', sent: '{p} కి కోడ్ పంపబడింది', filled: 'కోడ్ నింపబడింది — “ధృవీకరించి సైన్ ఇన్” నొక్కండి.', userid: 'యూజర్ ఐడీ', pin: 'పిన్', hint: 'డెమో పిన్: ASHA 1111 · ANM 2222 · Supervisor 3333', cont: 'కొనసాగించు' },
+  mr: { phone: 'मोबाइल नंबर', send: 'कोड पाठवा', code: 'SMS मधील 6 अंकी कोड', verify: 'तपासा आणि साइन इन करा', resend: 'नवीन कोड पाठवा', wait: '{s} सेकंदात नवीन कोड', change: 'नंबर बदला', sent: '{p} वर कोड पाठवला', filled: 'कोड भरला आहे — “तपासा आणि साइन इन करा” दाबा.', userid: 'वापरकर्ता आयडी', pin: 'पिन', hint: 'डेमो पिन: ASHA 1111 · ANM 2222 · Supervisor 3333', cont: 'सुरू ठेवा' },
 };
 
 export function Login() {
@@ -49,6 +50,8 @@ export function Login() {
   const [now, setNow] = useState(Date.now());
   const [role, setRole] = useState<RoleId>('asha');
   const [show, setShow] = useState(false);
+  const [demoId, setDemoId] = useState('');
+  const [pin, setPin] = useState('');
   const wide = typeof window !== 'undefined' && window.innerWidth >= 1024;
   const fb = useRef<{ confirm?: (code: string) => Promise<any>; verifier?: any; auth?: any } | null>(null);
 
@@ -57,6 +60,22 @@ export function Login() {
     const t = setInterval(() => setNow(Date.now()), 500);
     return () => clearInterval(t);
   }, []);
+
+  const demoMode = !!(cfg?.dev_mode && cfg.demo_logins && cfg.demo_logins.length);
+  // Demo accounts come from the server config (login IDs like ASHA-LKO-017); fall back to the seeded phones.
+  const choices = cfg?.demo_logins?.length ? cfg.demo_logins : DEMO.map((d) => ({ login_id: d.phone, label: d.label, role: d.role }));
+  const PIN_BY_ROLE: Record<RoleId, string> = { asha: '1111', anm: '2222', admin: '3333' };
+
+  function pickRole(id: RoleId) {
+    setRole(id);
+    const c = choices.find((x) => x.role === id) ?? choices[0];
+    setDemoId(c?.login_id ?? '');
+    setPin(PIN_BY_ROLE[id] ?? ''); // the demo PIN is filled in for one-tap Continue; a real deployment never shows this screen
+  }
+
+  useEffect(() => {
+    if (cfg && !demoId) pickRole(role);
+  }, [cfg]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const valid = cc === '+91' ? /^[6-9]\d{9}$/.test(phone) : /^\d{7,12}$/.test(phone);
   const wait = Math.max(0, Math.ceil((resendAt - now) / 1000));
@@ -116,6 +135,24 @@ export function Login() {
     }
   }
 
+  /** Demo sign-in: fixed demo ID + shared role PIN (demo environment only — the server refuses it in production). */
+  async function demoLogin(e: React.FormEvent) {
+    e.preventDefault();
+    if (!demoId || pin.length < 4) return;
+    setErr(null);
+    setBusy(true);
+    try {
+      const r = await post<{ access_token: string; refresh_token: string; user: User }>('/api/auth/demo/login', { login_id: demoId, pin });
+      auth.set(r);
+      if (r.user.role && r.user.role !== role) toast(`This account is registered as ${r.user.role.toUpperCase()}. You are signed in with that role.`, 'warn', 6000);
+      await afterSignIn(r.user);
+    } catch (e: any) {
+      setErr(e.message ?? String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <div className="min-h-full bg-wash">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 pt-4 sm:px-6">
@@ -135,25 +172,33 @@ export function Login() {
           {cfg?.dev_mode && <p className="text-cap text-ink-mute">Demo accounts with synthetic data</p>}
           <div className="mt-4 grid grid-cols-3 gap-1 rounded-xl bg-wash p-1" role="radiogroup" aria-label="Role">
             {ROLES.map((r) => (
-              <button key={r.id} type="button" role="radio" aria-checked={role === r.id} onClick={() => setRole(r.id)} data-testid={`role-${r.id}`}
+              <button key={r.id} type="button" role="radio" aria-checked={role === r.id} onClick={() => pickRole(r.id)} data-testid={`role-${r.id}`}
                 className={`min-h-[40px] rounded-lg px-2 text-cap font-bold ${role === r.id ? 'bg-paper text-brand shadow' : 'text-ink-soft'}`}>{r.label}</button>
             ))}
           </div>
           <p className="mt-1 text-[0.75rem] text-ink-mute">Your access comes from the server account, not from this choice.</p>
           {cfgErr && <Notice tone="error" className="mt-4">{cfgErr}</Notice>}
           {!cfg && !cfgErr && <div className="mt-6"><Spinner label="Connecting…" /></div>}
-          {cfg && step === 'phone' && (
+          {cfg && step === 'phone' && demoMode && (
+            <form className="mt-4 space-y-3" onSubmit={demoLogin}>
+              <label className="field-label" htmlFor="demo">{tx.userid}</label>
+              <select id="demo" className="input" value={demoId} data-testid="demo-account"
+                onChange={(e) => { const d = choices.find((x) => x.login_id === e.target.value); setDemoId(e.target.value); if (d) setRole(d.role); }}>
+                {choices.filter((d) => d.role === role).map((d) => <option key={d.login_id} value={d.login_id}>{d.login_id} — {d.label}</option>)}
+              </select>
+              <label className="field-label" htmlFor="pin">{tx.pin}</label>
+              <input id="pin" data-testid="demo-pin" className="input text-lead tracking-[0.4em]" inputMode="numeric" autoComplete="off" maxLength={8} value={pin}
+                onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))} placeholder="••••" />
+              <p className="flex items-center gap-1.5 text-[0.8125rem] text-ink-mute" data-testid="demo-pin-hint">
+                <KeyRound size={14} className="shrink-0" aria-hidden /> {tx.hint}
+              </p>
+              <button className="btn-primary w-full" disabled={pin.length < 4 || busy} data-testid="login-continue-button">
+                {busy ? 'Signing in…' : <>{tx.cont} <ArrowRight size={18} /></>}
+              </button>
+            </form>
+          )}
+          {cfg && step === 'phone' && !demoMode && (
             <form className="mt-4 space-y-3" onSubmit={(e) => (e.preventDefault(), valid && sendCode())}>
-              {cfg.dev_mode && (
-                <div>
-                  <label className="field-label" htmlFor="demo">Demo account (synthetic)</label>
-                  <select id="demo" className="input" value={DEMO.some((d) => d.phone === phone) ? phone : ''} data-testid="demo-account"
-                    onChange={(e) => { setPhone(e.target.value); const d = DEMO.find((x) => x.phone === e.target.value); if (d) setRole(d.role); }}>
-                    <option value="">Choose a demo user…</option>
-                    {DEMO.filter((d) => d.role === role).map((d) => <option key={d.phone} value={d.phone}>{d.label} · {d.phone}</option>)}
-                  </select>
-                </div>
-              )}
               <label className="field-label" htmlFor="phone">{cfg.dev_mode ? 'User ID (mobile number)' : tx.phone}</label>
               <div className="flex gap-2">
                 <select className="input !w-auto" value={cc} onChange={(e) => setCc(e.target.value)} aria-label="Country code">
@@ -198,9 +243,11 @@ export function Login() {
           )}
           {err && <Notice tone="error" className="mt-3">{err}</Notice>}
           <div id="recaptcha-box" />
-          <p className="mt-5 text-[0.8125rem] text-ink-mute">
-            New numbers wait for an administrator to assign a role and villages. Your number is stored encrypted.
-          </p>
+          {!demoMode && (
+            <p className="mt-5 text-[0.8125rem] text-ink-mute">
+              New numbers wait for an administrator to assign a role and villages. Your number is stored encrypted.
+            </p>
+          )}
         </div>
 
         {/* Left on desktop: the story */}

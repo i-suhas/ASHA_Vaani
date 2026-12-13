@@ -19,6 +19,7 @@ from ..security import (
     issue_session,
     normalise_phone,
     phone_hash,
+    rate_limited,
     refresh_session,
     revoke_session,
 )
@@ -36,6 +37,9 @@ def auth_config():
     return {
         "provider": s.auth_provider,
         "dev_mode": s.auth_provider == "dev",
+        "demo_logins": [demo_login_out(k, v) for k, v in sorted(DEMO_LOGINS.items())]
+        if s.auth_provider == "dev" and s.env != "production"
+        else [],
         "resend_seconds": s.otp_resend_seconds,
         "otp_ttl_seconds": s.otp_ttl_seconds,
         "country_codes": [{"code": "+91", "label": "India (+91)"}, {"code": "+977", "label": "Nepal (+977)"}, {"code": "+880", "label": "Bangladesh (+880)"}],
@@ -48,6 +52,46 @@ def auth_config():
 class OtpRequestIn(BaseModel):
     country_code: str = "+91"
     phone: str = Field(min_length=6, max_length=20)
+
+
+# Fixed demo accounts for the demo/hackathon environment (ENV=development/demo, AUTH_PROVIDER=dev).
+# One login ID per role with a shared role PIN — never available in production, where real phone + OTP is used.
+DEMO_LOGINS: dict[str, dict] = {
+    "ASHA-LKO-017": {"role": "asha", "label": "Savitri (Lucknow, UP)", "phone": "9800000002", "pin": "1111"},
+    "ANM-LKO-005": {"role": "anm", "label": "Nirmala (Lucknow, UP)", "phone": "9800000003", "pin": "2222"},
+    "ADM-LKO-001": {"role": "admin", "label": "Block admin (Lucknow, UP)", "phone": "9800000001", "pin": "3333"},
+}
+
+
+def demo_login_out(login_id: str, v: dict) -> dict:
+    return {"login_id": login_id, "label": v["label"], "role": v["role"]}
+
+
+class DemoLoginIn(BaseModel):
+    login_id: str = Field(min_length=4, max_length=40)
+    pin: str = Field(pattern=r"^\d{4,8}$")
+
+
+@router.post("/demo/login")
+def demo_login(body: DemoLoginIn, request: Request, db: Session = Depends(get_db)):
+    """One-tap demo sign-in: fixed demo ID + shared role PIN, only in the demo environment (synthetic data)."""
+    s = settings()
+    if s.env == "production" or s.auth_provider != "dev":
+        raise HTTPException(403, "Demo sign-in is only available in the demo environment")
+    if rate_limited(f"demologin:{client_ip(request)}", 30):
+        raise HTTPException(429, "Too many attempts. Wait a minute and try again.")
+    info = DEMO_LOGINS.get(body.login_id.strip().upper())
+    if not info or not hmac.compare_digest(info["pin"], body.pin):
+        audit(db, "otp_failed", request=request)
+        raise HTTPException(401, "Wrong demo ID or PIN. Check the PIN shown on the sign-in screen.")
+    phone = normalise_phone("+91", info["phone"])
+    user = db.scalar(select(User).where(User.phone_hash == phone_hash(phone)))
+    if not user or user.status == "disabled":
+        raise HTTPException(500, "Demo users are not seeded yet. Run: python -m app.cli seed-demo …")
+    user.name = info["label"]  # keep the display name in step with the demo roster
+    tokens = issue_session(db, user, request.headers.get("user-agent"))
+    audit(db, "login", user, request=request)
+    return {**tokens, "user": user_out(db, user)}
 
 
 def _rate_check(db: Session, ph: str, ip: str):

@@ -20,6 +20,14 @@ The Publish button on this workspace builds Expo/React-Native mobile apps, which
 3. **Apply** and wait for the first build (~5–8 minutes).
 4. Open the `https://asha-vaani-….onrender.com` URL — sign in with `9800000002` (the code appears on screen in demo mode).
 
+## Demo logins (this build)
+Sign-in screen: pick a role tab → User ID + PIN are pre-filled → **Continue**.
+- ASHA worker: `ASHA-LKO-017` · PIN `1111` (Savitri, Lucknow UP)
+- ANM: `ANM-LKO-005` · PIN `2222` (Nirmala)
+- Supervisor: `ADM-LKO-001` · PIN `3333`
+Demo sign-in is demo-environment only (refused in production). The default blueprint seeds the Karnataka demo; to demo the Lucknow village instead, run once on the Render shell:
+`python -m app.cli seed-demo --village "Gomti Nagar (synthetic)" --district "Lucknow" --state "Uttar Pradesh" --lat 26.8467 --lng 80.9462 --asha-phone +919800000002 --asha-name "Savitri (Lucknow, UP)" --anm-phone +919800000003 --anm-name "Nirmala (Lucknow, UP)" --count 8`
+
 ## Included settings (already in render.yaml)
 | Setting | Value | Why |
 |---|---|---|
